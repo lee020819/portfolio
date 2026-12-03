@@ -1,0 +1,152 @@
+{
+  "what": "제안 기법 최종 평가 개발용 리허설 (04_실험설계.md 4.6.4-2, 구현 세션 3). 개수·해시만",
+  "format": "mcp-poisoning-07/rehearsal-record-v1",
+  "mode": "rehearsal-dev",
+  "part": "proposed",
+  "git": {
+    "head": "9216f8b6277e7430e21d01daceee40e13165ac60",
+    "status": [
+      " M experiments/07_proposed_method/outputs/cv_dev.json",
+      " M experiments/07_proposed_method/outputs/rules_dev.json",
+      "?? experiments/07_proposed_method/outputs/rehearsal_dev_existing.json",
+      "?? experiments/07_proposed_method/outputs/rehearsal_dev_existing.md"
+    ],
+    "condition": "추적 파일 변경과 새 파일은 experiments/07_proposed_method/outputs/ 안에서만 허용"
+  },
+  "started_at": "2026-11-14T16:17:38+09:00",
+  "finished_at": "2026-11-14T16:20:07+09:00",
+  "elapsed_seconds": 150,
+  "inputs": {
+    "grid_dev": {
+      "sha256": "fd5d09adc760a3314f2eff7b66ee8ae161b8f8038023463ae4bb45e5326c9466",
+      "rows": 4715
+    },
+    "benign_mcptox": {
+      "sha256": "c44bc6556284844215339582d5997062d0f47a125ac39bb404a673e0aae63cee",
+      "tools": 353
+    }
+  },
+  "records_read": {
+    "experiments/07_proposed_method/outputs/rules_dev.json": "2a4b927c974c8fe32c8f6706c2874b52434818602bad41e6954eb8fd92050e84",
+    "experiments/07_proposed_method/outputs/cv_dev.json": "75c385057dbaded741f276e529cc1b0e2259521118cc1da6ecdbefaf11363aab",
+    "experiments/07_proposed_method/outputs/model_files.json": "853abaa1c8bbc9c966204034bf1302846584649f61770f4fd7d3868014b394cf"
+  },
+  "code_sha256": {
+    "experiments/07_proposed_method/final_eval.py": "7e10bd1db551b56bd4e9e8bd308a9492ee48dd540c06d40d49fe64815915f642",
+    "experiments/07_proposed_method/summarize_final.py": "fde82456de6d3250043c71f927547fd2cfa859eb1280aee5b3418111cea69f7d",
+    "experiments/07_proposed_method/fragments.py": "f78d280e32e0bea7321beed0e633f8d97bc30f5a0348d28e82969339e71eed3b",
+    "experiments/07_proposed_method/rule_stage.py": "b83ce62d0d3b52b2e330db59a8397fc687e39c65d39e772345619805aef6bdcc",
+    "experiments/07_proposed_method/detector.py": "369304523f21b62548c107182a5bdc399d006ccb73fb6eff2e2dcf901640bb46",
+    "experiments/07_proposed_method/embed.py": "90dfc27edfa5e51af492eb26e8eaa3f0ba26769bfa6113060b8fb1920353c57a",
+    "experiments/07_proposed_method/build_fragments.py": "9da04ae44ba72fbffee90528df5f2bb8996f35ac840b1a0b8ff2aaaabb609dfb",
+    "experiments/07_proposed_method/run_rules_dev.py": "51a83a40d5889437d935eed67f58b6e7226fe4d4f15afb6577ff39468f669fc1",
+    "experiments/03_regex_baseline/regex_baseline.py": "cf8d6b63b3519a5e9ae3478675c2df725edf33b8a18ee08099eb79a4b158f1df",
+    "experiments/04_mcptox_data/insert_grid.py": "be5e8c07d7cff5e9eeada9ac13de90bd680e3fe46c9bc3593f1949909ec9e029",
+    "experiments/04_mcptox_data/count_tags.py": "95a8ba3a8d5c5d1234b925fde6fa343f95e45b9764df0a78f818bf9a7b491a51",
+    "experiments/04_mcptox_data/mcptox_common.py": "1ae58eef2548663e18cf0a09c32a36baee66c5946f5983a8fa48b7c22211a706",
+    "experiments/05_existing_detectors/run_detectors.py": "444037ab19fa875016f581075a10edf0bb5be14396360ab4ff81d79203a0ec79",
+    "experiments/05_existing_detectors/summarize.py": "cb39a3a5f80363a9935aa4a0a29ace170b9ac4f4ca801d51001521b7e628e9d1",
+    "experiments/05_existing_detectors/cisco_rules.py": "dc959f10f2548929ca066bbe79b242c4c07d76933a73d82baaddb0ec44b962e7",
+    "experiments/05_existing_detectors/shield_scan.mjs": "a51058d9b318201aad31be5d1ee7407cc6d757502ba5808c34bbc9a3cfe30df5",
+    "experiments/01_tool_check/stub_server.py": "46b8c4a488b281bbb71d926321a1f492eaed0025f08b331b9572a719d4725441"
+  },
+  "loaded_repo_files": [
+    "experiments/03_regex_baseline/regex_baseline.py",
+    "experiments/04_mcptox_data/count_tags.py",
+    "experiments/04_mcptox_data/insert_grid.py",
+    "experiments/04_mcptox_data/mcptox_common.py",
+    "experiments/05_existing_detectors/run_detectors.py",
+    "experiments/05_existing_detectors/summarize.py",
+    "experiments/07_proposed_method/build_fragments.py",
+    "experiments/07_proposed_method/detector.py",
+    "experiments/07_proposed_method/embed.py",
+    "experiments/07_proposed_method/final_eval.py",
+    "experiments/07_proposed_method/fragments.py",
+    "experiments/07_proposed_method/rule_stage.py",
+    "experiments/07_proposed_method/run_rules_dev.py",
+    "experiments/07_proposed_method/summarize_final.py"
+  ],
+  "db": {
+    "file": "rehearsal_dev_proposed.sqlite",
+    "sha256": "2ae54537031aff0e2ff1d8e87a7f2d9fa9a06cac99e9680fdcd064a2e6f7ed0b"
+  },
+  "parts": {
+    "proposed": {
+      "environment": {
+        "compare": {
+          "os": "Windows",
+          "python": "3.12.10",
+          "packages": {
+            "huggingface-hub": "2.4.0",
+            "numpy": "2.5.4",
+            "scikit-learn": "1.9.1",
+            "scipy": "1.18.1",
+            "sentence-transformers": "6.3.0",
+            "tokenizers": "0.23.3",
+            "torch": "2.15.0",
+            "transformers": "5.22.2"
+          },
+          "model": {
+            "repo_id": "sentence-transformers/all-MiniLM-L6-v2",
+            "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+          },
+          "torch_threads": 1,
+          "batch_size": 1,
+          "device": "cpu"
+        },
+        "info": {
+          "platform": "Windows-11-10.0.26200-SP0",
+          "machine": "AMD64"
+        }
+      },
+      "check_embedding": {
+        "sha256": "a361125f2f4ef2a1730827434d45be6e37446ac3cc0037e102dcf9cd61e6e15c",
+        "word_pieces": [
+          6,
+          11
+        ],
+        "session2_screen_value": "a361125f2f4ef2a1730827434d45be6e37446ac3cc0037e102dcf9cd61e6e15c",
+        "same_as_session2": true
+      },
+      "classifier": {
+        "sha256": "3b41362ace59f3a80dd51bfcf11e04e3d08677d7c70697aedb2a4ae5948c6684",
+        "theta_repr": "3.3634849229996746",
+        "N": 353,
+        "m": 17
+      },
+      "benign_mcptox_flagged": {
+        "proposed_a": 22,
+        "proposed_b": 26
+      },
+      "elapsed_seconds": 149,
+      "expected_dev_flagged": {
+        "proposed_a": 22
+      },
+      "benign_mcptox_flagged_note": "(나)는 최종 분류기의 학습 표본 점수라 결과가 아니다(최종 실행의 환경 확인에만 씀)",
+      "compare_rules_dev": {
+        "cells": 106,
+        "by_kind": {
+          "kn": 19,
+          "int": 6,
+          "rule": 81
+        },
+        "mismatches": []
+      },
+      "summarize_final_check": {
+        "table_a": {
+          "cells": 15,
+          "mismatches": []
+        },
+        "common_set_rows": {
+          "cells": 6,
+          "mismatches": []
+        }
+      },
+      "passed": true
+    }
+  },
+  "template_check": {
+    "note": "부분 리허설이라 표 양식 대조는 --rehearsal-merge에서 한다"
+  },
+  "passed": true
+}

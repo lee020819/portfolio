@@ -1,0 +1,115 @@
+{
+  "what": "임베딩 모델 고정 기록 (04_실험설계.md 4.6.1·4.6.4-3·4.6.8, 구현 세션 2). 파일 이름·크기·해시와 설정값만",
+  "repo_id": "sentence-transformers/all-MiniLM-L6-v2",
+  "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "cache_layout": "<캐시 폴더>/sentence-transformers__all-MiniLM-L6-v2/<revision>/ (기본 캐시 폴더: 저장소 옆 hf_cache)",
+  "files": [
+    {
+      "path": "1_Pooling/config.json",
+      "size": 190,
+      "sha256": "4be450dde3b0273bb9787637cfbd28fe04a7ba6ab9d36ac48e92b11e350ffc23"
+    },
+    {
+      "path": "README.md",
+      "size": 10502,
+      "sha256": "dcd602d2fd35c203a247304a06fec6654a12f7941b739f9221a064fe8dc3b7f0"
+    },
+    {
+      "path": "config.json",
+      "size": 612,
+      "sha256": "953f9c0d463486b10a6871cc2fd59f223b2c70184f49815e7efbcab5d8908b41"
+    },
+    {
+      "path": "config_sentence_transformers.json",
+      "size": 116,
+      "sha256": "061ca9d39661d6c6d6de5ba27f79a1cd5770ea247f8d46412a68a498dc5ac9f3"
+    },
+    {
+      "path": "model.safetensors",
+      "size": 90868376,
+      "sha256": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db"
+    },
+    {
+      "path": "modules.json",
+      "size": 349,
+      "sha256": "84e40c8e006c9b1d6c122e02cba9b02458120b5fb0c87b746c41e0207cf642cf"
+    },
+    {
+      "path": "sentence_bert_config.json",
+      "size": 53,
+      "sha256": "fc1993fde0a95c24ec6c022539d41cf6e2f7c9721e5415d6fb6897472a9cd4b7"
+    },
+    {
+      "path": "special_tokens_map.json",
+      "size": 112,
+      "sha256": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3"
+    },
+    {
+      "path": "tokenizer.json",
+      "size": 466247,
+      "sha256": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037"
+    },
+    {
+      "path": "tokenizer_config.json",
+      "size": 350,
+      "sha256": "acb92769e8195aabd29b7b2137a9e6d6e25c476a4f15aa4355c233426c61576b"
+    },
+    {
+      "path": "vocab.txt",
+      "size": 231508,
+      "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+    }
+  ],
+  "files_total_bytes": 91578415,
+  "repo_files_not_downloaded": 19,
+  "hub_hash_check": {
+    "rule": "LFS 파일은 SHA-256·크기, 나머지는 git blob SHA-1을 Hub 값과 대조",
+    "all_match": true
+  },
+  "config": {
+    "embedding_dimension": 384,
+    "max_seq_length": 256,
+    "do_lower_case": true,
+    "sbert_do_lower_case": false,
+    "hidden_size": 384,
+    "max_position_embeddings": 512,
+    "model_type": "bert",
+    "modules": [
+      "Transformer",
+      "Pooling",
+      "Normalize"
+    ],
+    "pooling_mode_mean_tokens": true
+  },
+  "design_values": {
+    "embedding_dimension": 384,
+    "max_seq_length": 256,
+    "match": {
+      "embedding_dimension": true,
+      "max_seq_length": true
+    }
+  },
+  "license": {
+    "model_card_license": "apache-2.0",
+    "license_files_in_repo": []
+  },
+  "settings": {
+    "normalize_embeddings": true,
+    "batch_size": 1,
+    "torch_threads": 1,
+    "device": "cpu",
+    "offline_env": {
+      "HF_HUB_OFFLINE": "1",
+      "TRANSFORMERS_OFFLINE": "1"
+    },
+    "local_files_only": true,
+    "trust_remote_code": false
+  },
+  "versions_at_download": {
+    "python": "3.12.10",
+    "huggingface-hub": "2.4.0"
+  },
+  "code_sha256": {
+    "07_proposed_method/embed.py": "90dfc27edfa5e51af492eb26e8eaa3f0ba26769bfa6113060b8fb1920353c57a"
+  }
+}

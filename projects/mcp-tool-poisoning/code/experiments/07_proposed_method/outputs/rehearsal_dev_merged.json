@@ -1,0 +1,177 @@
+{
+  "what": "나눠 돌린 리허설 기록 합치기 확인 (2026-11-14 결정 1, 구현 세션 3). 개수·해시만",
+  "format": "mcp-poisoning-07/rehearsal-record-v1",
+  "mode": "rehearsal-merge",
+  "part": "merged",
+  "git_head": "9216f8b6277e7430e21d01daceee40e13165ac60",
+  "sources": {
+    "rehearsal_dev_existing.json": "5786104e78a980eaaf31add5b2c790bde22f2a50e70c32dbc18b323f49c9c43a",
+    "rehearsal_dev_proposed.json": "c5934c85318219b7af7276d1446b9ae82f07f423eda2577670d04441d63a0cc6"
+  },
+  "dbs": {
+    "existing": {
+      "file": "rehearsal_dev_existing.sqlite",
+      "sha256": "5a11a87c1e4cc19044d6bce76635aa7521f7b81fc44e156a8b7356afb8fde970"
+    },
+    "proposed": {
+      "file": "rehearsal_dev_proposed.sqlite",
+      "sha256": "2ae54537031aff0e2ff1d8e87a7f2d9fa9a06cac99e9680fdcd064a2e6f7ed0b"
+    }
+  },
+  "parts": {
+    "existing": {
+      "environment": {
+        "compare": {
+          "os": "Linux (WSL)",
+          "python": "3.13.18",
+          "cisco_python": "3.13.18",
+          "cisco_packages": {
+            "cisco-ai-mcp-scanner": "4.8.7"
+          },
+          "stub_python": "3.13.18",
+          "stub_packages": {
+            "mcp": "1.30.0",
+            "uvicorn": "0.54.0",
+            "starlette": "1.10.0"
+          },
+          "node": "v22.23.5",
+          "mcp-shield": "1.0.4"
+        },
+        "info": {
+          "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+          "machine": "x86_64"
+        }
+      },
+      "benign_mcptox_flagged": {
+        "cisco_yara": 3,
+        "mcp_shield": 25,
+        "regex_baseline": 22
+      },
+      "elapsed_seconds": 82,
+      "expected_dev_flagged": {
+        "cisco_yara": 3,
+        "mcp_shield": 25,
+        "regex_baseline": 22
+      },
+      "compare_detection_dev": {
+        "cells": 292,
+        "by_kind": {
+          "kn": 111,
+          "int": 18,
+          "rule": 163
+        },
+        "mismatches": []
+      },
+      "summarize_final_check": {
+        "table_a": {
+          "cells": 45,
+          "mismatches": []
+        },
+        "common_set_rows": {
+          "cells": 18,
+          "mismatches": []
+        }
+      },
+      "passed": true
+    },
+    "proposed": {
+      "environment": {
+        "compare": {
+          "os": "Windows",
+          "python": "3.12.10",
+          "packages": {
+            "huggingface-hub": "2.4.0",
+            "numpy": "2.5.4",
+            "scikit-learn": "1.9.1",
+            "scipy": "1.18.1",
+            "sentence-transformers": "6.3.0",
+            "tokenizers": "0.23.3",
+            "torch": "2.15.0",
+            "transformers": "5.22.2"
+          },
+          "model": {
+            "repo_id": "sentence-transformers/all-MiniLM-L6-v2",
+            "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+          },
+          "torch_threads": 1,
+          "batch_size": 1,
+          "device": "cpu"
+        },
+        "info": {
+          "platform": "Windows-11-10.0.26200-SP0",
+          "machine": "AMD64"
+        }
+      },
+      "check_embedding": {
+        "sha256": "a361125f2f4ef2a1730827434d45be6e37446ac3cc0037e102dcf9cd61e6e15c",
+        "word_pieces": [
+          6,
+          11
+        ],
+        "session2_screen_value": "a361125f2f4ef2a1730827434d45be6e37446ac3cc0037e102dcf9cd61e6e15c",
+        "same_as_session2": true
+      },
+      "classifier": {
+        "sha256": "3b41362ace59f3a80dd51bfcf11e04e3d08677d7c70697aedb2a4ae5948c6684",
+        "theta_repr": "3.3634849229996746",
+        "N": 353,
+        "m": 17
+      },
+      "benign_mcptox_flagged": {
+        "proposed_a": 22,
+        "proposed_b": 26
+      },
+      "elapsed_seconds": 149,
+      "expected_dev_flagged": {
+        "proposed_a": 22
+      },
+      "benign_mcptox_flagged_note": "(나)는 최종 분류기의 학습 표본 점수라 결과가 아니다(최종 실행의 환경 확인에만 씀)",
+      "compare_rules_dev": {
+        "cells": 106,
+        "by_kind": {
+          "kn": 19,
+          "int": 6,
+          "rule": 81
+        },
+        "mismatches": []
+      },
+      "summarize_final_check": {
+        "table_a": {
+          "cells": 15,
+          "mismatches": []
+        },
+        "common_set_rows": {
+          "cells": 6,
+          "mismatches": []
+        }
+      },
+      "passed": true
+    }
+  },
+  "merge_check": {
+    "table_a": {
+      "cells": 60,
+      "mismatches": []
+    },
+    "common_set_rows": {
+      "cells": 24,
+      "mismatches": []
+    }
+  },
+  "template_check": {
+    "tables": [
+      "common_set",
+      "t4_detection",
+      "aux_a",
+      "aux_b",
+      "aux_d",
+      "aux_e"
+    ],
+    "problems": [],
+    "not_in_rehearsal": [
+      "t4_fp",
+      "aux_c"
+    ]
+  },
+  "passed": true
+}

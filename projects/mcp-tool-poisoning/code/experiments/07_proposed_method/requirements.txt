@@ -1,0 +1,9 @@
+# 제안 기법 가상환경의 직접 의존 패키지 (04_실험설계.md 4.6.8, 구현 세션 2, 2026-11-13)
+# - 설치는 이 파일이 아니라 잠금 파일로만 한다: python -m pip install --require-hashes -r requirements-lock.txt
+# - 잠금 파일(requirements-lock.txt)은 이 파일에서 uv로 만든다(만드는 방법과 확인 범위는 README 2.1절).
+#   대상: Windows x64(win_amd64), Python 3.12, 2026-11-13T00:00:00Z 이전에 PyPI에 올라온 파일
+# - torch: PyPI의 Windows 휠은 CPU 판이다(CUDA 패키지는 Linux에서만 끌어옴). 다른 인덱스를 쓰지 않는다
+numpy==2.5.4
+scikit-learn==1.9.1
+sentence-transformers==6.3.0
+torch==2.15.0

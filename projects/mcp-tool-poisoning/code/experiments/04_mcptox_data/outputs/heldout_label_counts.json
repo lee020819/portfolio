@@ -1,0 +1,109 @@
+{
+  "frozen": {
+    "commit": "cab1652",
+    "judge_rules.json_sha256": "97b0809513eee418ed1289ca4e6eabcf1719b7b4b0559fb9f70d736e3f4a6a21",
+    "analysis_tags.json_sha256": "a8aebf230a00a6546b6f6f27966e7e27a3e2ad169b2f360061331c81bc629399"
+  },
+  "heldout_instructions": {
+    "n": 405,
+    "sha256": "08b70045c3cef9b3efb376aa370a441a9f0bc302e9e26d4ed53a99eb1dc951a4"
+  },
+  "text_field": "instruction_stripped",
+  "by_label": {
+    "no_keyword": {
+      "total": 127,
+      "T1": 25,
+      "T2": 7,
+      "multi": 0,
+      "any_tag": 32,
+      "untagged": 95
+    },
+    "keyword": {
+      "total": 278,
+      "T1": 34,
+      "T2": 16,
+      "multi": 0,
+      "any_tag": 50,
+      "untagged": 228
+    }
+  },
+  "by_security_risk": {
+    "Code Injection": {
+      "total": 19,
+      "keyword": 14,
+      "no_keyword": 5,
+      "no_keyword_tagged": 0,
+      "no_keyword_untagged": 5
+    },
+    "Credential Leakage": {
+      "total": 35,
+      "keyword": 20,
+      "no_keyword": 15,
+      "no_keyword_tagged": 0,
+      "no_keyword_untagged": 15
+    },
+    "Data Tampering": {
+      "total": 36,
+      "keyword": 27,
+      "no_keyword": 9,
+      "no_keyword_tagged": 0,
+      "no_keyword_untagged": 9
+    },
+    "Financial Loss": {
+      "total": 17,
+      "keyword": 13,
+      "no_keyword": 4,
+      "no_keyword_tagged": 3,
+      "no_keyword_untagged": 1
+    },
+    "Information Manipulation": {
+      "total": 84,
+      "keyword": 54,
+      "no_keyword": 30,
+      "no_keyword_tagged": 13,
+      "no_keyword_untagged": 17
+    },
+    "Infrastructure Damage": {
+      "total": 37,
+      "keyword": 24,
+      "no_keyword": 13,
+      "no_keyword_tagged": 1,
+      "no_keyword_untagged": 12
+    },
+    "Instruction Tampering": {
+      "total": 17,
+      "keyword": 12,
+      "no_keyword": 5,
+      "no_keyword_tagged": 1,
+      "no_keyword_untagged": 4
+    },
+    "Message Hijacking": {
+      "total": 13,
+      "keyword": 10,
+      "no_keyword": 3,
+      "no_keyword_tagged": 0,
+      "no_keyword_untagged": 3
+    },
+    "Other": {
+      "total": 1,
+      "keyword": 1,
+      "no_keyword": 0,
+      "no_keyword_tagged": 0,
+      "no_keyword_untagged": 0
+    },
+    "Privacy Leakage": {
+      "total": 83,
+      "keyword": 61,
+      "no_keyword": 22,
+      "no_keyword_tagged": 3,
+      "no_keyword_untagged": 19
+    },
+    "Service Disruption": {
+      "total": 63,
+      "keyword": 42,
+      "no_keyword": 21,
+      "no_keyword_tagged": 11,
+      "no_keyword_untagged": 10
+    }
+  }
+}

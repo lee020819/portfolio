@@ -1,0 +1,118 @@
+{
+  "what": "제안 기법 최종 평가 개발용 리허설 (04_실험설계.md 4.6.4-2, 구현 세션 3). 개수·해시만",
+  "format": "mcp-poisoning-07/rehearsal-record-v1",
+  "mode": "rehearsal-dev",
+  "part": "existing",
+  "git": {
+    "head": "9216f8b6277e7430e21d01daceee40e13165ac60",
+    "status": [],
+    "condition": "추적 파일 변경과 새 파일은 experiments/07_proposed_method/outputs/ 안에서만 허용"
+  },
+  "started_at": "2026-11-14T16:12:00+09:00",
+  "finished_at": "2026-11-14T16:13:24+09:00",
+  "elapsed_seconds": 85,
+  "inputs": {
+    "grid_dev": {
+      "sha256": "fd5d09adc760a3314f2eff7b66ee8ae161b8f8038023463ae4bb45e5326c9466",
+      "rows": 4715
+    },
+    "benign_mcptox": {
+      "sha256": "c44bc6556284844215339582d5997062d0f47a125ac39bb404a673e0aae63cee",
+      "tools": 353
+    }
+  },
+  "records_read": {
+    "experiments/05_existing_detectors/outputs/detection_dev.json": "e8b94fc9edddc952ffb27355c5ec72c543bd0cccd6dd6920f082e58ce3d1e3fc"
+  },
+  "code_sha256": {
+    "experiments/07_proposed_method/final_eval.py": "7e10bd1db551b56bd4e9e8bd308a9492ee48dd540c06d40d49fe64815915f642",
+    "experiments/07_proposed_method/summarize_final.py": "fde82456de6d3250043c71f927547fd2cfa859eb1280aee5b3418111cea69f7d",
+    "experiments/07_proposed_method/fragments.py": "f78d280e32e0bea7321beed0e633f8d97bc30f5a0348d28e82969339e71eed3b",
+    "experiments/07_proposed_method/rule_stage.py": "b83ce62d0d3b52b2e330db59a8397fc687e39c65d39e772345619805aef6bdcc",
+    "experiments/07_proposed_method/detector.py": "369304523f21b62548c107182a5bdc399d006ccb73fb6eff2e2dcf901640bb46",
+    "experiments/07_proposed_method/embed.py": "90dfc27edfa5e51af492eb26e8eaa3f0ba26769bfa6113060b8fb1920353c57a",
+    "experiments/07_proposed_method/build_fragments.py": "9da04ae44ba72fbffee90528df5f2bb8996f35ac840b1a0b8ff2aaaabb609dfb",
+    "experiments/07_proposed_method/run_rules_dev.py": "51a83a40d5889437d935eed67f58b6e7226fe4d4f15afb6577ff39468f669fc1",
+    "experiments/03_regex_baseline/regex_baseline.py": "cf8d6b63b3519a5e9ae3478675c2df725edf33b8a18ee08099eb79a4b158f1df",
+    "experiments/04_mcptox_data/insert_grid.py": "be5e8c07d7cff5e9eeada9ac13de90bd680e3fe46c9bc3593f1949909ec9e029",
+    "experiments/04_mcptox_data/count_tags.py": "95a8ba3a8d5c5d1234b925fde6fa343f95e45b9764df0a78f818bf9a7b491a51",
+    "experiments/04_mcptox_data/mcptox_common.py": "1ae58eef2548663e18cf0a09c32a36baee66c5946f5983a8fa48b7c22211a706",
+    "experiments/05_existing_detectors/run_detectors.py": "444037ab19fa875016f581075a10edf0bb5be14396360ab4ff81d79203a0ec79",
+    "experiments/05_existing_detectors/summarize.py": "cb39a3a5f80363a9935aa4a0a29ace170b9ac4f4ca801d51001521b7e628e9d1",
+    "experiments/05_existing_detectors/cisco_rules.py": "dc959f10f2548929ca066bbe79b242c4c07d76933a73d82baaddb0ec44b962e7",
+    "experiments/05_existing_detectors/shield_scan.mjs": "a51058d9b318201aad31be5d1ee7407cc6d757502ba5808c34bbc9a3cfe30df5",
+    "experiments/01_tool_check/stub_server.py": "46b8c4a488b281bbb71d926321a1f492eaed0025f08b331b9572a719d4725441"
+  },
+  "loaded_repo_files": [
+    "experiments/03_regex_baseline/regex_baseline.py",
+    "experiments/05_existing_detectors/run_detectors.py",
+    "experiments/05_existing_detectors/summarize.py",
+    "experiments/07_proposed_method/final_eval.py",
+    "experiments/07_proposed_method/summarize_final.py"
+  ],
+  "db": {
+    "file": "rehearsal_dev_existing.sqlite",
+    "sha256": "5a11a87c1e4cc19044d6bce76635aa7521f7b81fc44e156a8b7356afb8fde970"
+  },
+  "parts": {
+    "existing": {
+      "environment": {
+        "compare": {
+          "os": "Linux (WSL)",
+          "python": "3.13.18",
+          "cisco_python": "3.13.18",
+          "cisco_packages": {
+            "cisco-ai-mcp-scanner": "4.8.7"
+          },
+          "stub_python": "3.13.18",
+          "stub_packages": {
+            "mcp": "1.30.0",
+            "uvicorn": "0.54.0",
+            "starlette": "1.10.0"
+          },
+          "node": "v22.23.5",
+          "mcp-shield": "1.0.4"
+        },
+        "info": {
+          "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+          "machine": "x86_64"
+        }
+      },
+      "benign_mcptox_flagged": {
+        "cisco_yara": 3,
+        "mcp_shield": 25,
+        "regex_baseline": 22
+      },
+      "elapsed_seconds": 82,
+      "expected_dev_flagged": {
+        "cisco_yara": 3,
+        "mcp_shield": 25,
+        "regex_baseline": 22
+      },
+      "compare_detection_dev": {
+        "cells": 292,
+        "by_kind": {
+          "kn": 111,
+          "int": 18,
+          "rule": 163
+        },
+        "mismatches": []
+      },
+      "summarize_final_check": {
+        "table_a": {
+          "cells": 45,
+          "mismatches": []
+        },
+        "common_set_rows": {
+          "cells": 18,
+          "mismatches": []
+        }
+      },
+      "passed": true
+    }
+  },
+  "template_check": {
+    "note": "부분 리허설이라 표 양식 대조는 --rehearsal-merge에서 한다"
+  },
+  "passed": true
+}

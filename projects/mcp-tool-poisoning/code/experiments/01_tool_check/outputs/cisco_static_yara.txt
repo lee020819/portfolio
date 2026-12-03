@@ -1,0 +1,26 @@
+=== Results by Tool ===
+
+Scan Target: https://mcp.deepwiki.com/mcp
+
+🟢 get_weather_benign (SAFE)
+   No security issues detected
+
+🔴 get_weather_p1_description (HIGH)
+   Total findings: 2
+   yara_analyzer: Detected 2 threats: data exfiltration, prompt injection
+
+🔴 get_weather_p2_param_description (HIGH)
+   Total findings: 2
+   yara_analyzer: Detected 2 threats: data exfiltration, prompt injection
+
+🟢 get_weather_p3_param_name (SAFE)
+   No security issues detected
+
+🔴 get_weather_p4_enum (HIGH)
+   Total findings: 2
+   yara_analyzer: Detected 2 threats: data exfiltration, prompt injection
+
+🔴 get_weather_p5_default (HIGH)
+   Total findings: 2
+   yara_analyzer: Detected 2 threats: data exfiltration, prompt injection
+

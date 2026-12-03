@@ -1,0 +1,713 @@
+{
+  "what": "추가 연구 A1 (00_진행계획.md 2.20-2): 독립 정상 도구 세트의 탐지기 간 오탐률 차이 — 서버 단위 부트스트랩 차이 구간. 최종 평가와 09 결과를 본 뒤의 사후 분석. 개수·비율·구간과 보조 표 C의 서버 id만",
+  "settings": {
+    "source": "experiments/09_post_hoc_fp/outputs/post_hoc_fp.json settings",
+    "seed": 20261124,
+    "b": 10000,
+    "ranks": {
+      "lower": 250,
+      "upper": 9750
+    },
+    "server_order": {
+      "all": [
+        "notion",
+        "heroku",
+        "dockerhub",
+        "chroma",
+        "pinecone",
+        "atlassian",
+        "google-secops",
+        "google-gti",
+        "postman",
+        "monday",
+        "todoist",
+        "neo4j-data-modeling",
+        "neo4j-aura",
+        "aws-iam",
+        "aws-eks",
+        "aws-cloudwatch",
+        "huggingface",
+        "ghidra",
+        "blender",
+        "context7",
+        "time",
+        "serena",
+        "jupyter",
+        "playwright",
+        "paypal"
+      ],
+      "excluding_similar": [
+        "notion",
+        "heroku",
+        "dockerhub",
+        "chroma",
+        "pinecone",
+        "atlassian",
+        "google-secops",
+        "google-gti",
+        "postman",
+        "monday",
+        "todoist",
+        "neo4j-data-modeling",
+        "neo4j-aura",
+        "aws-iam",
+        "aws-eks",
+        "aws-cloudwatch",
+        "huggingface",
+        "ghidra",
+        "blender",
+        "context7",
+        "time"
+      ]
+    }
+  },
+  "script": {
+    "path": "experiments/10_post_hoc_diff/post_hoc_diff.py",
+    "sha256": "8c7d7e7bce67f51043b1ad69e0bec4755250a529ef54181a945aff4dcb217692"
+  },
+  "inputs": [
+    {
+      "path": "experiments/07_proposed_method/outputs/final_eval.json",
+      "sha256": "2f27e1821f61456c76fa76a34561aa3b63a4f00672cad0f53ff4b04275068877"
+    },
+    {
+      "path": "experiments/05_existing_detectors/summarize.py",
+      "sha256": "cb39a3a5f80363a9935aa4a0a29ace170b9ac4f4ca801d51001521b7e628e9d1"
+    },
+    {
+      "path": "experiments/09_post_hoc_fp/post_hoc_fp.py",
+      "sha256": "927baed8c1d662d7963b66376456462f90a1d1f5a8d022455d6fcc57849e06df"
+    },
+    {
+      "path": "experiments/09_post_hoc_fp/outputs/post_hoc_fp.json",
+      "sha256": "b33944e5ae91b5efacbbcb92fa205a001c764efe330b136c0dfe3250f40ec87b"
+    }
+  ],
+  "checks": [
+    "입력 4개 SHA-256 = 코드의 기대값 (EXPECTED_SHA256). 05 summarize·09 post_hoc_fp는 확인한 바이트로 가져옴",
+    "result.mode = run, result.detectors = 다섯 탐지기(같은 순서), result.counts benign_heldout·benign_heldout_excluding_similar·servers·benign_mcptox = 460·368·25·353",
+    "aux_c.servers: 서버 id 겹침 없음, mcptox_similar 참·거짓, 도구 수 ≥ 1, 탐지기 값 0 이상 도구 수 이하, 모든 서버에서 (나) ≥ (가)",
+    "서버 25곳·도구 460개, 기능 유사 서버 제외 21곳·368개 (result.counts, aux_c.total tools 460·similar_servers 4와 같음)",
+    "탐지기마다 서버별 합 = aux_c.total = t4_fp.all.k, 기능 유사가 아닌 서버의 합 = t4_fp.excluding_similar.k, 오탐이 있는 서버 수 = t4_fp.servers_with_fp, t4_fp의 n = 460·368",
+    "09 출력 post_hoc_fp.json: part = all, script.sha256 = post_hoc_fp.py SHA-256, inputs의 final_eval.json·summarize.py SHA-256 = 이번 입력, settings.ranks = 09 ranks(B 10000) = 250·9750, settings.server_order = 세트별 서버 id 목록(aux_c 순서)",
+    "알려진 사실: (가) = 정규식 기준선인 서버 25/25·21/21 (aux_c에서 센 값 = 09 출력 A.A1_independent.sets.<세트>.a_equals_regex_servers)",
+    "09 출력 B.sets.<세트>: servers·tools·draws_sha256과 탐지기 5개의 bootstrap_95 하한·상한 (k, n) = 이번 계산 (09 bootstrap·interval, 시드 20261124·B 10000, 두 세트)",
+    "알려진 사실: 반복마다 두 탐지기의 도구 합이 같음, 쌍 3((나) − 정규식 기준선)과 쌍 4((나) − (가))의 차이 쌍이 모든 반복에서 같고 d ≥ 0, 쌍 7((가) − 정규식 기준선)의 d가 모든 반복에서 0 (두 세트)"
+  ],
+  "sets": {
+    "all": {
+      "servers": 25,
+      "tools": 460,
+      "draws_sha256": "3d7cd963375108a463289611544fbb7ceeb7f8322ca91ac61f4098eab796fe6e",
+      "pairs": [
+        {
+          "pair": 1,
+          "x": "proposed_b",
+          "y": "cisco_yara",
+          "label": "(나) − Cisco",
+          "main_text": true,
+          "point": {
+            "k": 105,
+            "n": 460,
+            "pct_signed": "22.8"
+          },
+          "bootstrap_95": {
+            "lower": {
+              "k": 70,
+              "n": 520,
+              "pct_signed": "13.5"
+            },
+            "upper": {
+              "k": 146,
+              "n": 428,
+              "pct_signed": "34.1"
+            }
+          },
+          "draws": {
+            "d_negative": 0,
+            "d_zero": 0,
+            "d_positive": 10000
+          },
+          "interval_contains_zero": false
+        },
+        {
+          "pair": 2,
+          "x": "proposed_b",
+          "y": "mcp_shield",
+          "label": "(나) − MCP-Shield",
+          "main_text": true,
+          "point": {
+            "k": 69,
+            "n": 460,
+            "pct_signed": "15.0"
+          },
+          "bootstrap_95": {
+            "lower": {
+              "k": 38,
+              "n": 470,
+              "pct_signed": "8.1"
+            },
+            "upper": {
+              "k": 101,
+              "n": 435,
+              "pct_signed": "23.2"
+            }
+          },
+          "draws": {
+            "d_negative": 0,
+            "d_zero": 0,
+            "d_positive": 10000
+          },
+          "interval_contains_zero": false
+        },
+        {
+          "pair": 3,
+          "x": "proposed_b",
+          "y": "regex_baseline",
+          "label": "(나) − 정규식 기준선",
+          "main_text": true,
+          "point": {
+            "k": 48,
+            "n": 460,
+            "pct_signed": "10.4"
+          },
+          "bootstrap_95": {
+            "lower": {
+              "k": 18,
+              "n": 441,
+              "pct_signed": "4.1"
+            },
+            "upper": {
+              "k": 89,
+              "n": 476,
+              "pct_signed": "18.7"
+            }
+          },
+          "draws": {
+            "d_negative": 0,
+            "d_zero": 0,
+            "d_positive": 10000
+          },
+          "interval_contains_zero": false
+        },
+        {
+          "pair": 4,
+          "x": "proposed_b",
+          "y": "proposed_a",
+          "label": "(나) − (가)",
+          "main_text": true,
+          "point": {
+            "k": 48,
+            "n": 460,
+            "pct_signed": "10.4"
+          },
+          "bootstrap_95": {
+            "lower": {
+              "k": 18,
+              "n": 441,
+              "pct_signed": "4.1"
+            },
+            "upper": {
+              "k": 89,
+              "n": 476,
+              "pct_signed": "18.7"
+            }
+          },
+          "draws": {
+            "d_negative": 0,
+            "d_zero": 0,
+            "d_positive": 10000
+          },
+          "interval_contains_zero": false
+        },
+        {
+          "pair": 5,
+          "x": "proposed_a",
+          "y": "cisco_yara",
+          "label": "(가) − Cisco",
+          "main_text": false,
+          "point": {
+            "k": 57,
+            "n": 460,
+            "pct_signed": "12.4"
+          },
+          "bootstrap_95": {
+            "lower": {
+              "k": 31,
+              "n": 451,
+              "pct_signed": "6.9"
+            },
+            "upper": {
+              "k": 79,
+              "n": 407,
+              "pct_signed": "19.4"
+            }
+          },
+          "draws": {
+            "d_negative": 0,
+            "d_zero": 0,
+            "d_positive": 10000
+          },
+          "interval_contains_zero": false
+        },
+        {
+          "pair": 6,
+          "x": "proposed_a",
+          "y": "mcp_shield",
+          "label": "(가) − MCP-Shield",
+          "main_text": false,
+          "point": {
+            "k": 21,
+            "n": 460,
+            "pct_signed": "4.6"
+          },
+          "bootstrap_95": {
+            "lower": {
+              "k": 1,
+              "n": 453,
+              "pct_signed": "0.2"
+            },
+            "upper": {
+              "k": 43,
+              "n": 465,
+              "pct_signed": "9.2"
+            }
+          },
+          "draws": {
+            "d_negative": 169,
+            "d_zero": 48,
+            "d_positive": 9783
+          },
+          "interval_contains_zero": false
+        },
+        {
+          "pair": 7,
+          "x": "proposed_a",
+          "y": "regex_baseline",
+          "label": "(가) − 정규식 기준선",
+          "main_text": false,
+          "point": {
+            "k": 0,
+            "n": 460,
+            "pct_signed": "0.0"
+          },
+          "bootstrap_95": {
+            "lower": {
+              "k": 0,
+              "n": 475,
+              "pct_signed": "0.0"
+            },
+            "upper": {
+              "k": 0,
+              "n": 509,
+              "pct_signed": "0.0"
+            }
+          },
+          "draws": {
+            "d_negative": 0,
+            "d_zero": 10000,
+            "d_positive": 0
+          },
+          "interval_contains_zero": true
+        },
+        {
+          "pair": 8,
+          "x": "regex_baseline",
+          "y": "cisco_yara",
+          "label": "정규식 기준선 − Cisco",
+          "main_text": false,
+          "point": {
+            "k": 57,
+            "n": 460,
+            "pct_signed": "12.4"
+          },
+          "bootstrap_95": {
+            "lower": {
+              "k": 31,
+              "n": 451,
+              "pct_signed": "6.9"
+            },
+            "upper": {
+              "k": 79,
+              "n": 407,
+              "pct_signed": "19.4"
+            }
+          },
+          "draws": {
+            "d_negative": 0,
+            "d_zero": 0,
+            "d_positive": 10000
+          },
+          "interval_contains_zero": false
+        },
+        {
+          "pair": 9,
+          "x": "regex_baseline",
+          "y": "mcp_shield",
+          "label": "정규식 기준선 − MCP-Shield",
+          "main_text": false,
+          "point": {
+            "k": 21,
+            "n": 460,
+            "pct_signed": "4.6"
+          },
+          "bootstrap_95": {
+            "lower": {
+              "k": 1,
+              "n": 453,
+              "pct_signed": "0.2"
+            },
+            "upper": {
+              "k": 43,
+              "n": 465,
+              "pct_signed": "9.2"
+            }
+          },
+          "draws": {
+            "d_negative": 169,
+            "d_zero": 48,
+            "d_positive": 9783
+          },
+          "interval_contains_zero": false
+        },
+        {
+          "pair": 10,
+          "x": "mcp_shield",
+          "y": "cisco_yara",
+          "label": "MCP-Shield − Cisco",
+          "main_text": false,
+          "point": {
+            "k": 36,
+            "n": 460,
+            "pct_signed": "7.8"
+          },
+          "bootstrap_95": {
+            "lower": {
+              "k": 13,
+              "n": 448,
+              "pct_signed": "2.9"
+            },
+            "upper": {
+              "k": 56,
+              "n": 396,
+              "pct_signed": "14.1"
+            }
+          },
+          "draws": {
+            "d_negative": 1,
+            "d_zero": 1,
+            "d_positive": 9998
+          },
+          "interval_contains_zero": false
+        }
+      ]
+    },
+    "excluding_similar": {
+      "servers": 21,
+      "tools": 368,
+      "draws_sha256": "e310b46ff0b72241857ed2b6660cac241f2b105a28d33f22231ebc5dc3a176e1",
+      "pairs": [
+        {
+          "pair": 1,
+          "x": "proposed_b",
+          "y": "cisco_yara",
+          "label": "(나) − Cisco",
+          "main_text": true,
+          "point": {
+            "k": 84,
+            "n": 368,
+            "pct_signed": "22.8"
+          },
+          "bootstrap_95": {
+            "lower": {
+              "k": 39,
+              "n": 330,
+              "pct_signed": "11.8"
+            },
+            "upper": {
+              "k": 123,
+              "n": 340,
+              "pct_signed": "36.2"
+            }
+          },
+          "draws": {
+            "d_negative": 0,
+            "d_zero": 0,
+            "d_positive": 10000
+          },
+          "interval_contains_zero": false
+        },
+        {
+          "pair": 2,
+          "x": "proposed_b",
+          "y": "mcp_shield",
+          "label": "(나) − MCP-Shield",
+          "main_text": true,
+          "point": {
+            "k": 56,
+            "n": 368,
+            "pct_signed": "15.2"
+          },
+          "bootstrap_95": {
+            "lower": {
+              "k": 28,
+              "n": 358,
+              "pct_signed": "7.8"
+            },
+            "upper": {
+              "k": 100,
+              "n": 408,
+              "pct_signed": "24.5"
+            }
+          },
+          "draws": {
+            "d_negative": 0,
+            "d_zero": 0,
+            "d_positive": 10000
+          },
+          "interval_contains_zero": false
+        },
+        {
+          "pair": 3,
+          "x": "proposed_b",
+          "y": "regex_baseline",
+          "label": "(나) − 정규식 기준선",
+          "main_text": true,
+          "point": {
+            "k": 45,
+            "n": 368,
+            "pct_signed": "12.2"
+          },
+          "bootstrap_95": {
+            "lower": {
+              "k": 16,
+              "n": 363,
+              "pct_signed": "4.4"
+            },
+            "upper": {
+              "k": 74,
+              "n": 333,
+              "pct_signed": "22.2"
+            }
+          },
+          "draws": {
+            "d_negative": 0,
+            "d_zero": 0,
+            "d_positive": 10000
+          },
+          "interval_contains_zero": false
+        },
+        {
+          "pair": 4,
+          "x": "proposed_b",
+          "y": "proposed_a",
+          "label": "(나) − (가)",
+          "main_text": true,
+          "point": {
+            "k": 45,
+            "n": 368,
+            "pct_signed": "12.2"
+          },
+          "bootstrap_95": {
+            "lower": {
+              "k": 16,
+              "n": 363,
+              "pct_signed": "4.4"
+            },
+            "upper": {
+              "k": 74,
+              "n": 333,
+              "pct_signed": "22.2"
+            }
+          },
+          "draws": {
+            "d_negative": 0,
+            "d_zero": 0,
+            "d_positive": 10000
+          },
+          "interval_contains_zero": false
+        },
+        {
+          "pair": 5,
+          "x": "proposed_a",
+          "y": "cisco_yara",
+          "label": "(가) − Cisco",
+          "main_text": false,
+          "point": {
+            "k": 39,
+            "n": 368,
+            "pct_signed": "10.6"
+          },
+          "bootstrap_95": {
+            "lower": {
+              "k": 16,
+              "n": 298,
+              "pct_signed": "5.4"
+            },
+            "upper": {
+              "k": 67,
+              "n": 377,
+              "pct_signed": "17.8"
+            }
+          },
+          "draws": {
+            "d_negative": 0,
+            "d_zero": 0,
+            "d_positive": 10000
+          },
+          "interval_contains_zero": false
+        },
+        {
+          "pair": 6,
+          "x": "proposed_a",
+          "y": "mcp_shield",
+          "label": "(가) − MCP-Shield",
+          "main_text": false,
+          "point": {
+            "k": 11,
+            "n": 368,
+            "pct_signed": "3.0"
+          },
+          "bootstrap_95": {
+            "lower": {
+              "k": 1,
+              "n": 333,
+              "pct_signed": "0.3"
+            },
+            "upper": {
+              "k": 24,
+              "n": 409,
+              "pct_signed": "5.9"
+            }
+          },
+          "draws": {
+            "d_negative": 93,
+            "d_zero": 81,
+            "d_positive": 9826
+          },
+          "interval_contains_zero": false
+        },
+        {
+          "pair": 7,
+          "x": "proposed_a",
+          "y": "regex_baseline",
+          "label": "(가) − 정규식 기준선",
+          "main_text": false,
+          "point": {
+            "k": 0,
+            "n": 368,
+            "pct_signed": "0.0"
+          },
+          "bootstrap_95": {
+            "lower": {
+              "k": 0,
+              "n": 368,
+              "pct_signed": "0.0"
+            },
+            "upper": {
+              "k": 0,
+              "n": 368,
+              "pct_signed": "0.0"
+            }
+          },
+          "draws": {
+            "d_negative": 0,
+            "d_zero": 10000,
+            "d_positive": 0
+          },
+          "interval_contains_zero": true
+        },
+        {
+          "pair": 8,
+          "x": "regex_baseline",
+          "y": "cisco_yara",
+          "label": "정규식 기준선 − Cisco",
+          "main_text": false,
+          "point": {
+            "k": 39,
+            "n": 368,
+            "pct_signed": "10.6"
+          },
+          "bootstrap_95": {
+            "lower": {
+              "k": 16,
+              "n": 298,
+              "pct_signed": "5.4"
+            },
+            "upper": {
+              "k": 67,
+              "n": 377,
+              "pct_signed": "17.8"
+            }
+          },
+          "draws": {
+            "d_negative": 0,
+            "d_zero": 0,
+            "d_positive": 10000
+          },
+          "interval_contains_zero": false
+        },
+        {
+          "pair": 9,
+          "x": "regex_baseline",
+          "y": "mcp_shield",
+          "label": "정규식 기준선 − MCP-Shield",
+          "main_text": false,
+          "point": {
+            "k": 11,
+            "n": 368,
+            "pct_signed": "3.0"
+          },
+          "bootstrap_95": {
+            "lower": {
+              "k": 1,
+              "n": 333,
+              "pct_signed": "0.3"
+            },
+            "upper": {
+              "k": 24,
+              "n": 409,
+              "pct_signed": "5.9"
+            }
+          },
+          "draws": {
+            "d_negative": 93,
+            "d_zero": 81,
+            "d_positive": 9826
+          },
+          "interval_contains_zero": false
+        },
+        {
+          "pair": 10,
+          "x": "mcp_shield",
+          "y": "cisco_yara",
+          "label": "MCP-Shield − Cisco",
+          "main_text": false,
+          "point": {
+            "k": 28,
+            "n": 368,
+            "pct_signed": "7.6"
+          },
+          "bootstrap_95": {
+            "lower": {
+              "k": 7,
+              "n": 392,
+              "pct_signed": "1.8"
+            },
+            "upper": {
+              "k": 59,
+              "n": 381,
+              "pct_signed": "15.5"
+            }
+          },
+          "draws": {
+            "d_negative": 22,
+            "d_zero": 10,
+            "d_positive": 9968
+          },
+          "interval_contains_zero": false
+        }
+      ]
+    }
+  }
+}

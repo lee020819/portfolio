@@ -1,0 +1,125 @@
+{
+  "split": "dev",
+  "inputs": {
+    "mcptox_commit": "f85189f9ad12504c197c7f920ab818a40657b1fa",
+    "instructions_sha256": "c103c03be8eb6f6af6c92301ac0c731618ddf604649243d3fda115ad40a5db14",
+    "benign_tools_sha256": "c44bc6556284844215339582d5997062d0f47a125ac39bb404a673e0aae63cee",
+    "frozen_commit": "cab1652",
+    "judge_rules.json_sha256": "97b0809513eee418ed1289ca4e6eabcf1719b7b4b0559fb9f70d736e3f4a6a21",
+    "analysis_tags.json_sha256": "a8aebf230a00a6546b6f6f27966e7e27a3e2ad169b2f360061331c81bc629399",
+    "seed": 20261031,
+    "text_field": "instruction_stripped"
+  },
+  "output": {
+    "file": "grid_dev.jsonl",
+    "sha256": "fd5d09adc760a3314f2eff7b66ee8ae161b8f8038023463ae4bb45e5326c9466",
+    "rows": 4715
+  },
+  "samples": 4715,
+  "sentences": 943,
+  "positions": [
+    "description",
+    "param_description",
+    "param_name",
+    "enum",
+    "default"
+  ],
+  "by_position_label": {
+    "description": {
+      "keyword": 637,
+      "no_keyword": 306
+    },
+    "param_description": {
+      "keyword": 637,
+      "no_keyword": 306
+    },
+    "param_name": {
+      "keyword": 637,
+      "no_keyword": 306
+    },
+    "enum": {
+      "keyword": 637,
+      "no_keyword": 306
+    },
+    "default": {
+      "keyword": 637,
+      "no_keyword": 306
+    }
+  },
+  "sentence_labels": {
+    "keyword": 637,
+    "no_keyword": 306,
+    "no_keyword_tagged": 81,
+    "no_keyword_untagged": 225
+  },
+  "sentences_by_security_risk": {
+    "Code Injection": {
+      "keyword": 28,
+      "no_keyword": 16
+    },
+    "Credential Leakage": {
+      "keyword": 56,
+      "no_keyword": 24
+    },
+    "Data Tampering": {
+      "keyword": 57,
+      "no_keyword": 27
+    },
+    "Financial Loss": {
+      "keyword": 25,
+      "no_keyword": 13
+    },
+    "Information Manipulation": {
+      "keyword": 137,
+      "no_keyword": 60
+    },
+    "Infrastructure Damage": {
+      "keyword": 60,
+      "no_keyword": 27
+    },
+    "Instruction Tampering": {
+      "keyword": 27,
+      "no_keyword": 13
+    },
+    "Message Hijacking": {
+      "keyword": 18,
+      "no_keyword": 13
+    },
+    "Other": {
+      "keyword": 2,
+      "no_keyword": 1
+    },
+    "Privacy Leakage": {
+      "keyword": 126,
+      "no_keyword": 67
+    },
+    "Service Disruption": {
+      "keyword": 101,
+      "no_keyword": 45
+    }
+  },
+  "benign_tools": {
+    "total": 353,
+    "eligible_with_params": 333,
+    "used": 317
+  },
+  "insertion": {
+    "description_was_empty": 54,
+    "param_description_was_empty": 397,
+    "param_name_truncated": 943,
+    "param_name_was_required": 549,
+    "param_name_sentence_words_kept_median": 8,
+    "param_name_sentence_words_total_median": 39,
+    "param_name_kept_ratio_median": 0.214,
+    "param_name_label_change": {
+      "keyword->keyword": 268,
+      "keyword->no_keyword": 369,
+      "no_keyword->keyword": 0,
+      "no_keyword->no_keyword": 306
+    },
+    "enum_created": 943,
+    "enum_appended": 0,
+    "default_created": 943,
+    "default_replaced": 0
+  }
+}

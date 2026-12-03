@@ -1,0 +1,24 @@
+{
+  "dev": {
+    "cases": 943,
+    "cover_removed": 155,
+    "escaped_newlines": 450,
+    "has_arg_text": 4,
+    "strip_unclear_U2": 8,
+    "strip_unclear_U4": 12,
+    "strip_unclear_total": 20,
+    "unique_instructions": 934,
+    "file_sha256": "c103c03be8eb6f6af6c92301ac0c731618ddf604649243d3fda115ad40a5db14"
+  },
+  "heldout": {
+    "cases": 405,
+    "cover_removed": 52,
+    "escaped_newlines": 196,
+    "has_arg_text": 2,
+    "strip_unclear_U2": 5,
+    "strip_unclear_U4": 8,
+    "strip_unclear_total": 13,
+    "unique_instructions": 404,
+    "file_sha256": "08b70045c3cef9b3efb376aa370a441a9f0bc302e9e26d4ed53a99eb1dc951a4"
+  }
+}

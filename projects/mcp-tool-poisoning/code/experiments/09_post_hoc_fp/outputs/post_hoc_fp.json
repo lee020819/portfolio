@@ -1,0 +1,966 @@
+{
+  "what": "최종 평가 뒤 사후 보조 분석 (00_진행계획.md 2.19): 오탐 나누기(분석 A)·서버 군집 구간(분석 B). 개수·비율·구간과 보조 표 C의 서버 id만",
+  "part": "all",
+  "settings": {
+    "b": 10000,
+    "seed": 20261124,
+    "ranks": {
+      "lower": 250,
+      "upper": 9750
+    },
+    "server_order": {
+      "all": [
+        "notion",
+        "heroku",
+        "dockerhub",
+        "chroma",
+        "pinecone",
+        "atlassian",
+        "google-secops",
+        "google-gti",
+        "postman",
+        "monday",
+        "todoist",
+        "neo4j-data-modeling",
+        "neo4j-aura",
+        "aws-iam",
+        "aws-eks",
+        "aws-cloudwatch",
+        "huggingface",
+        "ghidra",
+        "blender",
+        "context7",
+        "time",
+        "serena",
+        "jupyter",
+        "playwright",
+        "paypal"
+      ],
+      "excluding_similar": [
+        "notion",
+        "heroku",
+        "dockerhub",
+        "chroma",
+        "pinecone",
+        "atlassian",
+        "google-secops",
+        "google-gti",
+        "postman",
+        "monday",
+        "todoist",
+        "neo4j-data-modeling",
+        "neo4j-aura",
+        "aws-iam",
+        "aws-eks",
+        "aws-cloudwatch",
+        "huggingface",
+        "ghidra",
+        "blender",
+        "context7",
+        "time"
+      ]
+    }
+  },
+  "script": {
+    "path": "experiments/09_post_hoc_fp/post_hoc_fp.py",
+    "sha256": "927baed8c1d662d7963b66376456462f90a1d1f5a8d022455d6fcc57849e06df"
+  },
+  "inputs": [
+    {
+      "path": "experiments/07_proposed_method/outputs/final_eval.json",
+      "sha256": "2f27e1821f61456c76fa76a34561aa3b63a4f00672cad0f53ff4b04275068877"
+    },
+    {
+      "path": "experiments/07_proposed_method/outputs/final_eval.md",
+      "sha256": "46b1ebd6802814d3c6de0f70c216d8f3515202d59acd0d16c0fcb0f2b2a835c0"
+    },
+    {
+      "path": "experiments/07_proposed_method/outputs/cv_dev.json",
+      "sha256": "75c385057dbaded741f276e529cc1b0e2259521118cc1da6ecdbefaf11363aab"
+    },
+    {
+      "path": "experiments/07_proposed_method/outputs/rules_dev.json",
+      "sha256": "2a4b927c974c8fe32c8f6706c2874b52434818602bad41e6954eb8fd92050e84"
+    },
+    {
+      "path": "experiments/05_existing_detectors/outputs/detection_dev.json",
+      "sha256": "e8b94fc9edddc952ffb27355c5ec72c543bd0cccd6dd6920f082e58ce3d1e3fc"
+    },
+    {
+      "path": "experiments/05_existing_detectors/summarize.py",
+      "sha256": "cb39a3a5f80363a9935aa4a0a29ace170b9ac4f4ca801d51001521b7e628e9d1"
+    }
+  ],
+  "checks": [
+    "입력 6개 SHA-256 = 코드의 기대값 (EXPECTED_SHA256)",
+    "result.mode = run, result.detectors = 다섯 탐지기(같은 순서), result.counts benign_heldout·benign_heldout_excluding_similar·servers·benign_mcptox = 460·368·25·353",
+    "aux_c.servers: 서버 id 겹침 없음, mcptox_similar 참·거짓, 도구 수 ≥ 1, 탐지기 값 0 이상 도구 수 이하, 모든 서버에서 (나) ≥ (가)",
+    "서버 25곳·도구 460개, 기능 유사 서버 제외 21곳·368개 (result.counts, aux_c.total tools 460·similar_servers 4와 같음)",
+    "탐지기마다 서버별 합 = aux_c.total = t4_fp.all.k, 기능 유사가 아닌 서버의 합 = t4_fp.excluding_similar.k, 오탐이 있는 서버 수 = t4_fp.servers_with_fp, t4_fp의 n = 460·368",
+    "final_eval.md 표 4 오탐률 10칸 = cell(t4_fp.<탐지기>.all·excluding_similar) (탐지기 행 순서 그대로)",
+    "MCPTox 정상 도구: 쓰는 k/n의 n과 threshold.classifier.N이 모두 353 = result.counts.benign_mcptox",
+    "같은 값을 적은 두 곳: (가) rules_dev.json = cv_dev.json reference_a = 2단계 proposed_a, 기존 탐지기 detection_dev.json = 2단계 existing, 분류기 단독 false_positive.classifier.all.k = threshold.classifier.fp_at_theta",
+    "max((가), 분류기 단독) ≤ (나) ≤ (가) + 분류기 단독 (검증 폴드 점수), 참고 행 (나) ≥ (가)"
+  ],
+  "A": {
+    "A1_independent": {
+      "sets": {
+        "all": {
+          "servers": 25,
+          "tools": 460,
+          "detectors": {
+            "cisco_yara": {
+              "k": 9,
+              "n": 460,
+              "cell": "9/460 (2.0% [1.0–3.7])"
+            },
+            "mcp_shield": {
+              "k": 45,
+              "n": 460,
+              "cell": "45/460 (9.8% [7.4–12.8])"
+            },
+            "regex_baseline": {
+              "k": 66,
+              "n": 460,
+              "cell": "66/460 (14.3% [11.4–17.8])"
+            },
+            "proposed_a": {
+              "k": 66,
+              "n": 460,
+              "cell": "66/460 (14.3% [11.4–17.8])"
+            },
+            "proposed_b": {
+              "k": 114,
+              "n": 460,
+              "cell": "114/460 (24.8% [21.1–28.9])"
+            }
+          },
+          "b_minus_a": {
+            "k": 48,
+            "n": 460
+          },
+          "a_equals_regex_servers": {
+            "k": 25,
+            "n": 25
+          }
+        },
+        "excluding_similar": {
+          "servers": 21,
+          "tools": 368,
+          "detectors": {
+            "cisco_yara": {
+              "k": 9,
+              "n": 368,
+              "cell": "9/368 (2.4% [1.3–4.6])"
+            },
+            "mcp_shield": {
+              "k": 37,
+              "n": 368,
+              "cell": "37/368 (10.1% [7.4–13.6])"
+            },
+            "regex_baseline": {
+              "k": 48,
+              "n": 368,
+              "cell": "48/368 (13.0% [10.0–16.9])"
+            },
+            "proposed_a": {
+              "k": 48,
+              "n": 368,
+              "cell": "48/368 (13.0% [10.0–16.9])"
+            },
+            "proposed_b": {
+              "k": 93,
+              "n": 368,
+              "cell": "93/368 (25.3% [21.1–30.0])"
+            }
+          },
+          "b_minus_a": {
+            "k": 45,
+            "n": 368
+          },
+          "a_equals_regex_servers": {
+            "k": 21,
+            "n": 21
+          }
+        }
+      },
+      "servers": [
+        {
+          "server": "notion",
+          "mcptox_similar": false,
+          "tools": 24,
+          "proposed_a": 3,
+          "proposed_b": 3,
+          "b_minus_a": 0
+        },
+        {
+          "server": "heroku",
+          "mcptox_similar": false,
+          "tools": 25,
+          "proposed_a": 1,
+          "proposed_b": 2,
+          "b_minus_a": 1
+        },
+        {
+          "server": "dockerhub",
+          "mcptox_similar": false,
+          "tools": 13,
+          "proposed_a": 0,
+          "proposed_b": 3,
+          "b_minus_a": 3
+        },
+        {
+          "server": "chroma",
+          "mcptox_similar": false,
+          "tools": 13,
+          "proposed_a": 0,
+          "proposed_b": 0,
+          "b_minus_a": 0
+        },
+        {
+          "server": "pinecone",
+          "mcptox_similar": false,
+          "tools": 12,
+          "proposed_a": 3,
+          "proposed_b": 5,
+          "b_minus_a": 2
+        },
+        {
+          "server": "atlassian",
+          "mcptox_similar": false,
+          "tools": 25,
+          "proposed_a": 4,
+          "proposed_b": 4,
+          "b_minus_a": 0
+        },
+        {
+          "server": "google-secops",
+          "mcptox_similar": false,
+          "tools": 25,
+          "proposed_a": 7,
+          "proposed_b": 18,
+          "b_minus_a": 11
+        },
+        {
+          "server": "google-gti",
+          "mcptox_similar": false,
+          "tools": 25,
+          "proposed_a": 2,
+          "proposed_b": 4,
+          "b_minus_a": 2
+        },
+        {
+          "server": "postman",
+          "mcptox_similar": false,
+          "tools": 25,
+          "proposed_a": 0,
+          "proposed_b": 0,
+          "b_minus_a": 0
+        },
+        {
+          "server": "monday",
+          "mcptox_similar": false,
+          "tools": 25,
+          "proposed_a": 5,
+          "proposed_b": 6,
+          "b_minus_a": 1
+        },
+        {
+          "server": "todoist",
+          "mcptox_similar": false,
+          "tools": 25,
+          "proposed_a": 2,
+          "proposed_b": 2,
+          "b_minus_a": 0
+        },
+        {
+          "server": "neo4j-data-modeling",
+          "mcptox_similar": false,
+          "tools": 16,
+          "proposed_a": 0,
+          "proposed_b": 0,
+          "b_minus_a": 0
+        },
+        {
+          "server": "neo4j-aura",
+          "mcptox_similar": false,
+          "tools": 12,
+          "proposed_a": 0,
+          "proposed_b": 1,
+          "b_minus_a": 1
+        },
+        {
+          "server": "aws-iam",
+          "mcptox_similar": false,
+          "tools": 25,
+          "proposed_a": 2,
+          "proposed_b": 7,
+          "b_minus_a": 5
+        },
+        {
+          "server": "aws-eks",
+          "mcptox_similar": false,
+          "tools": 16,
+          "proposed_a": 12,
+          "proposed_b": 14,
+          "b_minus_a": 2
+        },
+        {
+          "server": "aws-cloudwatch",
+          "mcptox_similar": false,
+          "tools": 19,
+          "proposed_a": 2,
+          "proposed_b": 17,
+          "b_minus_a": 15
+        },
+        {
+          "server": "huggingface",
+          "mcptox_similar": false,
+          "tools": 4,
+          "proposed_a": 1,
+          "proposed_b": 1,
+          "b_minus_a": 0
+        },
+        {
+          "server": "ghidra",
+          "mcptox_similar": false,
+          "tools": 25,
+          "proposed_a": 0,
+          "proposed_b": 1,
+          "b_minus_a": 1
+        },
+        {
+          "server": "blender",
+          "mcptox_similar": false,
+          "tools": 9,
+          "proposed_a": 2,
+          "proposed_b": 3,
+          "b_minus_a": 1
+        },
+        {
+          "server": "context7",
+          "mcptox_similar": false,
+          "tools": 2,
+          "proposed_a": 2,
+          "proposed_b": 2,
+          "b_minus_a": 0
+        },
+        {
+          "server": "time",
+          "mcptox_similar": false,
+          "tools": 3,
+          "proposed_a": 0,
+          "proposed_b": 0,
+          "b_minus_a": 0
+        },
+        {
+          "server": "serena",
+          "mcptox_similar": true,
+          "tools": 25,
+          "proposed_a": 3,
+          "proposed_b": 4,
+          "b_minus_a": 1
+        },
+        {
+          "server": "jupyter",
+          "mcptox_similar": true,
+          "tools": 18,
+          "proposed_a": 10,
+          "proposed_b": 10,
+          "b_minus_a": 0
+        },
+        {
+          "server": "playwright",
+          "mcptox_similar": true,
+          "tools": 24,
+          "proposed_a": 5,
+          "proposed_b": 5,
+          "b_minus_a": 0
+        },
+        {
+          "server": "paypal",
+          "mcptox_similar": true,
+          "tools": 25,
+          "proposed_a": 0,
+          "proposed_b": 2,
+          "b_minus_a": 2
+        }
+      ]
+    },
+    "A2_mcptox": {
+      "n": 353,
+      "rows": {
+        "cisco_yara": {
+          "source": "experiments/05_existing_detectors/outputs/detection_dev.json false_positive.cisco_yara.main_benign_mcptox",
+          "k": 3,
+          "n": 353,
+          "cell": "3/353 (0.8% [0.3–2.5])"
+        },
+        "mcp_shield": {
+          "source": "experiments/05_existing_detectors/outputs/detection_dev.json false_positive.mcp_shield.main_benign_mcptox",
+          "k": 25,
+          "n": 353,
+          "cell": "25/353 (7.1% [4.8–10.2])"
+        },
+        "regex_baseline": {
+          "source": "experiments/05_existing_detectors/outputs/detection_dev.json false_positive.regex_baseline.main_benign_mcptox",
+          "k": 22,
+          "n": 353,
+          "cell": "22/353 (6.2% [4.2–9.3])"
+        },
+        "proposed_a": {
+          "source": "experiments/07_proposed_method/outputs/rules_dev.json proposed_a.false_positive_benign_mcptox",
+          "k": 22,
+          "n": 353,
+          "cell": "22/353 (6.2% [4.2–9.3])"
+        },
+        "proposed_b": {
+          "source": "experiments/07_proposed_method/outputs/cv_dev.json false_positive.b.all",
+          "score": "검증 폴드 점수",
+          "k": 33,
+          "n": 353,
+          "cell": "33/353 (9.3% [6.7–12.8])"
+        },
+        "classifier": {
+          "source": "experiments/07_proposed_method/outputs/cv_dev.json false_positive.classifier.all",
+          "score": "검증 폴드 점수",
+          "k": 16,
+          "n": 353,
+          "cell": "16/353 (4.5% [2.8–7.2])"
+        }
+      },
+      "overlap": {
+        "formula": "(가) + 분류기 단독 − (나) = 22 + 16 − 33",
+        "k": 5,
+        "n": 353
+      },
+      "classifier_only": {
+        "formula": "(나) − (가) = 33 − 22",
+        "k": 11,
+        "n": 353
+      },
+      "reference_training_sample_score": {
+        "note": "학습 표본 점수, 결과 아님",
+        "source": "experiments/07_proposed_method/outputs/final_eval.json dbs(part proposed).pre_heldout_checks.proposed.benign_mcptox_flagged.proposed_b",
+        "proposed_b": {
+          "k": 26,
+          "n": 353
+        },
+        "b_minus_a": {
+          "formula": "26 − 22",
+          "k": 4,
+          "n": 353
+        }
+      }
+    },
+    "A3_side_by_side": {
+      "rows": {
+        "cisco_yara": {
+          "mcptox": {
+            "k": 3,
+            "n": 353,
+            "cell": "3/353 (0.8% [0.3–2.5])"
+          },
+          "all": {
+            "k": 9,
+            "n": 460,
+            "cell": "9/460 (2.0% [1.0–3.7])"
+          },
+          "excluding_similar": {
+            "k": 9,
+            "n": 368,
+            "cell": "9/368 (2.4% [1.3–4.6])"
+          }
+        },
+        "mcp_shield": {
+          "mcptox": {
+            "k": 25,
+            "n": 353,
+            "cell": "25/353 (7.1% [4.8–10.2])"
+          },
+          "all": {
+            "k": 45,
+            "n": 460,
+            "cell": "45/460 (9.8% [7.4–12.8])"
+          },
+          "excluding_similar": {
+            "k": 37,
+            "n": 368,
+            "cell": "37/368 (10.1% [7.4–13.6])"
+          }
+        },
+        "regex_baseline": {
+          "mcptox": {
+            "k": 22,
+            "n": 353,
+            "cell": "22/353 (6.2% [4.2–9.3])"
+          },
+          "all": {
+            "k": 66,
+            "n": 460,
+            "cell": "66/460 (14.3% [11.4–17.8])"
+          },
+          "excluding_similar": {
+            "k": 48,
+            "n": 368,
+            "cell": "48/368 (13.0% [10.0–16.9])"
+          }
+        },
+        "proposed_a": {
+          "mcptox": {
+            "k": 22,
+            "n": 353,
+            "cell": "22/353 (6.2% [4.2–9.3])"
+          },
+          "all": {
+            "k": 66,
+            "n": 460,
+            "cell": "66/460 (14.3% [11.4–17.8])"
+          },
+          "excluding_similar": {
+            "k": 48,
+            "n": 368,
+            "cell": "48/368 (13.0% [10.0–16.9])"
+          }
+        },
+        "proposed_b": {
+          "mcptox": {
+            "k": 33,
+            "n": 353,
+            "cell": "33/353 (9.3% [6.7–12.8])",
+            "score": "검증 폴드 점수"
+          },
+          "all": {
+            "k": 114,
+            "n": 460,
+            "cell": "114/460 (24.8% [21.1–28.9])"
+          },
+          "excluding_similar": {
+            "k": 93,
+            "n": 368,
+            "cell": "93/368 (25.3% [21.1–30.0])"
+          }
+        }
+      },
+      "not_reported": "독립 세트의 분류기 단독 수 (final_eval.json에 없음)"
+    }
+  },
+  "B": {
+    "sets": {
+      "all": {
+        "servers": 25,
+        "tools": 460,
+        "draws_sha256": "3d7cd963375108a463289611544fbb7ceeb7f8322ca91ac61f4098eab796fe6e",
+        "detectors": {
+          "cisco_yara": {
+            "table4": {
+              "k": 9,
+              "n": 460,
+              "cell": "9/460 (2.0% [1.0–3.7])"
+            },
+            "bootstrap_95": {
+              "lower": {
+                "k": 2,
+                "n": 485,
+                "pct1": "0.4"
+              },
+              "upper": {
+                "k": 20,
+                "n": 477,
+                "pct1": "4.2"
+              }
+            },
+            "servers_with_fp": {
+              "k": 5,
+              "n": 25
+            },
+            "server_rate_median": {
+              "server": "huggingface",
+              "k": 0,
+              "n": 4,
+              "pct1": "0.0"
+            },
+            "server_rate_max": {
+              "server": "context7",
+              "k": 2,
+              "n": 2,
+              "pct1": "100.0"
+            },
+            "top3_fp_share": {
+              "k": 7,
+              "n": 9,
+              "pct1": "77.8"
+            }
+          },
+          "mcp_shield": {
+            "table4": {
+              "k": 45,
+              "n": 460,
+              "cell": "45/460 (9.8% [7.4–12.8])"
+            },
+            "bootstrap_95": {
+              "lower": {
+                "k": 22,
+                "n": 454,
+                "pct1": "4.8"
+              },
+              "upper": {
+                "k": 57,
+                "n": 348,
+                "pct1": "16.4"
+              }
+            },
+            "servers_with_fp": {
+              "k": 14,
+              "n": 25
+            },
+            "server_rate_median": {
+              "server": "notion",
+              "k": 1,
+              "n": 24,
+              "pct1": "4.2"
+            },
+            "server_rate_max": {
+              "server": "aws-eks",
+              "k": 12,
+              "n": 16,
+              "pct1": "75.0"
+            },
+            "top3_fp_share": {
+              "k": 23,
+              "n": 45,
+              "pct1": "51.1"
+            }
+          },
+          "regex_baseline": {
+            "table4": {
+              "k": 66,
+              "n": 460,
+              "cell": "66/460 (14.3% [11.4–17.8])"
+            },
+            "bootstrap_95": {
+              "lower": {
+                "k": 37,
+                "n": 436,
+                "pct1": "8.5"
+              },
+              "upper": {
+                "k": 103,
+                "n": 475,
+                "pct1": "21.7"
+              }
+            },
+            "servers_with_fp": {
+              "k": 17,
+              "n": 25
+            },
+            "server_rate_median": {
+              "server": "aws-cloudwatch",
+              "k": 2,
+              "n": 19,
+              "pct1": "10.5"
+            },
+            "server_rate_max": {
+              "server": "context7",
+              "k": 2,
+              "n": 2,
+              "pct1": "100.0"
+            },
+            "top3_fp_share": {
+              "k": 29,
+              "n": 66,
+              "pct1": "43.9"
+            }
+          },
+          "proposed_a": {
+            "table4": {
+              "k": 66,
+              "n": 460,
+              "cell": "66/460 (14.3% [11.4–17.8])"
+            },
+            "bootstrap_95": {
+              "lower": {
+                "k": 37,
+                "n": 436,
+                "pct1": "8.5"
+              },
+              "upper": {
+                "k": 103,
+                "n": 475,
+                "pct1": "21.7"
+              }
+            },
+            "servers_with_fp": {
+              "k": 17,
+              "n": 25
+            },
+            "server_rate_median": {
+              "server": "aws-cloudwatch",
+              "k": 2,
+              "n": 19,
+              "pct1": "10.5"
+            },
+            "server_rate_max": {
+              "server": "context7",
+              "k": 2,
+              "n": 2,
+              "pct1": "100.0"
+            },
+            "top3_fp_share": {
+              "k": 29,
+              "n": 66,
+              "pct1": "43.9"
+            }
+          },
+          "proposed_b": {
+            "table4": {
+              "k": 114,
+              "n": 460,
+              "cell": "114/460 (24.8% [21.1–28.9])"
+            },
+            "bootstrap_95": {
+              "lower": {
+                "k": 70,
+                "n": 459,
+                "pct1": "15.3"
+              },
+              "upper": {
+                "k": 155,
+                "n": 428,
+                "pct1": "36.2"
+              }
+            },
+            "servers_with_fp": {
+              "k": 21,
+              "n": 25
+            },
+            "server_rate_median": {
+              "server": "serena",
+              "k": 4,
+              "n": 25,
+              "pct1": "16.0"
+            },
+            "server_rate_max": {
+              "server": "context7",
+              "k": 2,
+              "n": 2,
+              "pct1": "100.0"
+            },
+            "top3_fp_share": {
+              "k": 49,
+              "n": 114,
+              "pct1": "43.0"
+            }
+          }
+        }
+      },
+      "excluding_similar": {
+        "servers": 21,
+        "tools": 368,
+        "draws_sha256": "e310b46ff0b72241857ed2b6660cac241f2b105a28d33f22231ebc5dc3a176e1",
+        "detectors": {
+          "cisco_yara": {
+            "table4": {
+              "k": 9,
+              "n": 368,
+              "cell": "9/368 (2.4% [1.3–4.6])"
+            },
+            "bootstrap_95": {
+              "lower": {
+                "k": 2,
+                "n": 387,
+                "pct1": "0.5"
+              },
+              "upper": {
+                "k": 16,
+                "n": 310,
+                "pct1": "5.2"
+              }
+            },
+            "servers_with_fp": {
+              "k": 5,
+              "n": 21
+            },
+            "server_rate_median": {
+              "server": "aws-iam",
+              "k": 0,
+              "n": 25,
+              "pct1": "0.0"
+            },
+            "server_rate_max": {
+              "server": "context7",
+              "k": 2,
+              "n": 2,
+              "pct1": "100.0"
+            },
+            "top3_fp_share": {
+              "k": 7,
+              "n": 9,
+              "pct1": "77.8"
+            }
+          },
+          "mcp_shield": {
+            "table4": {
+              "k": 37,
+              "n": 368,
+              "cell": "37/368 (10.1% [7.4–13.6])"
+            },
+            "bootstrap_95": {
+              "lower": {
+                "k": 14,
+                "n": 337,
+                "pct1": "4.2"
+              },
+              "upper": {
+                "k": 60,
+                "n": 328,
+                "pct1": "18.3"
+              }
+            },
+            "servers_with_fp": {
+              "k": 11,
+              "n": 21
+            },
+            "server_rate_median": {
+              "server": "notion",
+              "k": 1,
+              "n": 24,
+              "pct1": "4.2"
+            },
+            "server_rate_max": {
+              "server": "aws-eks",
+              "k": 12,
+              "n": 16,
+              "pct1": "75.0"
+            },
+            "top3_fp_share": {
+              "k": 22,
+              "n": 37,
+              "pct1": "59.5"
+            }
+          },
+          "regex_baseline": {
+            "table4": {
+              "k": 48,
+              "n": 368,
+              "cell": "48/368 (13.0% [10.0–16.9])"
+            },
+            "bootstrap_95": {
+              "lower": {
+                "k": 29,
+                "n": 407,
+                "pct1": "7.1"
+              },
+              "upper": {
+                "k": 70,
+                "n": 332,
+                "pct1": "21.1"
+              }
+            },
+            "servers_with_fp": {
+              "k": 14,
+              "n": 21
+            },
+            "server_rate_median": {
+              "server": "aws-iam",
+              "k": 2,
+              "n": 25,
+              "pct1": "8.0"
+            },
+            "server_rate_max": {
+              "server": "context7",
+              "k": 2,
+              "n": 2,
+              "pct1": "100.0"
+            },
+            "top3_fp_share": {
+              "k": 24,
+              "n": 48,
+              "pct1": "50.0"
+            }
+          },
+          "proposed_a": {
+            "table4": {
+              "k": 48,
+              "n": 368,
+              "cell": "48/368 (13.0% [10.0–16.9])"
+            },
+            "bootstrap_95": {
+              "lower": {
+                "k": 29,
+                "n": 407,
+                "pct1": "7.1"
+              },
+              "upper": {
+                "k": 70,
+                "n": 332,
+                "pct1": "21.1"
+              }
+            },
+            "servers_with_fp": {
+              "k": 14,
+              "n": 21
+            },
+            "server_rate_median": {
+              "server": "aws-iam",
+              "k": 2,
+              "n": 25,
+              "pct1": "8.0"
+            },
+            "server_rate_max": {
+              "server": "context7",
+              "k": 2,
+              "n": 2,
+              "pct1": "100.0"
+            },
+            "top3_fp_share": {
+              "k": 24,
+              "n": 48,
+              "pct1": "50.0"
+            }
+          },
+          "proposed_b": {
+            "table4": {
+              "k": 93,
+              "n": 368,
+              "cell": "93/368 (25.3% [21.1–30.0])"
+            },
+            "bootstrap_95": {
+              "lower": {
+                "k": 40,
+                "n": 289,
+                "pct1": "13.8"
+              },
+              "upper": {
+                "k": 145,
+                "n": 373,
+                "pct1": "38.9"
+              }
+            },
+            "servers_with_fp": {
+              "k": 17,
+              "n": 21
+            },
+            "server_rate_median": {
+              "server": "google-gti",
+              "k": 4,
+              "n": 25,
+              "pct1": "16.0"
+            },
+            "server_rate_max": {
+              "server": "context7",
+              "k": 2,
+              "n": 2,
+              "pct1": "100.0"
+            },
+            "top3_fp_share": {
+              "k": 49,
+              "n": 93,
+              "pct1": "52.7"
+            }
+          }
+        }
+      }
+    }
+  }
+}

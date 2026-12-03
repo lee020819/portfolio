@@ -1,0 +1,4 @@
+# 검토용 엑셀과 넘친 글자 파일에는 사례 원문이 있다 (저장소 밖 --out에만 둔다)
+*.xlsx
+case_review_overflow/
+__pycache__/

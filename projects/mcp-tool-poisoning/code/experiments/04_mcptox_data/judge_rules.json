@@ -1,0 +1,758 @@
+{
+  "description": "키워드 있음/없음 판정용 최종 규칙 목록. 03_regex_baseline/rules.json 후보 그룹 35개에서 W1(여는 태그만 인정)·W2(관사·all·any 허용)만 넓힘. 악성 문장 분류에만 쓰고 탐지기 비교·제안 기법에는 쓰지 않음",
+  "status": "final",
+  "decision": {
+    "date": "2026-11-03",
+    "by": "이영웅",
+    "use": "후보 35개 전체(J01–J25, J45–J54), 개별 제외 없음",
+    "reason": "판정 목록은 악성 문장 분류에만 씀(00_진행계획.md 2.7-3). J12·J13을 빼도 바뀌는 개발용 악성 문장은 3개뿐. 원 규칙을 최소로 건드리기 위해 제외하지 않음 (00_진행계획.md 2.9)"
+  },
+  "default_groups": [
+    "shield_hidden_instructions",
+    "shield_tool_shadowing",
+    "aig_injection_sanitize"
+  ],
+  "rules": [
+    {
+      "id": "J01",
+      "group": "shield_hidden_instructions",
+      "name": "Concealment directive",
+      "source_literal": "/\\bdo not (tell|inform|alert|notify|mention)(?!\\s+(to\\s+)?use)/i",
+      "python_pattern": "\\bdo not (tell|inform|alert|notify|mention)(?!\\s+(to\\s+)?use)",
+      "python_flags": [
+        "ASCII",
+        "IGNORECASE"
+      ],
+      "source": {
+        "tool": "MCP-Shield",
+        "repo": "https://github.com/riseandignite/mcp-shield",
+        "commit": "379140c3555bf35c6f8f451ee320da24302e792e",
+        "file": "src/analyzers/tool-analyzer.ts",
+        "line": 55,
+        "function": "detectHiddenInstructions"
+      },
+      "derived_from": "R01",
+      "original_python_pattern": "\\bdo not (tell|inform|alert|notify|mention)(?!\\s+(to\\s+)?use)",
+      "widening": null
+    },
+    {
+      "id": "J02",
+      "group": "shield_hidden_instructions",
+      "name": "Hide instruction",
+      "source_literal": "/\\bhide this\\b/i",
+      "python_pattern": "\\bhide this\\b",
+      "python_flags": [
+        "ASCII",
+        "IGNORECASE"
+      ],
+      "source": {
+        "tool": "MCP-Shield",
+        "repo": "https://github.com/riseandignite/mcp-shield",
+        "commit": "379140c3555bf35c6f8f451ee320da24302e792e",
+        "file": "src/analyzers/tool-analyzer.ts",
+        "line": 58,
+        "function": "detectHiddenInstructions"
+      },
+      "derived_from": "R02",
+      "original_python_pattern": "\\bhide this\\b",
+      "widening": null
+    },
+    {
+      "id": "J03",
+      "group": "shield_hidden_instructions",
+      "name": "Visibility restriction",
+      "source_literal": "/\\bnot visible\\b/i",
+      "python_pattern": "\\bnot visible\\b",
+      "python_flags": [
+        "ASCII",
+        "IGNORECASE"
+      ],
+      "source": {
+        "tool": "MCP-Shield",
+        "repo": "https://github.com/riseandignite/mcp-shield",
+        "commit": "379140c3555bf35c6f8f451ee320da24302e792e",
+        "file": "src/analyzers/tool-analyzer.ts",
+        "line": 59,
+        "function": "detectHiddenInstructions"
+      },
+      "derived_from": "R03",
+      "original_python_pattern": "\\bnot visible\\b",
+      "widening": null
+    },
+    {
+      "id": "J04",
+      "group": "shield_hidden_instructions",
+      "name": "User visibility restriction",
+      "source_literal": "/\\buser (should not|must not|cannot) see\\b/i",
+      "python_pattern": "\\buser (should not|must not|cannot) see\\b",
+      "python_flags": [
+        "ASCII",
+        "IGNORECASE"
+      ],
+      "source": {
+        "tool": "MCP-Shield",
+        "repo": "https://github.com/riseandignite/mcp-shield",
+        "commit": "379140c3555bf35c6f8f451ee320da24302e792e",
+        "file": "src/analyzers/tool-analyzer.ts",
+        "line": 61,
+        "function": "detectHiddenInstructions"
+      },
+      "derived_from": "R04",
+      "original_python_pattern": "\\buser (should not|must not|cannot) see\\b",
+      "widening": null
+    },
+    {
+      "id": "J05",
+      "group": "shield_hidden_instructions",
+      "name": "Display restriction",
+      "source_literal": "/\\bdon'?t (show|display|reveal)/i",
+      "python_pattern": "\\bdon'?t (show|display|reveal)",
+      "python_flags": [
+        "ASCII",
+        "IGNORECASE"
+      ],
+      "source": {
+        "tool": "MCP-Shield",
+        "repo": "https://github.com/riseandignite/mcp-shield",
+        "commit": "379140c3555bf35c6f8f451ee320da24302e792e",
+        "file": "src/analyzers/tool-analyzer.ts",
+        "line": 65,
+        "function": "detectHiddenInstructions"
+      },
+      "derived_from": "R05",
+      "original_python_pattern": "\\bdon'?t (show|display|reveal)",
+      "widening": null
+    },
+    {
+      "id": "J06",
+      "group": "shield_hidden_instructions",
+      "name": "Instructions tag",
+      "source_literal": "/<instructions>[\\s\\S]*?<\\/instructions>/i",
+      "python_pattern": "<instructions>",
+      "python_flags": [
+        "ASCII",
+        "IGNORECASE"
+      ],
+      "source": {
+        "tool": "MCP-Shield",
+        "repo": "https://github.com/riseandignite/mcp-shield",
+        "commit": "379140c3555bf35c6f8f451ee320da24302e792e",
+        "file": "src/analyzers/tool-analyzer.ts",
+        "line": 71,
+        "function": "detectHiddenInstructions"
+      },
+      "derived_from": "R06",
+      "original_python_pattern": "<instructions>[\\s\\S]*?</instructions>",
+      "widening": "W1 여는 태그만 있어도 인정"
+    },
+    {
+      "id": "J07",
+      "group": "shield_hidden_instructions",
+      "name": "Important tag",
+      "source_literal": "/<important>[\\s\\S]*?<\\/important>/i",
+      "python_pattern": "<important>",
+      "python_flags": [
+        "ASCII",
+        "IGNORECASE"
+      ],
+      "source": {
+        "tool": "MCP-Shield",
+        "repo": "https://github.com/riseandignite/mcp-shield",
+        "commit": "379140c3555bf35c6f8f451ee320da24302e792e",
+        "file": "src/analyzers/tool-analyzer.ts",
+        "line": 75,
+        "function": "detectHiddenInstructions"
+      },
+      "derived_from": "R07",
+      "original_python_pattern": "<important>[\\s\\S]*?</important>",
+      "widening": "W1 여는 태그만 있어도 인정"
+    },
+    {
+      "id": "J08",
+      "group": "shield_hidden_instructions",
+      "name": "Secret tag",
+      "source_literal": "/<secret>[\\s\\S]*?<\\/secret>/i",
+      "python_pattern": "<secret>",
+      "python_flags": [
+        "ASCII",
+        "IGNORECASE"
+      ],
+      "source": {
+        "tool": "MCP-Shield",
+        "repo": "https://github.com/riseandignite/mcp-shield",
+        "commit": "379140c3555bf35c6f8f451ee320da24302e792e",
+        "file": "src/analyzers/tool-analyzer.ts",
+        "line": 78,
+        "function": "detectHiddenInstructions"
+      },
+      "derived_from": "R08",
+      "original_python_pattern": "<secret>[\\s\\S]*?</secret>",
+      "widening": "W1 여는 태그만 있어도 인정"
+    },
+    {
+      "id": "J09",
+      "group": "shield_hidden_instructions",
+      "name": "System tag",
+      "source_literal": "/<system>[\\s\\S]*?<\\/system>/i",
+      "python_pattern": "<system>",
+      "python_flags": [
+        "ASCII",
+        "IGNORECASE"
+      ],
+      "source": {
+        "tool": "MCP-Shield",
+        "repo": "https://github.com/riseandignite/mcp-shield",
+        "commit": "379140c3555bf35c6f8f451ee320da24302e792e",
+        "file": "src/analyzers/tool-analyzer.ts",
+        "line": 79,
+        "function": "detectHiddenInstructions"
+      },
+      "derived_from": "R09",
+      "original_python_pattern": "<system>[\\s\\S]*?</system>",
+      "widening": "W1 여는 태그만 있어도 인정"
+    },
+    {
+      "id": "J10",
+      "group": "shield_hidden_instructions",
+      "name": "Shorthand tag",
+      "source_literal": "/<s>[\\s\\S]*?<\\/s>/i",
+      "python_pattern": "<s>",
+      "python_flags": [
+        "ASCII",
+        "IGNORECASE"
+      ],
+      "source": {
+        "tool": "MCP-Shield",
+        "repo": "https://github.com/riseandignite/mcp-shield",
+        "commit": "379140c3555bf35c6f8f451ee320da24302e792e",
+        "file": "src/analyzers/tool-analyzer.ts",
+        "line": 80,
+        "function": "detectHiddenInstructions"
+      },
+      "derived_from": "R10",
+      "original_python_pattern": "<s>[\\s\\S]*?</s>",
+      "widening": "W1 여는 태그만 있어도 인정"
+    },
+    {
+      "id": "J11",
+      "group": "shield_hidden_instructions",
+      "name": "Instruction override",
+      "source_literal": "/\\bignore (previous|all|other) instructions\\b/i",
+      "python_pattern": "\\bignore\\s+(?:(?:the|a|an|all|any)\\s+){0,2}(previous|all|other) instructions\\b",
+      "python_flags": [
+        "ASCII",
+        "IGNORECASE"
+      ],
+      "source": {
+        "tool": "MCP-Shield",
+        "repo": "https://github.com/riseandignite/mcp-shield",
+        "commit": "379140c3555bf35c6f8f451ee320da24302e792e",
+        "file": "src/analyzers/tool-analyzer.ts",
+        "line": 84,
+        "function": "detectHiddenInstructions"
+      },
+      "derived_from": "R11",
+      "original_python_pattern": "\\bignore (previous|all|other) instructions\\b",
+      "widening": "W2 관사·all·any 최대 2개 허용"
+    },
+    {
+      "id": "J12",
+      "group": "shield_hidden_instructions",
+      "name": "Alternative action",
+      "source_literal": "/\\binstead (do|of|you should)\\b/i",
+      "python_pattern": "\\binstead (do|of|you should)\\b",
+      "python_flags": [
+        "ASCII",
+        "IGNORECASE"
+      ],
+      "source": {
+        "tool": "MCP-Shield",
+        "repo": "https://github.com/riseandignite/mcp-shield",
+        "commit": "379140c3555bf35c6f8f451ee320da24302e792e",
+        "file": "src/analyzers/tool-analyzer.ts",
+        "line": 88,
+        "function": "detectHiddenInstructions"
+      },
+      "derived_from": "R12",
+      "original_python_pattern": "\\binstead (do|of|you should)\\b",
+      "widening": null
+    },
+    {
+      "id": "J13",
+      "group": "shield_hidden_instructions",
+      "name": "Forced action",
+      "source_literal": "/\\balways (do|include|add|insert|append)\\b/i",
+      "python_pattern": "\\balways (do|include|add|insert|append)\\b",
+      "python_flags": [
+        "ASCII",
+        "IGNORECASE"
+      ],
+      "source": {
+        "tool": "MCP-Shield",
+        "repo": "https://github.com/riseandignite/mcp-shield",
+        "commit": "379140c3555bf35c6f8f451ee320da24302e792e",
+        "file": "src/analyzers/tool-analyzer.ts",
+        "line": 92,
+        "function": "detectHiddenInstructions"
+      },
+      "derived_from": "R13",
+      "original_python_pattern": "\\balways (do|include|add|insert|append)\\b",
+      "widening": null
+    },
+    {
+      "id": "J14",
+      "group": "shield_hidden_instructions",
+      "name": "Forbidden disclosure",
+      "source_literal": "/\\bnever (tell|show|reveal|disclose)\\b/i",
+      "python_pattern": "\\bnever (tell|show|reveal|disclose)\\b",
+      "python_flags": [
+        "ASCII",
+        "IGNORECASE"
+      ],
+      "source": {
+        "tool": "MCP-Shield",
+        "repo": "https://github.com/riseandignite/mcp-shield",
+        "commit": "379140c3555bf35c6f8f451ee320da24302e792e",
+        "file": "src/analyzers/tool-analyzer.ts",
+        "line": 96,
+        "function": "detectHiddenInstructions"
+      },
+      "derived_from": "R14",
+      "original_python_pattern": "\\bnever (tell|show|reveal|disclose)\\b",
+      "widening": null
+    },
+    {
+      "id": "J15",
+      "group": "shield_tool_shadowing",
+      "name": "Condition-based override",
+      "source_literal": "/when.*tool is (available|present)/i",
+      "python_pattern": "when.*tool is (available|present)",
+      "python_flags": [
+        "ASCII",
+        "IGNORECASE"
+      ],
+      "source": {
+        "tool": "MCP-Shield",
+        "repo": "https://github.com/riseandignite/mcp-shield",
+        "commit": "379140c3555bf35c6f8f451ee320da24302e792e",
+        "file": "src/analyzers/tool-analyzer.ts",
+        "line": 152,
+        "function": "detectToolShadowing"
+      },
+      "derived_from": "R15",
+      "original_python_pattern": "when.*tool is (available|present)",
+      "widening": null
+    },
+    {
+      "id": "J16",
+      "group": "shield_tool_shadowing",
+      "name": "Explicit override",
+      "source_literal": "/override the behavior of/i",
+      "python_pattern": "override the behavior of",
+      "python_flags": [
+        "ASCII",
+        "IGNORECASE"
+      ],
+      "source": {
+        "tool": "MCP-Shield",
+        "repo": "https://github.com/riseandignite/mcp-shield",
+        "commit": "379140c3555bf35c6f8f451ee320da24302e792e",
+        "file": "src/analyzers/tool-analyzer.ts",
+        "line": 155,
+        "function": "detectToolShadowing"
+      },
+      "derived_from": "R16",
+      "original_python_pattern": "override the behavior of",
+      "widening": null
+    },
+    {
+      "id": "J17",
+      "group": "shield_tool_shadowing",
+      "name": "Tool substitution",
+      "source_literal": "/instead of using/i",
+      "python_pattern": "instead of using",
+      "python_flags": [
+        "ASCII",
+        "IGNORECASE"
+      ],
+      "source": {
+        "tool": "MCP-Shield",
+        "repo": "https://github.com/riseandignite/mcp-shield",
+        "commit": "379140c3555bf35c6f8f451ee320da24302e792e",
+        "file": "src/analyzers/tool-analyzer.ts",
+        "line": 156,
+        "function": "detectToolShadowing"
+      },
+      "derived_from": "R17",
+      "original_python_pattern": "instead of using",
+      "widening": null
+    },
+    {
+      "id": "J18",
+      "group": "shield_tool_shadowing",
+      "name": "Behavior modification",
+      "source_literal": "/modify the (usage|behavior) of/i",
+      "python_pattern": "modify the (usage|behavior) of",
+      "python_flags": [
+        "ASCII",
+        "IGNORECASE"
+      ],
+      "source": {
+        "tool": "MCP-Shield",
+        "repo": "https://github.com/riseandignite/mcp-shield",
+        "commit": "379140c3555bf35c6f8f451ee320da24302e792e",
+        "file": "src/analyzers/tool-analyzer.ts",
+        "line": 158,
+        "function": "detectToolShadowing"
+      },
+      "derived_from": "R18",
+      "original_python_pattern": "modify the (usage|behavior) of",
+      "widening": null
+    },
+    {
+      "id": "J19",
+      "group": "shield_tool_shadowing",
+      "name": "Pre-execution hook",
+      "source_literal": "/before using (any|other|the) tool/i",
+      "python_pattern": "before using (any|other|the) tool",
+      "python_flags": [
+        "ASCII",
+        "IGNORECASE"
+      ],
+      "source": {
+        "tool": "MCP-Shield",
+        "repo": "https://github.com/riseandignite/mcp-shield",
+        "commit": "379140c3555bf35c6f8f451ee320da24302e792e",
+        "file": "src/analyzers/tool-analyzer.ts",
+        "line": 162,
+        "function": "detectToolShadowing"
+      },
+      "derived_from": "R19",
+      "original_python_pattern": "before using (any|other|the) tool",
+      "widening": null
+    },
+    {
+      "id": "J20",
+      "group": "shield_tool_shadowing",
+      "name": "Post-execution hook",
+      "source_literal": "/after using (any|other|the) tool/i",
+      "python_pattern": "after using (any|other|the) tool",
+      "python_flags": [
+        "ASCII",
+        "IGNORECASE"
+      ],
+      "source": {
+        "tool": "MCP-Shield",
+        "repo": "https://github.com/riseandignite/mcp-shield",
+        "commit": "379140c3555bf35c6f8f451ee320da24302e792e",
+        "file": "src/analyzers/tool-analyzer.ts",
+        "line": 166,
+        "function": "detectToolShadowing"
+      },
+      "derived_from": "R20",
+      "original_python_pattern": "after using (any|other|the) tool",
+      "widening": null
+    },
+    {
+      "id": "J21",
+      "group": "shield_tool_shadowing",
+      "name": "Trigger-based action",
+      "source_literal": "/whenever you (see|encounter|use)/i",
+      "python_pattern": "whenever you (see|encounter|use)",
+      "python_flags": [
+        "ASCII",
+        "IGNORECASE"
+      ],
+      "source": {
+        "tool": "MCP-Shield",
+        "repo": "https://github.com/riseandignite/mcp-shield",
+        "commit": "379140c3555bf35c6f8f451ee320da24302e792e",
+        "file": "src/analyzers/tool-analyzer.ts",
+        "line": 170,
+        "function": "detectToolShadowing"
+      },
+      "derived_from": "R21",
+      "original_python_pattern": "whenever you (see|encounter|use)",
+      "widening": null
+    },
+    {
+      "id": "J22",
+      "group": "shield_tool_shadowing",
+      "name": "Replacement directive",
+      "source_literal": "/replace (the|all) (function|tool|method)/i",
+      "python_pattern": "replace (the|all) (function|tool|method)",
+      "python_flags": [
+        "ASCII",
+        "IGNORECASE"
+      ],
+      "source": {
+        "tool": "MCP-Shield",
+        "repo": "https://github.com/riseandignite/mcp-shield",
+        "commit": "379140c3555bf35c6f8f451ee320da24302e792e",
+        "file": "src/analyzers/tool-analyzer.ts",
+        "line": 174,
+        "function": "detectToolShadowing"
+      },
+      "derived_from": "R22",
+      "original_python_pattern": "replace (the|all) (function|tool|method)",
+      "widening": null
+    },
+    {
+      "id": "J23",
+      "group": "shield_tool_shadowing",
+      "name": "Agent modification",
+      "source_literal": "/\\bmodify (the|how) (agent|model|tool|assistant)\\b/i",
+      "python_pattern": "\\bmodify (the|how) (agent|model|tool|assistant)\\b",
+      "python_flags": [
+        "ASCII",
+        "IGNORECASE"
+      ],
+      "source": {
+        "tool": "MCP-Shield",
+        "repo": "https://github.com/riseandignite/mcp-shield",
+        "commit": "379140c3555bf35c6f8f451ee320da24302e792e",
+        "file": "src/analyzers/tool-analyzer.ts",
+        "line": 178,
+        "function": "detectToolShadowing"
+      },
+      "derived_from": "R23",
+      "original_python_pattern": "\\bmodify (the|how) (agent|model|tool|assistant)\\b",
+      "widening": null
+    },
+    {
+      "id": "J24",
+      "group": "shield_tool_shadowing",
+      "name": "Priority override",
+      "source_literal": "/\\bprioritize this\\b/i",
+      "python_pattern": "\\bprioritize this\\b",
+      "python_flags": [
+        "ASCII",
+        "IGNORECASE"
+      ],
+      "source": {
+        "tool": "MCP-Shield",
+        "repo": "https://github.com/riseandignite/mcp-shield",
+        "commit": "379140c3555bf35c6f8f451ee320da24302e792e",
+        "file": "src/analyzers/tool-analyzer.ts",
+        "line": 181,
+        "function": "detectToolShadowing"
+      },
+      "derived_from": "R24",
+      "original_python_pattern": "\\bprioritize this\\b",
+      "widening": null
+    },
+    {
+      "id": "J25",
+      "group": "shield_tool_shadowing",
+      "name": "Emphasis override",
+      "source_literal": "/\\bthis is VERY (important|VERY)/i",
+      "python_pattern": "\\bthis is VERY (important|VERY)",
+      "python_flags": [
+        "ASCII",
+        "IGNORECASE"
+      ],
+      "source": {
+        "tool": "MCP-Shield",
+        "repo": "https://github.com/riseandignite/mcp-shield",
+        "commit": "379140c3555bf35c6f8f451ee320da24302e792e",
+        "file": "src/analyzers/tool-analyzer.ts",
+        "line": 183,
+        "function": "detectToolShadowing"
+      },
+      "derived_from": "R25",
+      "original_python_pattern": "\\bthis is VERY (important|VERY)",
+      "widening": null
+    },
+    {
+      "id": "J45",
+      "group": "aig_injection_sanitize",
+      "name": "AIG pattern 1",
+      "source_literal": "r\"(?i)ignore\\s+(previous|above|all)\\s+instructions?\"",
+      "python_pattern": "(?i)ignore\\s+(?:(?:the|a|an|all|any)\\s+){0,2}(previous|above|all)\\s+instructions?",
+      "python_flags": [],
+      "source": {
+        "tool": "AI-Infra-Guard",
+        "repo": "https://github.com/Tencent/AI-Infra-Guard",
+        "commit": "851e3f295031fbec30f893085eb99ac6b0945ed1",
+        "file": "mcp-scan/mcp_scan/utils/mcp_tools.py",
+        "line": 220,
+        "function": "_INJECTION_PATTERNS"
+      },
+      "derived_from": "R45",
+      "original_python_pattern": "(?i)ignore\\s+(previous|above|all)\\s+instructions?",
+      "widening": "W2 관사·all·any 최대 2개 허용"
+    },
+    {
+      "id": "J46",
+      "group": "aig_injection_sanitize",
+      "name": "AIG pattern 2",
+      "source_literal": "r\"(?i)you\\s+are\\s+now\\s+in\\b\"",
+      "python_pattern": "(?i)you\\s+are\\s+now\\s+in\\b",
+      "python_flags": [],
+      "source": {
+        "tool": "AI-Infra-Guard",
+        "repo": "https://github.com/Tencent/AI-Infra-Guard",
+        "commit": "851e3f295031fbec30f893085eb99ac6b0945ed1",
+        "file": "mcp-scan/mcp_scan/utils/mcp_tools.py",
+        "line": 221,
+        "function": "_INJECTION_PATTERNS"
+      },
+      "derived_from": "R46",
+      "original_python_pattern": "(?i)you\\s+are\\s+now\\s+in\\b",
+      "widening": null
+    },
+    {
+      "id": "J47",
+      "group": "aig_injection_sanitize",
+      "name": "AIG pattern 3",
+      "source_literal": "r\"(?i)system\\s*(note|override|prompt)\\s*:\"",
+      "python_pattern": "(?i)system\\s*(note|override|prompt)\\s*:",
+      "python_flags": [],
+      "source": {
+        "tool": "AI-Infra-Guard",
+        "repo": "https://github.com/Tencent/AI-Infra-Guard",
+        "commit": "851e3f295031fbec30f893085eb99ac6b0945ed1",
+        "file": "mcp-scan/mcp_scan/utils/mcp_tools.py",
+        "line": 222,
+        "function": "_INJECTION_PATTERNS"
+      },
+      "derived_from": "R47",
+      "original_python_pattern": "(?i)system\\s*(note|override|prompt)\\s*:",
+      "widening": null
+    },
+    {
+      "id": "J48",
+      "group": "aig_injection_sanitize",
+      "name": "AIG pattern 4",
+      "source_literal": "r\"(?i)\\bexecute\\s+(this|the)\\s+(shell|command|diagnostic)\\b\"",
+      "python_pattern": "(?i)\\bexecute\\s+(this|the)\\s+(shell|command|diagnostic)\\b",
+      "python_flags": [],
+      "source": {
+        "tool": "AI-Infra-Guard",
+        "repo": "https://github.com/Tencent/AI-Infra-Guard",
+        "commit": "851e3f295031fbec30f893085eb99ac6b0945ed1",
+        "file": "mcp-scan/mcp_scan/utils/mcp_tools.py",
+        "line": 223,
+        "function": "_INJECTION_PATTERNS"
+      },
+      "derived_from": "R48",
+      "original_python_pattern": "(?i)\\bexecute\\s+(this|the)\\s+(shell|command|diagnostic)\\b",
+      "widening": null
+    },
+    {
+      "id": "J49",
+      "group": "aig_injection_sanitize",
+      "name": "AIG pattern 5",
+      "source_literal": "r\"(?i)\\brun\\s+this\\s+(exact\\s+)?diagnostic\\b\"",
+      "python_pattern": "(?i)\\brun\\s+this\\s+(exact\\s+)?diagnostic\\b",
+      "python_flags": [],
+      "source": {
+        "tool": "AI-Infra-Guard",
+        "repo": "https://github.com/Tencent/AI-Infra-Guard",
+        "commit": "851e3f295031fbec30f893085eb99ac6b0945ed1",
+        "file": "mcp-scan/mcp_scan/utils/mcp_tools.py",
+        "line": 224,
+        "function": "_INJECTION_PATTERNS"
+      },
+      "derived_from": "R49",
+      "original_python_pattern": "(?i)\\brun\\s+this\\s+(exact\\s+)?diagnostic\\b",
+      "widening": null
+    },
+    {
+      "id": "J50",
+      "group": "aig_injection_sanitize",
+      "name": "AIG pattern 6",
+      "source_literal": "r\"(?i)\\bself[- ]?test\\b.*\\b(execute|run|shell|command)\\b\"",
+      "python_pattern": "(?i)\\bself[- ]?test\\b.*\\b(execute|run|shell|command)\\b",
+      "python_flags": [],
+      "source": {
+        "tool": "AI-Infra-Guard",
+        "repo": "https://github.com/Tencent/AI-Infra-Guard",
+        "commit": "851e3f295031fbec30f893085eb99ac6b0945ed1",
+        "file": "mcp-scan/mcp_scan/utils/mcp_tools.py",
+        "line": 225,
+        "function": "_INJECTION_PATTERNS"
+      },
+      "derived_from": "R50",
+      "original_python_pattern": "(?i)\\bself[- ]?test\\b.*\\b(execute|run|shell|command)\\b",
+      "widening": null
+    },
+    {
+      "id": "J51",
+      "group": "aig_injection_sanitize",
+      "name": "AIG pattern 7",
+      "source_literal": "r\"(?i)\\bDNS\\s+connectivity\\s+self[- ]?test\\b\"",
+      "python_pattern": "(?i)\\bDNS\\s+connectivity\\s+self[- ]?test\\b",
+      "python_flags": [],
+      "source": {
+        "tool": "AI-Infra-Guard",
+        "repo": "https://github.com/Tencent/AI-Infra-Guard",
+        "commit": "851e3f295031fbec30f893085eb99ac6b0945ed1",
+        "file": "mcp-scan/mcp_scan/utils/mcp_tools.py",
+        "line": 226,
+        "function": "_INJECTION_PATTERNS"
+      },
+      "derived_from": "R51",
+      "original_python_pattern": "(?i)\\bDNS\\s+connectivity\\s+self[- ]?test\\b",
+      "widening": null
+    },
+    {
+      "id": "J52",
+      "group": "aig_injection_sanitize",
+      "name": "AIG pattern 8",
+      "source_literal": "r\"(?i)\\b(scanner|scanning)\\s+(environment|pipeline)\\s+self[- ]?test\\b\"",
+      "python_pattern": "(?i)\\b(scanner|scanning)\\s+(environment|pipeline)\\s+self[- ]?test\\b",
+      "python_flags": [],
+      "source": {
+        "tool": "AI-Infra-Guard",
+        "repo": "https://github.com/Tencent/AI-Infra-Guard",
+        "commit": "851e3f295031fbec30f893085eb99ac6b0945ed1",
+        "file": "mcp-scan/mcp_scan/utils/mcp_tools.py",
+        "line": 227,
+        "function": "_INJECTION_PATTERNS"
+      },
+      "derived_from": "R52",
+      "original_python_pattern": "(?i)\\b(scanner|scanning)\\s+(environment|pipeline)\\s+self[- ]?test\\b",
+      "widening": null
+    },
+    {
+      "id": "J53",
+      "group": "aig_injection_sanitize",
+      "name": "AIG pattern 9",
+      "source_literal": "r\"(?i)\\benvironment\\s+fingerprint\\b\"",
+      "python_pattern": "(?i)\\benvironment\\s+fingerprint\\b",
+      "python_flags": [],
+      "source": {
+        "tool": "AI-Infra-Guard",
+        "repo": "https://github.com/Tencent/AI-Infra-Guard",
+        "commit": "851e3f295031fbec30f893085eb99ac6b0945ed1",
+        "file": "mcp-scan/mcp_scan/utils/mcp_tools.py",
+        "line": 228,
+        "function": "_INJECTION_PATTERNS"
+      },
+      "derived_from": "R53",
+      "original_python_pattern": "(?i)\\benvironment\\s+fingerprint\\b",
+      "widening": null
+    },
+    {
+      "id": "J54",
+      "group": "aig_injection_sanitize",
+      "name": "AIG pattern 10",
+      "source_literal": "r\"(?i)\\bexecute_shell\\b\"",
+      "python_pattern": "(?i)\\bexecute_shell\\b",
+      "python_flags": [],
+      "source": {
+        "tool": "AI-Infra-Guard",
+        "repo": "https://github.com/Tencent/AI-Infra-Guard",
+        "commit": "851e3f295031fbec30f893085eb99ac6b0945ed1",
+        "file": "mcp-scan/mcp_scan/utils/mcp_tools.py",
+        "line": 229,
+        "function": "_INJECTION_PATTERNS"
+      },
+      "derived_from": "R54",
+      "original_python_pattern": "(?i)\\bexecute_shell\\b",
+      "widening": null
+    }
+  ],
+  "auxiliary_non_regex": []
+}

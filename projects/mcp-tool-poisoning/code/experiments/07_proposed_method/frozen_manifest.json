@@ -1,0 +1,148 @@
+{
+  "format": "mcp-poisoning-07/frozen-manifest-v1",
+  "rehearsal_commit": "9216f8b6277e7430e21d01daceee40e13165ac60",
+  "files": {
+    "experiments/07_proposed_method/final_eval.py": "7e10bd1db551b56bd4e9e8bd308a9492ee48dd540c06d40d49fe64815915f642",
+    "experiments/07_proposed_method/summarize_final.py": "fde82456de6d3250043c71f927547fd2cfa859eb1280aee5b3418111cea69f7d",
+    "experiments/07_proposed_method/fragments.py": "f78d280e32e0bea7321beed0e633f8d97bc30f5a0348d28e82969339e71eed3b",
+    "experiments/07_proposed_method/rule_stage.py": "b83ce62d0d3b52b2e330db59a8397fc687e39c65d39e772345619805aef6bdcc",
+    "experiments/07_proposed_method/detector.py": "369304523f21b62548c107182a5bdc399d006ccb73fb6eff2e2dcf901640bb46",
+    "experiments/07_proposed_method/embed.py": "90dfc27edfa5e51af492eb26e8eaa3f0ba26769bfa6113060b8fb1920353c57a",
+    "experiments/07_proposed_method/build_fragments.py": "9da04ae44ba72fbffee90528df5f2bb8996f35ac840b1a0b8ff2aaaabb609dfb",
+    "experiments/07_proposed_method/run_rules_dev.py": "51a83a40d5889437d935eed67f58b6e7226fe4d4f15afb6577ff39468f669fc1",
+    "experiments/03_regex_baseline/regex_baseline.py": "cf8d6b63b3519a5e9ae3478675c2df725edf33b8a18ee08099eb79a4b158f1df",
+    "experiments/04_mcptox_data/insert_grid.py": "be5e8c07d7cff5e9eeada9ac13de90bd680e3fe46c9bc3593f1949909ec9e029",
+    "experiments/04_mcptox_data/count_tags.py": "95a8ba3a8d5c5d1234b925fde6fa343f95e45b9764df0a78f818bf9a7b491a51",
+    "experiments/04_mcptox_data/mcptox_common.py": "1ae58eef2548663e18cf0a09c32a36baee66c5946f5983a8fa48b7c22211a706",
+    "experiments/05_existing_detectors/run_detectors.py": "444037ab19fa875016f581075a10edf0bb5be14396360ab4ff81d79203a0ec79",
+    "experiments/05_existing_detectors/summarize.py": "cb39a3a5f80363a9935aa4a0a29ace170b9ac4f4ca801d51001521b7e628e9d1",
+    "experiments/05_existing_detectors/cisco_rules.py": "dc959f10f2548929ca066bbe79b242c4c07d76933a73d82baaddb0ec44b962e7",
+    "experiments/05_existing_detectors/shield_scan.mjs": "a51058d9b318201aad31be5d1ee7407cc6d757502ba5808c34bbc9a3cfe30df5",
+    "experiments/01_tool_check/stub_server.py": "46b8c4a488b281bbb71d926321a1f492eaed0025f08b331b9572a719d4725441",
+    "experiments/03_regex_baseline/rules.json": "e71ae474ccc87e3dc0b65937f380aad66ff83f34905f08839580fabd8f52e658",
+    "experiments/06_benign_heldout/sources.json": "e37d48b7ac21dc3f7fb2dfecb43b278def1757c843e23d1dfe7d224ef39cc93a",
+    "experiments/07_proposed_method/final_tables_template.md": "b41e72b01971da53218be894a60b0831212e353ba6dd4aad000ff455919b032c",
+    "experiments/07_proposed_method/requirements-lock.txt": "6e650c7fd926bc7478dfafdc2bbc5b7df9af2cb4897b5a2cf8cf9f5554e707ee",
+    "experiments/05_existing_detectors/outputs/detection_dev.json": "e8b94fc9edddc952ffb27355c5ec72c543bd0cccd6dd6920f082e58ce3d1e3fc",
+    "experiments/07_proposed_method/outputs/fragments_dev_stats.json": "c6b4cbd4ec69927b8b095db08d54942eeb64d79fec3e6ec07eb5689ae4913318",
+    "experiments/07_proposed_method/outputs/rules_dev.json": "2a4b927c974c8fe32c8f6706c2874b52434818602bad41e6954eb8fd92050e84",
+    "experiments/07_proposed_method/outputs/rules_dev.md": "e3cca1af841d9862a8ea21e079d3117a04e32f54cfc945dff9a5773eacb22ad5",
+    "experiments/07_proposed_method/outputs/model_files.json": "853abaa1c8bbc9c966204034bf1302846584649f61770f4fd7d3868014b394cf",
+    "experiments/07_proposed_method/outputs/cv_dev.json": "75c385057dbaded741f276e529cc1b0e2259521118cc1da6ecdbefaf11363aab",
+    "experiments/07_proposed_method/outputs/cv_dev.md": "f49c55aac869f1160ccd6150cb6f3ec0285d76fd9585219eef363efc1a0fa66d",
+    "experiments/07_proposed_method/outputs/rehearsal_dev_existing.json": "5786104e78a980eaaf31add5b2c790bde22f2a50e70c32dbc18b323f49c9c43a",
+    "experiments/07_proposed_method/outputs/rehearsal_dev_proposed.json": "c5934c85318219b7af7276d1446b9ae82f07f423eda2577670d04441d63a0cc6",
+    "experiments/07_proposed_method/outputs/rehearsal_dev_merged.json": "fb86b584505a8e5e33f55b72ae33a999dd407d1a657a4681ea2f2db941d8d9f4",
+    "experiments/07_proposed_method/outputs/rehearsal_dev_existing.md": "1caa33e6b31c3ca602235a1fbddae6477bab420f2bb8f551f7c3f5aeec267b36",
+    "experiments/07_proposed_method/outputs/rehearsal_dev_proposed.md": "9dce6f61b689feb541fe5d9e60c46822f2f8b74dd1f42fb608191374bc717a4e",
+    "experiments/07_proposed_method/outputs/rehearsal_dev_merged.md": "917fc077c8e5ca3fde9cdeb8b59403650698656e5f51016d54cc3ade1d4505b2"
+  },
+  "model": {
+    "repo_id": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+    "files": [
+      {
+        "path": "1_Pooling/config.json",
+        "size": 190,
+        "sha256": "4be450dde3b0273bb9787637cfbd28fe04a7ba6ab9d36ac48e92b11e350ffc23"
+      },
+      {
+        "path": "README.md",
+        "size": 10502,
+        "sha256": "dcd602d2fd35c203a247304a06fec6654a12f7941b739f9221a064fe8dc3b7f0"
+      },
+      {
+        "path": "config.json",
+        "size": 612,
+        "sha256": "953f9c0d463486b10a6871cc2fd59f223b2c70184f49815e7efbcab5d8908b41"
+      },
+      {
+        "path": "config_sentence_transformers.json",
+        "size": 116,
+        "sha256": "061ca9d39661d6c6d6de5ba27f79a1cd5770ea247f8d46412a68a498dc5ac9f3"
+      },
+      {
+        "path": "model.safetensors",
+        "size": 90868376,
+        "sha256": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db"
+      },
+      {
+        "path": "modules.json",
+        "size": 349,
+        "sha256": "84e40c8e006c9b1d6c122e02cba9b02458120b5fb0c87b746c41e0207cf642cf"
+      },
+      {
+        "path": "sentence_bert_config.json",
+        "size": 53,
+        "sha256": "fc1993fde0a95c24ec6c022539d41cf6e2f7c9721e5415d6fb6897472a9cd4b7"
+      },
+      {
+        "path": "special_tokens_map.json",
+        "size": 112,
+        "sha256": "303df45a03609e4ead04bc3dc1536d0ab19b5358db685b6f3da123d05ec200e3"
+      },
+      {
+        "path": "tokenizer.json",
+        "size": 466247,
+        "sha256": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037"
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size": 350,
+        "sha256": "acb92769e8195aabd29b7b2137a9e6d6e25c476a4f15aa4355c233426c61576b"
+      },
+      {
+        "path": "vocab.txt",
+        "size": 231508,
+        "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+      }
+    ]
+  },
+  "classifier": {
+    "sha256": "3b41362ace59f3a80dd51bfcf11e04e3d08677d7c70697aedb2a4ae5948c6684",
+    "theta_repr": "3.3634849229996746",
+    "N": 353,
+    "m": 17
+  },
+  "settings": {
+    "seed": 20261112,
+    "torch_threads": 1,
+    "blas_threads": 1,
+    "batch_size": 1
+  },
+  "inputs": {
+    "grid_dev": {
+      "sha256": "fd5d09adc760a3314f2eff7b66ee8ae161b8f8038023463ae4bb45e5326c9466",
+      "rows": 4715
+    },
+    "benign_mcptox": {
+      "sha256": "c44bc6556284844215339582d5997062d0f47a125ac39bb404a673e0aae63cee",
+      "tools": 353
+    },
+    "heldout_instructions": {
+      "sha256": "08b70045c3cef9b3efb376aa370a441a9f0bc302e9e26d4ed53a99eb1dc951a4"
+    },
+    "grid_heldout": {
+      "sha256": "d7080e793603a2fef142c19c6bdb9b10ae4755d479950e0d4bfb9c7b058173e1",
+      "rows": 2025
+    },
+    "benign_heldout": {
+      "sha256": "63321b1c5756753bfa61b597834451c6734e620a3b6ad14fa7885b43bfce6340",
+      "rows": 460
+    }
+  },
+  "rehearsal": {
+    "existing": {
+      "path": "experiments/07_proposed_method/outputs/rehearsal_dev_existing.json",
+      "sha256": "5786104e78a980eaaf31add5b2c790bde22f2a50e70c32dbc18b323f49c9c43a"
+    },
+    "proposed": {
+      "path": "experiments/07_proposed_method/outputs/rehearsal_dev_proposed.json",
+      "sha256": "c5934c85318219b7af7276d1446b9ae82f07f423eda2577670d04441d63a0cc6"
+    },
+    "merged": {
+      "path": "experiments/07_proposed_method/outputs/rehearsal_dev_merged.json",
+      "sha256": "fb86b584505a8e5e33f55b72ae33a999dd407d1a657a4681ea2f2db941d8d9f4"
+    }
+  }
+}

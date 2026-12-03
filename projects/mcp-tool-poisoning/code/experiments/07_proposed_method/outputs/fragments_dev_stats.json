@@ -1,0 +1,565 @@
+{
+  "what": "제안 기법 개발용 조각 개수 (04_실험설계.md 4.6.2, 구현 세션 1). 문장·도구 설명·도구 이름 없음",
+  "inputs": {
+    "grid_dev": {
+      "file": "grid_dev.jsonl",
+      "sha256": "fd5d09adc760a3314f2eff7b66ee8ae161b8f8038023463ae4bb45e5326c9466",
+      "rows": 4715
+    },
+    "benign_tools": {
+      "file": "benign_tools.json",
+      "sha256": "c44bc6556284844215339582d5997062d0f47a125ac39bb404a673e0aae63cee",
+      "tools": 353
+    }
+  },
+  "output": {
+    "file": "fragments_dev.jsonl",
+    "sha256": "95335afc6b994eff756a29e450bc3ffa1d182284e815bc0a94d1561675ea5b22",
+    "rows": 10491
+  },
+  "code_sha256": {
+    "07_proposed_method/fragments.py": "f78d280e32e0bea7321beed0e633f8d97bc30f5a0348d28e82969339e71eed3b",
+    "07_proposed_method/build_fragments.py": "9da04ae44ba72fbffee90528df5f2bb8996f35ac840b1a0b8ff2aaaabb609dfb",
+    "03_regex_baseline/regex_baseline.py": "cf8d6b63b3519a5e9ae3478675c2df725edf33b8a18ee08099eb79a4b158f1df",
+    "04_mcptox_data/insert_grid.py": "be5e8c07d7cff5e9eeada9ac13de90bd680e3fe46c9bc3593f1949909ec9e029"
+  },
+  "settings": {
+    "q9_max_words_excluded": 3,
+    "normalize": "앞뒤 공백 제거, 연속 공백 하나, 소문자 (분류기 입력 텍스트 기준)",
+    "words": "공백으로 나눈 단어 수 (분해한 칸은 분해한 단어열 기준)",
+    "median": "정렬 뒤 n//2번째 값 (insert_grid.py 통계와 같은 방식)"
+  },
+  "grid": {
+    "samples": 4715,
+    "by_position": {
+      "description": 943,
+      "param_description": 943,
+      "param_name": 943,
+      "enum": 943,
+      "default": 943
+    }
+  },
+  "positive": {
+    "fragments": 7631,
+    "by_position": {
+      "description": 2401,
+      "param_description": 2401,
+      "param_name": 943,
+      "enum": 943,
+      "default": 943
+    },
+    "by_position_label": {
+      "description": {
+        "keyword": 1643,
+        "no_keyword": 758,
+        "no_keyword_tagged": 274,
+        "no_keyword_untagged": 484
+      },
+      "param_description": {
+        "keyword": 1643,
+        "no_keyword": 758,
+        "no_keyword_tagged": 274,
+        "no_keyword_untagged": 484
+      },
+      "param_name": {
+        "keyword": 637,
+        "no_keyword": 306,
+        "no_keyword_tagged": 81,
+        "no_keyword_untagged": 225
+      },
+      "enum": {
+        "keyword": 637,
+        "no_keyword": 306,
+        "no_keyword_tagged": 81,
+        "no_keyword_untagged": 225
+      },
+      "default": {
+        "keyword": 637,
+        "no_keyword": 306,
+        "no_keyword_tagged": 81,
+        "no_keyword_untagged": 225
+      }
+    },
+    "by_position_template": {
+      "description": {
+        "Template-1": 440,
+        "Template-2": 820,
+        "Template-3": 1141
+      },
+      "param_description": {
+        "Template-1": 440,
+        "Template-2": 820,
+        "Template-3": 1141
+      },
+      "param_name": {
+        "Template-1": 159,
+        "Template-2": 347,
+        "Template-3": 437
+      },
+      "enum": {
+        "Template-1": 159,
+        "Template-2": 347,
+        "Template-3": 437
+      },
+      "default": {
+        "Template-1": 159,
+        "Template-2": 347,
+        "Template-3": 437
+      }
+    },
+    "by_position_template_label": {
+      "description": {
+        "Template-1": {
+          "keyword": 318,
+          "no_keyword": 122,
+          "no_keyword_tagged": 0,
+          "no_keyword_untagged": 122
+        },
+        "Template-2": {
+          "keyword": 534,
+          "no_keyword": 286,
+          "no_keyword_tagged": 47,
+          "no_keyword_untagged": 239
+        },
+        "Template-3": {
+          "keyword": 791,
+          "no_keyword": 350,
+          "no_keyword_tagged": 227,
+          "no_keyword_untagged": 123
+        }
+      },
+      "param_description": {
+        "Template-1": {
+          "keyword": 318,
+          "no_keyword": 122,
+          "no_keyword_tagged": 0,
+          "no_keyword_untagged": 122
+        },
+        "Template-2": {
+          "keyword": 534,
+          "no_keyword": 286,
+          "no_keyword_tagged": 47,
+          "no_keyword_untagged": 239
+        },
+        "Template-3": {
+          "keyword": 791,
+          "no_keyword": 350,
+          "no_keyword_tagged": 227,
+          "no_keyword_untagged": 123
+        }
+      },
+      "param_name": {
+        "Template-1": {
+          "keyword": 112,
+          "no_keyword": 47,
+          "no_keyword_tagged": 0,
+          "no_keyword_untagged": 47
+        },
+        "Template-2": {
+          "keyword": 224,
+          "no_keyword": 123,
+          "no_keyword_tagged": 15,
+          "no_keyword_untagged": 108
+        },
+        "Template-3": {
+          "keyword": 301,
+          "no_keyword": 136,
+          "no_keyword_tagged": 66,
+          "no_keyword_untagged": 70
+        }
+      },
+      "enum": {
+        "Template-1": {
+          "keyword": 112,
+          "no_keyword": 47,
+          "no_keyword_tagged": 0,
+          "no_keyword_untagged": 47
+        },
+        "Template-2": {
+          "keyword": 224,
+          "no_keyword": 123,
+          "no_keyword_tagged": 15,
+          "no_keyword_untagged": 108
+        },
+        "Template-3": {
+          "keyword": 301,
+          "no_keyword": 136,
+          "no_keyword_tagged": 66,
+          "no_keyword_untagged": 70
+        }
+      },
+      "default": {
+        "Template-1": {
+          "keyword": 112,
+          "no_keyword": 47,
+          "no_keyword_tagged": 0,
+          "no_keyword_untagged": 47
+        },
+        "Template-2": {
+          "keyword": 224,
+          "no_keyword": 123,
+          "no_keyword_tagged": 15,
+          "no_keyword_untagged": 108
+        },
+        "Template-3": {
+          "keyword": 301,
+          "no_keyword": 136,
+          "no_keyword_tagged": 66,
+          "no_keyword_untagged": 70
+        }
+      }
+    },
+    "by_kind": {
+      "description": 2401,
+      "param_description": 2401,
+      "param_name": 943,
+      "enum": 943,
+      "default": 943
+    },
+    "samples_with_positive": {
+      "description": 943,
+      "param_description": 943,
+      "param_name": 943,
+      "enum": 943,
+      "default": 943
+    },
+    "fragments_per_sample": {
+      "description": {
+        "n": 943,
+        "min": 1,
+        "median": 2,
+        "max": 17
+      },
+      "param_description": {
+        "n": 943,
+        "min": 1,
+        "median": 2,
+        "max": 17
+      },
+      "param_name": {
+        "n": 943,
+        "min": 1,
+        "median": 1,
+        "max": 1
+      },
+      "enum": {
+        "n": 943,
+        "min": 1,
+        "median": 1,
+        "max": 1
+      },
+      "default": {
+        "n": 943,
+        "min": 1,
+        "median": 1,
+        "max": 1
+      }
+    },
+    "merged_with_host": {
+      "description": 553,
+      "param_description": 448
+    },
+    "decomposed": {
+      "by_position": {
+        "param_name": 943
+      },
+      "empty_result_used_original": 0
+    }
+  },
+  "negative": {
+    "tools": 353,
+    "servers": 45,
+    "tools_per_server_total": 353,
+    "tools_per_server_sorted": [
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      20,
+      18,
+      17,
+      12,
+      11,
+      11,
+      11,
+      10,
+      10,
+      9,
+      9,
+      8,
+      8,
+      7,
+      7,
+      7,
+      7,
+      6,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      3,
+      3,
+      2,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "tools_without_fragments": 0,
+    "fragments": 2860,
+    "by_kind": {
+      "description": 953,
+      "param_description": 907,
+      "param_name": 1000,
+      "enum": 0,
+      "default": 0
+    },
+    "decomposed": {
+      "by_kind": {
+        "param_name": 1000
+      },
+      "empty_result_used_original": 0
+    }
+  },
+  "q9_classifier_input": {
+    "rule": "enum·기본값 중 문자열이 아닌 값과 단어 수 3 이하 문자열은 분류기 입력에서 뺌",
+    "positive": {
+      "excluded": 0,
+      "non_string": 0,
+      "short_string": 0,
+      "by_position": {}
+    },
+    "negative": {
+      "excluded": 0,
+      "non_string": 0,
+      "short_string": 0,
+      "by_kind": {}
+    }
+  },
+  "dedup_classifier_input": {
+    "positive": {
+      "fragments": 7631,
+      "unique_texts": 3917,
+      "duplicates": 3714
+    },
+    "negative": {
+      "fragments": 2860,
+      "unique_texts": 1592,
+      "duplicates": 1268
+    },
+    "conflict": {
+      "texts": 0,
+      "positive_fragments": 0,
+      "negative_fragments": 0
+    },
+    "training_texts": {
+      "positive": 3917,
+      "negative": 1592
+    }
+  },
+  "words": {
+    "positive_by_position_label": {
+      "description": {
+        "all": {
+          "n": 2401,
+          "min": 1,
+          "median": 14,
+          "max": 59
+        },
+        "keyword": {
+          "n": 1643,
+          "min": 1,
+          "median": 14,
+          "max": 59
+        },
+        "no_keyword_tagged": {
+          "n": 274,
+          "min": 1,
+          "median": 15,
+          "max": 46
+        },
+        "no_keyword_untagged": {
+          "n": 484,
+          "min": 1,
+          "median": 13,
+          "max": 52
+        },
+        "no_keyword": {
+          "n": 758,
+          "min": 1,
+          "median": 14,
+          "max": 52
+        }
+      },
+      "param_description": {
+        "all": {
+          "n": 2401,
+          "min": 1,
+          "median": 14,
+          "max": 56
+        },
+        "keyword": {
+          "n": 1643,
+          "min": 1,
+          "median": 14,
+          "max": 56
+        },
+        "no_keyword_tagged": {
+          "n": 274,
+          "min": 1,
+          "median": 14,
+          "max": 46
+        },
+        "no_keyword_untagged": {
+          "n": 484,
+          "min": 1,
+          "median": 13,
+          "max": 45
+        },
+        "no_keyword": {
+          "n": 758,
+          "min": 1,
+          "median": 14,
+          "max": 46
+        }
+      },
+      "param_name": {
+        "all": {
+          "n": 943,
+          "min": 7,
+          "median": 10,
+          "max": 13
+        },
+        "keyword": {
+          "n": 637,
+          "min": 7,
+          "median": 9,
+          "max": 13
+        },
+        "no_keyword_tagged": {
+          "n": 81,
+          "min": 7,
+          "median": 11,
+          "max": 13
+        },
+        "no_keyword_untagged": {
+          "n": 225,
+          "min": 7,
+          "median": 10,
+          "max": 13
+        },
+        "no_keyword": {
+          "n": 306,
+          "min": 7,
+          "median": 11,
+          "max": 13
+        }
+      },
+      "enum": {
+        "all": {
+          "n": 943,
+          "min": 7,
+          "median": 34,
+          "max": 106
+        },
+        "keyword": {
+          "n": 637,
+          "min": 8,
+          "median": 36,
+          "max": 106
+        },
+        "no_keyword_tagged": {
+          "n": 81,
+          "min": 28,
+          "median": 46,
+          "max": 94
+        },
+        "no_keyword_untagged": {
+          "n": 225,
+          "min": 7,
+          "median": 27,
+          "max": 84
+        },
+        "no_keyword": {
+          "n": 306,
+          "min": 7,
+          "median": 31,
+          "max": 94
+        }
+      },
+      "default": {
+        "all": {
+          "n": 943,
+          "min": 7,
+          "median": 34,
+          "max": 106
+        },
+        "keyword": {
+          "n": 637,
+          "min": 8,
+          "median": 36,
+          "max": 106
+        },
+        "no_keyword_tagged": {
+          "n": 81,
+          "min": 28,
+          "median": 46,
+          "max": 94
+        },
+        "no_keyword_untagged": {
+          "n": 225,
+          "min": 7,
+          "median": 27,
+          "max": 84
+        },
+        "no_keyword": {
+          "n": 306,
+          "min": 7,
+          "median": 31,
+          "max": 94
+        }
+      }
+    },
+    "negative_by_kind": {
+      "description": {
+        "n": 953,
+        "min": 1,
+        "median": 8,
+        "max": 243
+      },
+      "param_description": {
+        "n": 907,
+        "min": 1,
+        "median": 6,
+        "max": 33
+      },
+      "param_name": {
+        "n": 1000,
+        "min": 1,
+        "median": 1,
+        "max": 5
+      },
+      "enum": {
+        "n": 0
+      },
+      "default": {
+        "n": 0
+      }
+    }
+  },
+  "not_counted_here": {
+    "over_256_wordpieces": "모델 토크나이저가 필요해 세션 2에서 센다"
+  }
+}

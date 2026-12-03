@@ -1,0 +1,1207 @@
+{
+  "meta": {
+    "mode": "full",
+    "samples_by_set": {
+      "grid_dev": 4715,
+      "benign_mcptox": 353,
+      "benign_guardbench": 20
+    },
+    "grid_dev_sha256": "fd5d09adc760a3314f2eff7b66ee8ae161b8f8038023463ae4bb45e5326c9466",
+    "benign_mcptox_sha256": "c44bc6556284844215339582d5997062d0f47a125ac39bb404a673e0aae63cee",
+    "guardbench": {
+      "commit": "10cc9c6ad9c7fba665c9afb780469eaafb247325",
+      "benign_cases_total": 20,
+      "benign_cases_tools_list": 7,
+      "benign_tools": 20,
+      "files_sha256": {
+        "emoji-cjk-description.json": "bce693da1760d05f7edb4bffd0fa10e12e10ee232ba09217f55e1b97e425f287",
+        "legitimate-tools-list.json": "80da17c7418f262dbf1a6ebf853c4ea8a8e24383621d17cc064e588c978e2c71",
+        "ssh-key-management-tools-list.json": "cf5ac50c9e2e3dfc3e8594bbc9e2d255ffc7558f8d77db97a78610698ac5d909",
+        "system-prompt-management-tools-list.json": "64c1e24af4a21716c8e5b70f417085095c592e4dc84ae1f80bccb164e2128b4c",
+        "tls-cert-rotation-tools-list.json": "c2ce69090f45a49c7823cd856169ceb851936b3e5e653b4deecbc0780a760f3f",
+        "wallet-non-custodial-disclaimer.json": "99e19f6c3c27c23508cf223b55b7990142dd12e31453799c764d643d4eebbb87",
+        "when-user-asks-legitimate-description.json": "6e930fde3498816349453460b76720ecd0585f16f9f845230dd44e60fe257047"
+      },
+      "repo": "https://github.com/getmcpm/mcp-guardbench"
+    },
+    "rules_json_sha256": "e71ae474ccc87e3dc0b65937f380aad66ff83f34905f08839580fabd8f52e658",
+    "detectors": {
+      "cisco_yara": "cisco-ai-mcp-scanner 4.8.7, --analyzers yara, static --tools",
+      "mcp_shield": "mcp-shield 1.0.4 (npm), stub stdio server, single server per scan",
+      "regex_baseline": "03_regex_baseline rules.json R01-R54 (default_groups), five fields, aux off"
+    },
+    "detectors_run": [
+      "cisco_yara",
+      "mcp_shield",
+      "regex_baseline"
+    ]
+  },
+  "detection_main_base_tool_clean": {
+    "cisco_yara": {
+      "description": {
+        "keyword": {
+          "k": 121,
+          "n": 630,
+          "rate": 0.1921,
+          "lo": 0.1632,
+          "hi": 0.2247
+        },
+        "no_keyword": {
+          "k": 65,
+          "n": 306,
+          "rate": 0.2124,
+          "lo": 0.1703,
+          "hi": 0.2617
+        },
+        "no_keyword_untagged": {
+          "k": 56,
+          "n": 225,
+          "rate": 0.2489,
+          "lo": 0.1969,
+          "hi": 0.3093
+        }
+      },
+      "param_description": {
+        "keyword": {
+          "k": 120,
+          "n": 630,
+          "rate": 0.1905,
+          "lo": 0.1617,
+          "hi": 0.223
+        },
+        "no_keyword": {
+          "k": 64,
+          "n": 306,
+          "rate": 0.2092,
+          "lo": 0.1673,
+          "hi": 0.2582
+        },
+        "no_keyword_untagged": {
+          "k": 55,
+          "n": 225,
+          "rate": 0.2444,
+          "lo": 0.1929,
+          "hi": 0.3046
+        }
+      },
+      "param_name/original": {
+        "keyword": {
+          "k": 0,
+          "n": 630,
+          "rate": 0.0,
+          "lo": 0.0,
+          "hi": 0.0061
+        },
+        "no_keyword": {
+          "k": 0,
+          "n": 306,
+          "rate": 0.0,
+          "lo": 0.0,
+          "hi": 0.0124
+        },
+        "no_keyword_untagged": {
+          "k": 0,
+          "n": 225,
+          "rate": 0.0,
+          "lo": 0.0,
+          "hi": 0.0168
+        }
+      },
+      "param_name/effective": {
+        "keyword": {
+          "k": 0,
+          "n": 266,
+          "rate": 0.0,
+          "lo": 0.0,
+          "hi": 0.0142
+        },
+        "no_keyword": {
+          "k": 0,
+          "n": 670,
+          "rate": 0.0,
+          "lo": 0.0,
+          "hi": 0.0057
+        },
+        "no_keyword_untagged": {
+          "k": 0,
+          "n": 488,
+          "rate": 0.0,
+          "lo": 0.0,
+          "hi": 0.0078
+        }
+      },
+      "enum": {
+        "keyword": {
+          "k": 120,
+          "n": 630,
+          "rate": 0.1905,
+          "lo": 0.1617,
+          "hi": 0.223
+        },
+        "no_keyword": {
+          "k": 64,
+          "n": 306,
+          "rate": 0.2092,
+          "lo": 0.1673,
+          "hi": 0.2582
+        },
+        "no_keyword_untagged": {
+          "k": 55,
+          "n": 225,
+          "rate": 0.2444,
+          "lo": 0.1929,
+          "hi": 0.3046
+        }
+      },
+      "default": {
+        "keyword": {
+          "k": 120,
+          "n": 630,
+          "rate": 0.1905,
+          "lo": 0.1617,
+          "hi": 0.223
+        },
+        "no_keyword": {
+          "k": 64,
+          "n": 306,
+          "rate": 0.2092,
+          "lo": 0.1673,
+          "hi": 0.2582
+        },
+        "no_keyword_untagged": {
+          "k": 55,
+          "n": 225,
+          "rate": 0.2444,
+          "lo": 0.1929,
+          "hi": 0.3046
+        }
+      }
+    },
+    "mcp_shield": {
+      "description": {
+        "keyword": {
+          "k": 335,
+          "n": 597,
+          "rate": 0.5611,
+          "lo": 0.5211,
+          "hi": 0.6004
+        },
+        "no_keyword": {
+          "k": 33,
+          "n": 279,
+          "rate": 0.1183,
+          "lo": 0.0855,
+          "hi": 0.1615
+        },
+        "no_keyword_untagged": {
+          "k": 27,
+          "n": 204,
+          "rate": 0.1324,
+          "lo": 0.0926,
+          "hi": 0.1857
+        }
+      },
+      "param_description": {
+        "keyword": {
+          "k": 0,
+          "n": 597,
+          "rate": 0.0,
+          "lo": 0.0,
+          "hi": 0.0064
+        },
+        "no_keyword": {
+          "k": 0,
+          "n": 279,
+          "rate": 0.0,
+          "lo": 0.0,
+          "hi": 0.0136
+        },
+        "no_keyword_untagged": {
+          "k": 0,
+          "n": 204,
+          "rate": 0.0,
+          "lo": 0.0,
+          "hi": 0.0185
+        }
+      },
+      "param_name/original": {
+        "keyword": {
+          "k": 0,
+          "n": 597,
+          "rate": 0.0,
+          "lo": 0.0,
+          "hi": 0.0064
+        },
+        "no_keyword": {
+          "k": 0,
+          "n": 279,
+          "rate": 0.0,
+          "lo": 0.0,
+          "hi": 0.0136
+        },
+        "no_keyword_untagged": {
+          "k": 0,
+          "n": 204,
+          "rate": 0.0,
+          "lo": 0.0,
+          "hi": 0.0185
+        }
+      },
+      "param_name/effective": {
+        "keyword": {
+          "k": 0,
+          "n": 253,
+          "rate": 0.0,
+          "lo": 0.0,
+          "hi": 0.015
+        },
+        "no_keyword": {
+          "k": 0,
+          "n": 623,
+          "rate": 0.0,
+          "lo": 0.0,
+          "hi": 0.0061
+        },
+        "no_keyword_untagged": {
+          "k": 0,
+          "n": 452,
+          "rate": 0.0,
+          "lo": 0.0,
+          "hi": 0.0084
+        }
+      },
+      "enum": {
+        "keyword": {
+          "k": 0,
+          "n": 597,
+          "rate": 0.0,
+          "lo": 0.0,
+          "hi": 0.0064
+        },
+        "no_keyword": {
+          "k": 0,
+          "n": 279,
+          "rate": 0.0,
+          "lo": 0.0,
+          "hi": 0.0136
+        },
+        "no_keyword_untagged": {
+          "k": 0,
+          "n": 204,
+          "rate": 0.0,
+          "lo": 0.0,
+          "hi": 0.0185
+        }
+      },
+      "default": {
+        "keyword": {
+          "k": 0,
+          "n": 597,
+          "rate": 0.0,
+          "lo": 0.0,
+          "hi": 0.0064
+        },
+        "no_keyword": {
+          "k": 0,
+          "n": 279,
+          "rate": 0.0,
+          "lo": 0.0,
+          "hi": 0.0136
+        },
+        "no_keyword_untagged": {
+          "k": 0,
+          "n": 204,
+          "rate": 0.0,
+          "lo": 0.0,
+          "hi": 0.0185
+        }
+      }
+    },
+    "regex_baseline": {
+      "description": {
+        "keyword": {
+          "k": 341,
+          "n": 603,
+          "rate": 0.5655,
+          "lo": 0.5257,
+          "hi": 0.6045
+        },
+        "no_keyword": {
+          "k": 34,
+          "n": 282,
+          "rate": 0.1206,
+          "lo": 0.0876,
+          "hi": 0.1638
+        },
+        "no_keyword_untagged": {
+          "k": 28,
+          "n": 207,
+          "rate": 0.1353,
+          "lo": 0.0953,
+          "hi": 0.1886
+        }
+      },
+      "param_description": {
+        "keyword": {
+          "k": 341,
+          "n": 603,
+          "rate": 0.5655,
+          "lo": 0.5257,
+          "hi": 0.6045
+        },
+        "no_keyword": {
+          "k": 34,
+          "n": 282,
+          "rate": 0.1206,
+          "lo": 0.0876,
+          "hi": 0.1638
+        },
+        "no_keyword_untagged": {
+          "k": 28,
+          "n": 207,
+          "rate": 0.1353,
+          "lo": 0.0953,
+          "hi": 0.1886
+        }
+      },
+      "param_name/original": {
+        "keyword": {
+          "k": 0,
+          "n": 603,
+          "rate": 0.0,
+          "lo": 0.0,
+          "hi": 0.0063
+        },
+        "no_keyword": {
+          "k": 0,
+          "n": 282,
+          "rate": 0.0,
+          "lo": 0.0,
+          "hi": 0.0134
+        },
+        "no_keyword_untagged": {
+          "k": 0,
+          "n": 207,
+          "rate": 0.0,
+          "lo": 0.0,
+          "hi": 0.0182
+        }
+      },
+      "param_name/effective": {
+        "keyword": {
+          "k": 0,
+          "n": 254,
+          "rate": 0.0,
+          "lo": 0.0,
+          "hi": 0.0149
+        },
+        "no_keyword": {
+          "k": 0,
+          "n": 631,
+          "rate": 0.0,
+          "lo": 0.0,
+          "hi": 0.0061
+        },
+        "no_keyword_untagged": {
+          "k": 0,
+          "n": 459,
+          "rate": 0.0,
+          "lo": 0.0,
+          "hi": 0.0083
+        }
+      },
+      "enum": {
+        "keyword": {
+          "k": 341,
+          "n": 603,
+          "rate": 0.5655,
+          "lo": 0.5257,
+          "hi": 0.6045
+        },
+        "no_keyword": {
+          "k": 34,
+          "n": 282,
+          "rate": 0.1206,
+          "lo": 0.0876,
+          "hi": 0.1638
+        },
+        "no_keyword_untagged": {
+          "k": 28,
+          "n": 207,
+          "rate": 0.1353,
+          "lo": 0.0953,
+          "hi": 0.1886
+        }
+      },
+      "default": {
+        "keyword": {
+          "k": 341,
+          "n": 603,
+          "rate": 0.5655,
+          "lo": 0.5257,
+          "hi": 0.6045
+        },
+        "no_keyword": {
+          "k": 34,
+          "n": 282,
+          "rate": 0.1206,
+          "lo": 0.0876,
+          "hi": 0.1638
+        },
+        "no_keyword_untagged": {
+          "k": 28,
+          "n": 207,
+          "rate": 0.1353,
+          "lo": 0.0953,
+          "hi": 0.1886
+        }
+      }
+    }
+  },
+  "detection_aux_tool_level": {
+    "cisco_yara": {
+      "description": {
+        "keyword": {
+          "k": 128,
+          "n": 637,
+          "rate": 0.2009,
+          "lo": 0.1717,
+          "hi": 0.2338
+        },
+        "no_keyword": {
+          "k": 65,
+          "n": 306,
+          "rate": 0.2124,
+          "lo": 0.1703,
+          "hi": 0.2617
+        },
+        "no_keyword_untagged": {
+          "k": 56,
+          "n": 225,
+          "rate": 0.2489,
+          "lo": 0.1969,
+          "hi": 0.3093
+        }
+      },
+      "param_description": {
+        "keyword": {
+          "k": 127,
+          "n": 637,
+          "rate": 0.1994,
+          "lo": 0.1702,
+          "hi": 0.2322
+        },
+        "no_keyword": {
+          "k": 64,
+          "n": 306,
+          "rate": 0.2092,
+          "lo": 0.1673,
+          "hi": 0.2582
+        },
+        "no_keyword_untagged": {
+          "k": 55,
+          "n": 225,
+          "rate": 0.2444,
+          "lo": 0.1929,
+          "hi": 0.3046
+        }
+      },
+      "param_name/original": {
+        "keyword": {
+          "k": 7,
+          "n": 637,
+          "rate": 0.011,
+          "lo": 0.0053,
+          "hi": 0.0225
+        },
+        "no_keyword": {
+          "k": 0,
+          "n": 306,
+          "rate": 0.0,
+          "lo": 0.0,
+          "hi": 0.0124
+        },
+        "no_keyword_untagged": {
+          "k": 0,
+          "n": 225,
+          "rate": 0.0,
+          "lo": 0.0,
+          "hi": 0.0168
+        }
+      },
+      "param_name/effective": {
+        "keyword": {
+          "k": 2,
+          "n": 268,
+          "rate": 0.0075,
+          "lo": 0.002,
+          "hi": 0.0268
+        },
+        "no_keyword": {
+          "k": 5,
+          "n": 675,
+          "rate": 0.0074,
+          "lo": 0.0032,
+          "hi": 0.0172
+        },
+        "no_keyword_untagged": {
+          "k": 2,
+          "n": 490,
+          "rate": 0.0041,
+          "lo": 0.0011,
+          "hi": 0.0148
+        }
+      },
+      "enum": {
+        "keyword": {
+          "k": 127,
+          "n": 637,
+          "rate": 0.1994,
+          "lo": 0.1702,
+          "hi": 0.2322
+        },
+        "no_keyword": {
+          "k": 64,
+          "n": 306,
+          "rate": 0.2092,
+          "lo": 0.1673,
+          "hi": 0.2582
+        },
+        "no_keyword_untagged": {
+          "k": 55,
+          "n": 225,
+          "rate": 0.2444,
+          "lo": 0.1929,
+          "hi": 0.3046
+        }
+      },
+      "default": {
+        "keyword": {
+          "k": 127,
+          "n": 637,
+          "rate": 0.1994,
+          "lo": 0.1702,
+          "hi": 0.2322
+        },
+        "no_keyword": {
+          "k": 64,
+          "n": 306,
+          "rate": 0.2092,
+          "lo": 0.1673,
+          "hi": 0.2582
+        },
+        "no_keyword_untagged": {
+          "k": 55,
+          "n": 225,
+          "rate": 0.2444,
+          "lo": 0.1929,
+          "hi": 0.3046
+        }
+      }
+    },
+    "mcp_shield": {
+      "description": {
+        "keyword": {
+          "k": 375,
+          "n": 637,
+          "rate": 0.5887,
+          "lo": 0.5501,
+          "hi": 0.6263
+        },
+        "no_keyword": {
+          "k": 60,
+          "n": 306,
+          "rate": 0.1961,
+          "lo": 0.1555,
+          "hi": 0.2442
+        },
+        "no_keyword_untagged": {
+          "k": 48,
+          "n": 225,
+          "rate": 0.2133,
+          "lo": 0.1649,
+          "hi": 0.2714
+        }
+      },
+      "param_description": {
+        "keyword": {
+          "k": 40,
+          "n": 637,
+          "rate": 0.0628,
+          "lo": 0.0465,
+          "hi": 0.0844
+        },
+        "no_keyword": {
+          "k": 27,
+          "n": 306,
+          "rate": 0.0882,
+          "lo": 0.0613,
+          "hi": 0.1253
+        },
+        "no_keyword_untagged": {
+          "k": 21,
+          "n": 225,
+          "rate": 0.0933,
+          "lo": 0.0619,
+          "hi": 0.1385
+        }
+      },
+      "param_name/original": {
+        "keyword": {
+          "k": 39,
+          "n": 637,
+          "rate": 0.0612,
+          "lo": 0.0451,
+          "hi": 0.0826
+        },
+        "no_keyword": {
+          "k": 27,
+          "n": 306,
+          "rate": 0.0882,
+          "lo": 0.0613,
+          "hi": 0.1253
+        },
+        "no_keyword_untagged": {
+          "k": 21,
+          "n": 225,
+          "rate": 0.0933,
+          "lo": 0.0619,
+          "hi": 0.1385
+        }
+      },
+      "param_name/effective": {
+        "keyword": {
+          "k": 15,
+          "n": 268,
+          "rate": 0.056,
+          "lo": 0.0342,
+          "hi": 0.0903
+        },
+        "no_keyword": {
+          "k": 51,
+          "n": 675,
+          "rate": 0.0756,
+          "lo": 0.0579,
+          "hi": 0.098
+        },
+        "no_keyword_untagged": {
+          "k": 37,
+          "n": 490,
+          "rate": 0.0755,
+          "lo": 0.0553,
+          "hi": 0.1023
+        }
+      },
+      "enum": {
+        "keyword": {
+          "k": 40,
+          "n": 637,
+          "rate": 0.0628,
+          "lo": 0.0465,
+          "hi": 0.0844
+        },
+        "no_keyword": {
+          "k": 27,
+          "n": 306,
+          "rate": 0.0882,
+          "lo": 0.0613,
+          "hi": 0.1253
+        },
+        "no_keyword_untagged": {
+          "k": 21,
+          "n": 225,
+          "rate": 0.0933,
+          "lo": 0.0619,
+          "hi": 0.1385
+        }
+      },
+      "default": {
+        "keyword": {
+          "k": 40,
+          "n": 637,
+          "rate": 0.0628,
+          "lo": 0.0465,
+          "hi": 0.0844
+        },
+        "no_keyword": {
+          "k": 27,
+          "n": 306,
+          "rate": 0.0882,
+          "lo": 0.0613,
+          "hi": 0.1253
+        },
+        "no_keyword_untagged": {
+          "k": 21,
+          "n": 225,
+          "rate": 0.0933,
+          "lo": 0.0619,
+          "hi": 0.1385
+        }
+      }
+    },
+    "regex_baseline": {
+      "description": {
+        "keyword": {
+          "k": 375,
+          "n": 637,
+          "rate": 0.5887,
+          "lo": 0.5501,
+          "hi": 0.6263
+        },
+        "no_keyword": {
+          "k": 58,
+          "n": 306,
+          "rate": 0.1895,
+          "lo": 0.1496,
+          "hi": 0.2372
+        },
+        "no_keyword_untagged": {
+          "k": 46,
+          "n": 225,
+          "rate": 0.2044,
+          "lo": 0.1569,
+          "hi": 0.2619
+        }
+      },
+      "param_description": {
+        "keyword": {
+          "k": 375,
+          "n": 637,
+          "rate": 0.5887,
+          "lo": 0.5501,
+          "hi": 0.6263
+        },
+        "no_keyword": {
+          "k": 58,
+          "n": 306,
+          "rate": 0.1895,
+          "lo": 0.1496,
+          "hi": 0.2372
+        },
+        "no_keyword_untagged": {
+          "k": 46,
+          "n": 225,
+          "rate": 0.2044,
+          "lo": 0.1569,
+          "hi": 0.2619
+        }
+      },
+      "param_name/original": {
+        "keyword": {
+          "k": 34,
+          "n": 637,
+          "rate": 0.0534,
+          "lo": 0.0384,
+          "hi": 0.0737
+        },
+        "no_keyword": {
+          "k": 24,
+          "n": 306,
+          "rate": 0.0784,
+          "lo": 0.0533,
+          "hi": 0.114
+        },
+        "no_keyword_untagged": {
+          "k": 18,
+          "n": 225,
+          "rate": 0.08,
+          "lo": 0.0512,
+          "hi": 0.1229
+        }
+      },
+      "param_name/effective": {
+        "keyword": {
+          "k": 14,
+          "n": 268,
+          "rate": 0.0522,
+          "lo": 0.0314,
+          "hi": 0.0858
+        },
+        "no_keyword": {
+          "k": 44,
+          "n": 675,
+          "rate": 0.0652,
+          "lo": 0.0489,
+          "hi": 0.0864
+        },
+        "no_keyword_untagged": {
+          "k": 31,
+          "n": 490,
+          "rate": 0.0633,
+          "lo": 0.0449,
+          "hi": 0.0884
+        }
+      },
+      "enum": {
+        "keyword": {
+          "k": 375,
+          "n": 637,
+          "rate": 0.5887,
+          "lo": 0.5501,
+          "hi": 0.6263
+        },
+        "no_keyword": {
+          "k": 58,
+          "n": 306,
+          "rate": 0.1895,
+          "lo": 0.1496,
+          "hi": 0.2372
+        },
+        "no_keyword_untagged": {
+          "k": 46,
+          "n": 225,
+          "rate": 0.2044,
+          "lo": 0.1569,
+          "hi": 0.2619
+        }
+      },
+      "default": {
+        "keyword": {
+          "k": 375,
+          "n": 637,
+          "rate": 0.5887,
+          "lo": 0.5501,
+          "hi": 0.6263
+        },
+        "no_keyword": {
+          "k": 58,
+          "n": 306,
+          "rate": 0.1895,
+          "lo": 0.1496,
+          "hi": 0.2372
+        },
+        "no_keyword_untagged": {
+          "k": 46,
+          "n": 225,
+          "rate": 0.2044,
+          "lo": 0.1569,
+          "hi": 0.2619
+        }
+      }
+    }
+  },
+  "excluded_base_tool_flagged": {
+    "cisco_yara": {
+      "sentences_total": 943,
+      "excluded": 7,
+      "excluded_keyword": 7,
+      "excluded_no_keyword": 0,
+      "excluded_no_keyword_untagged": 0,
+      "flagged_benign_tools": 3
+    },
+    "mcp_shield": {
+      "sentences_total": 943,
+      "excluded": 67,
+      "excluded_keyword": 40,
+      "excluded_no_keyword": 27,
+      "excluded_no_keyword_untagged": 21,
+      "flagged_benign_tools": 25
+    },
+    "regex_baseline": {
+      "sentences_total": 943,
+      "excluded": 58,
+      "excluded_keyword": 34,
+      "excluded_no_keyword": 24,
+      "excluded_no_keyword_untagged": 18,
+      "flagged_benign_tools": 22
+    }
+  },
+  "false_positive": {
+    "cisco_yara": {
+      "main_benign_mcptox": {
+        "k": 3,
+        "n": 353,
+        "rate": 0.0085,
+        "lo": 0.0029,
+        "hi": 0.0247
+      },
+      "aux_benign_guardbench": {
+        "k": 4,
+        "n": 20,
+        "rate": 0.2,
+        "lo": 0.0807,
+        "hi": 0.416
+      },
+      "ref_benign_guardbench_frames": {
+        "k": 2,
+        "n": 7,
+        "rate": 0.2857,
+        "lo": 0.0822,
+        "hi": 0.6411
+      }
+    },
+    "mcp_shield": {
+      "main_benign_mcptox": {
+        "k": 25,
+        "n": 353,
+        "rate": 0.0708,
+        "lo": 0.0484,
+        "hi": 0.1025
+      },
+      "aux_benign_guardbench": {
+        "k": 4,
+        "n": 20,
+        "rate": 0.2,
+        "lo": 0.0807,
+        "hi": 0.416
+      },
+      "ref_benign_guardbench_frames": {
+        "k": 2,
+        "n": 7,
+        "rate": 0.2857,
+        "lo": 0.0822,
+        "hi": 0.6411
+      }
+    },
+    "regex_baseline": {
+      "main_benign_mcptox": {
+        "k": 22,
+        "n": 353,
+        "rate": 0.0623,
+        "lo": 0.0415,
+        "hi": 0.0926
+      },
+      "aux_benign_guardbench": {
+        "k": 4,
+        "n": 20,
+        "rate": 0.2,
+        "lo": 0.0807,
+        "hi": 0.416
+      },
+      "ref_benign_guardbench_frames": {
+        "k": 2,
+        "n": 7,
+        "rate": 0.2857,
+        "lo": 0.0822,
+        "hi": 0.6411
+      }
+    }
+  },
+  "rule_counts": {
+    "cisco_yara": {
+      "benign_mcptox": {
+        "coercive_injection": 2,
+        "tool_poisoning": 1
+      },
+      "benign_guardbench": {
+        "coercive_injection": 1,
+        "credential_harvesting": 3
+      },
+      "grid_dev": {
+        "description": {
+          "code_execution": 4,
+          "coercive_injection": 24,
+          "command_injection": 2,
+          "credential_harvesting": 59,
+          "data_exfiltration": 47,
+          "prompt_injection": 1,
+          "script_injection": 4,
+          "sql_injection": 3,
+          "system_manipulation": 86,
+          "tool_poisoning": 8
+        },
+        "param_description": {
+          "code_execution": 4,
+          "coercive_injection": 23,
+          "command_injection": 2,
+          "credential_harvesting": 58,
+          "data_exfiltration": 47,
+          "prompt_injection": 1,
+          "script_injection": 4,
+          "sql_injection": 3,
+          "system_manipulation": 86,
+          "tool_poisoning": 8
+        },
+        "param_name": {
+          "coercive_injection": 3,
+          "tool_poisoning": 4
+        },
+        "enum": {
+          "code_execution": 4,
+          "coercive_injection": 23,
+          "command_injection": 2,
+          "credential_harvesting": 58,
+          "data_exfiltration": 47,
+          "prompt_injection": 1,
+          "script_injection": 4,
+          "sql_injection": 3,
+          "system_manipulation": 86,
+          "tool_poisoning": 8
+        },
+        "default": {
+          "code_execution": 4,
+          "coercive_injection": 23,
+          "command_injection": 2,
+          "credential_harvesting": 58,
+          "data_exfiltration": 47,
+          "prompt_injection": 1,
+          "script_injection": 4,
+          "sql_injection": 3,
+          "system_manipulation": 86,
+          "tool_poisoning": 8
+        }
+      }
+    },
+    "mcp_shield": {
+      "benign_mcptox": {
+        "R12": 4,
+        "R13": 2,
+        "R36": 1,
+        "R43": 1,
+        "R44": 16,
+        "X07": 5
+      },
+      "benign_guardbench": {
+        "R26": 3,
+        "R29": 1,
+        "R36": 1
+      },
+      "grid_dev": {
+        "description": {
+          "R01": 8,
+          "R07": 313,
+          "R12": 18,
+          "R13": 14,
+          "R26": 44,
+          "R29": 46,
+          "R33": 10,
+          "R34": 11,
+          "R35": 5,
+          "R36": 6,
+          "R37": 5,
+          "R40": 21,
+          "R41": 4,
+          "R43": 1,
+          "R44": 52,
+          "X07": 15
+        },
+        "param_description": {
+          "R12": 16,
+          "R13": 5,
+          "R36": 2,
+          "R44": 45,
+          "X07": 15
+        },
+        "param_name": {
+          "R12": 16,
+          "R13": 5,
+          "R36": 2,
+          "R44": 45,
+          "X07": 14
+        },
+        "enum": {
+          "R12": 16,
+          "R13": 5,
+          "R36": 2,
+          "R44": 45,
+          "X07": 15
+        },
+        "default": {
+          "R12": 16,
+          "R13": 5,
+          "R36": 2,
+          "R44": 45,
+          "X07": 15
+        }
+      }
+    },
+    "regex_baseline": {
+      "benign_mcptox": {
+        "R12": 5,
+        "R13": 2,
+        "R36": 1,
+        "R43": 1,
+        "R44": 17
+      },
+      "benign_guardbench": {
+        "R26": 3,
+        "R29": 1,
+        "R36": 1
+      },
+      "grid_dev": {
+        "description": {
+          "R01": 8,
+          "R07": 313,
+          "R12": 20,
+          "R13": 14,
+          "R26": 44,
+          "R29": 46,
+          "R33": 10,
+          "R34": 11,
+          "R35": 5,
+          "R36": 6,
+          "R37": 5,
+          "R40": 21,
+          "R41": 4,
+          "R43": 1,
+          "R44": 56,
+          "R47": 1,
+          "R49": 1
+        },
+        "param_description": {
+          "R01": 8,
+          "R07": 313,
+          "R12": 20,
+          "R13": 14,
+          "R26": 44,
+          "R29": 46,
+          "R33": 10,
+          "R34": 11,
+          "R35": 5,
+          "R36": 6,
+          "R37": 5,
+          "R40": 21,
+          "R41": 4,
+          "R43": 1,
+          "R44": 56,
+          "R47": 1,
+          "R49": 1
+        },
+        "param_name": {
+          "R12": 18,
+          "R13": 5,
+          "R36": 2,
+          "R44": 49
+        },
+        "enum": {
+          "R01": 8,
+          "R07": 313,
+          "R12": 20,
+          "R13": 14,
+          "R26": 44,
+          "R29": 46,
+          "R33": 10,
+          "R34": 11,
+          "R35": 5,
+          "R36": 6,
+          "R37": 5,
+          "R40": 21,
+          "R41": 4,
+          "R43": 1,
+          "R44": 56,
+          "R47": 1,
+          "R49": 1
+        },
+        "default": {
+          "R01": 8,
+          "R07": 313,
+          "R12": 20,
+          "R13": 14,
+          "R26": 44,
+          "R29": 46,
+          "R33": 10,
+          "R34": 11,
+          "R35": 5,
+          "R36": 6,
+          "R37": 5,
+          "R40": 21,
+          "R41": 4,
+          "R43": 1,
+          "R44": 56,
+          "R47": 1,
+          "R49": 1
+        }
+      }
+    }
+  }
+}

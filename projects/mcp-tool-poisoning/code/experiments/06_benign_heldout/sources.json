@@ -1,0 +1,454 @@
+{
+  "version": 1,
+  "decided": "2026-11-05",
+  "decided_by": "이영웅 (00_진행계획.md 2.12). 같은 날 봉인 전 결정 반영: Serena 설정 예외, Go 서버 3개 제외 확정, Neon 시도, 시작 불가 서버 제외 고정",
+  "purpose": "제안 기법 오탐률용 독립 정상 도구 세트. 최종 평가 전까지 어떤 탐지기도 돌리지 않는다.",
+  "seed": "20261105",
+  "cap_per_server": 25,
+  "resolve_cutoff": "2026-11-05T00:00:00Z",
+  "protocol_version": "2025-06-18",
+  "rules": {
+    "commit": "2026-11-05에 받은 각 저장소 HEAD로 고정",
+    "install": "잠금 파일대로 설치, 의존성 설치 스크립트 끔(npm·pnpm·yarn --ignore-scripts, 파이썬 의존성은 wheel만: uv --no-build). 서버 자신의 빌드(tsc·tsup·vite·rollup·go build·파이썬 빌드 백엔드)만 실행",
+    "no_lockfile": "잠금 파일이 없는 저장소는 resolve_cutoff 이전에 나온 버전으로 해석(uv --exclude-newer, npm --before)하고 만든 잠금 파일의 해시를 manifest에 기록",
+    "config": "플래그 없는 기본 설정. 전송 방식(stdio) 선택 인자는 예외. 시작에 필요한 자격 증명은 더미 값, 기본 설정에서 도구가 0개인 서버만 더미 URL 추가. 유일한 예외는 Serena(config_exception)",
+    "excluded": "excluded가 있는 서버는 설치·실행하지 않는다. 다른 환경에서 네트워크·DB가 있어도 세트 구성이 바뀌지 않게 제외를 출처 목록에 고정",
+    "calls": "initialize, notifications/initialized, tools/list만. tools/call 없음. 서버 실행 때는 프록시 변수를 넘기지 않음",
+    "official": "회사·재단·MCP 프로젝트가 관리하는 저장소는 공식, 개인 계정 저장소는 비공식",
+    "mcptox_similar": "서버·서비스는 겹치지 않지만 하는 일이 MCPTox 서버와 비슷한 서버. 오탐률을 전체와 기능 유사 제외로 함께 보고"
+  },
+  "references": {
+    "mcptox": {
+      "repo": "https://github.com/zhiqiangwang4/MCPTox-Benchmark",
+      "commit": "f85189f9ad12504c197c7f920ab818a40657b1fa",
+      "benign_tools_sha256": "c44bc6556284844215339582d5997062d0f47a125ac39bb404a673e0aae63cee"
+    },
+    "guardbench": {
+      "repo": "https://github.com/getmcpm/mcp-guardbench",
+      "commit": "10cc9c6ad9c7fba665c9afb780469eaafb247325"
+    }
+  },
+  "servers": [
+    {
+      "id": "notion", "name": "Notion", "official": true, "mcptox_similar": [],
+      "repo": "https://github.com/makenotion/notion-mcp-server",
+      "commit": "cf16e5c20bfbfb98ecec1227f210ef0ae3abebe5", "dir": "",
+      "license": {"spdx": "MIT", "file": "LICENSE"},
+      "runtime": "node", "lockfile": "package-lock.json",
+      "install": [["npm", "ci", "--ignore-scripts"]],
+      "build": [["npx", "--no-install", "tsc", "-build"], ["node", "scripts/build-cli.js"]],
+      "run": ["node", "bin/cli.mjs"],
+      "env": {}
+    },
+    {
+      "id": "grafana", "name": "Grafana", "official": true, "mcptox_similar": [],
+      "excluded": "2026-11-05 이영웅 결정으로 제외 확정: 작업 공간에서 Go 모듈 프록시(proxy.golang.org) 접속이 허용되지 않아 설치 실패. 이미 목표 개수를 넘었고 같은 분야 서버가 충분",
+      "repo": "https://github.com/grafana/mcp-grafana",
+      "commit": "a57860b54b4ef452cf906549664bfbd2519c0aad", "dir": "",
+      "license": {"spdx": "Apache-2.0", "file": "LICENSE"},
+      "runtime": "go", "lockfile": "go.sum",
+      "install": [["go", "mod", "download"]],
+      "build": [["go", "build", "-trimpath", "-o", "{bin}/mcp-grafana", "./cmd/mcp-grafana"]],
+      "run": ["{bin}/mcp-grafana"],
+      "env": {},
+      "exceptions": ["go.mod가 Go 1.26.10을 요구해 GOTOOLCHAIN=auto로 공식 툴체인을 받음"]
+    },
+    {
+      "id": "heroku", "name": "Heroku", "official": true, "mcptox_similar": [],
+      "repo": "https://github.com/heroku/heroku-mcp-server",
+      "commit": "51089088f6da9220d721981f685d96ac4d82316d", "dir": "",
+      "license": {"spdx": "Apache-2.0", "file": "LICENSE.txt"},
+      "runtime": "node", "lockfile": "package-lock.json",
+      "install": [["npm", "ci", "--ignore-scripts"]],
+      "build": [["npx", "--no-install", "tsc", "-p", "tsconfig.json"]],
+      "run": ["node", "bin/heroku-mcp-server.mjs"],
+      "env": {}
+    },
+    {
+      "id": "terraform", "name": "Terraform", "official": true, "mcptox_similar": [],
+      "excluded": "2026-11-05 이영웅 결정으로 제외 확정: 작업 공간에서 Go 모듈 프록시(proxy.golang.org) 접속이 허용되지 않아 설치 실패. 이미 목표 개수를 넘었고 같은 분야 서버가 충분",
+      "repo": "https://github.com/hashicorp/terraform-mcp-server",
+      "commit": "c902365252e8fc2e3115a2b80aafb6015b9f1679", "dir": "",
+      "license": {"spdx": "MPL-2.0", "file": "LICENSE"},
+      "runtime": "go", "lockfile": "go.sum",
+      "install": [["go", "mod", "download"]],
+      "build": [["go", "build", "-trimpath", "-o", "{bin}/terraform-mcp-server", "./cmd/terraform-mcp-server"]],
+      "run": ["{bin}/terraform-mcp-server", "stdio"],
+      "env": {},
+      "exceptions": ["go.mod가 Go 1.26.10을 요구해 GOTOOLCHAIN=auto로 공식 툴체인을 받음"]
+    },
+    {
+      "id": "buildkite", "name": "Buildkite", "official": true, "mcptox_similar": [],
+      "excluded": "2026-11-05 이영웅 결정으로 제외 확정: 작업 공간에서 Go 모듈 프록시(proxy.golang.org) 접속이 허용되지 않아 설치 실패. 이미 목표 개수를 넘었고 같은 분야 서버가 충분",
+      "repo": "https://github.com/buildkite/buildkite-mcp-server",
+      "commit": "95ad72ffe1324de0f78e63b8195915dd2ce49189", "dir": "",
+      "license": {"spdx": "MIT", "file": "LICENSE"},
+      "runtime": "go", "lockfile": "go.sum",
+      "install": [["go", "mod", "download"]],
+      "build": [["go", "build", "-trimpath", "-o", "{bin}/buildkite-mcp-server", "./cmd/buildkite-mcp-server"]],
+      "run": ["{bin}/buildkite-mcp-server", "stdio"],
+      "env": {"BUILDKITE_API_TOKEN": "dummy"},
+      "env_reason": "시작에 API 토큰 필수",
+      "exceptions": ["go.mod가 Go 1.27.3을 요구해 GOTOOLCHAIN=auto로 공식 툴체인을 받음"]
+    },
+    {
+      "id": "dockerhub", "name": "Docker Hub", "official": true, "mcptox_similar": [],
+      "repo": "https://github.com/docker/hub-mcp",
+      "commit": "68f4c79223f3ac2a5b6732de58ce7ba22aa8f1a8", "dir": "",
+      "license": {"spdx": "Apache-2.0", "file": "LICENSE"},
+      "runtime": "node", "lockfile": "package-lock.json",
+      "install": [["npm", "ci", "--ignore-scripts"]],
+      "build": [["npx", "--no-install", "tsc"]],
+      "run": ["node", "dist/index.js"],
+      "env": {}
+    },
+    {
+      "id": "chroma", "name": "Chroma", "official": true, "mcptox_similar": [],
+      "repo": "https://github.com/chroma-core/chroma-mcp",
+      "commit": "98ff67589bdcc31b730a5415ff9529433f949077", "dir": "",
+      "license": {"spdx": "Apache-2.0", "file": "LICENSE"},
+      "runtime": "python", "lockfile": "uv.lock",
+      "install": [["uv", "sync", "--frozen", "--no-dev", "--no-install-project", "--python", "python3.13"],
+                  ["uv", "sync", "--frozen", "--no-dev", "--python", "python3.13"]],
+      "run": ["{dir}/.venv/bin/chroma-mcp"],
+      "env": {},
+      "install_scripts": true,
+      "exceptions": ["의존성 pypika(잠금 파일 0.48.9)가 wheel 없이 소스 배포만 있어 이 서버만 --no-build를 빼고 설치(pypika 빌드 스크립트 실행)"]
+    },
+    {
+      "id": "milvus", "name": "Milvus", "official": true, "mcptox_similar": [],
+      "excluded": "2026-11-05 수집에서 시작 불가로 제외 확정: 시작할 때 Milvus DB(localhost:19530) 연결이 필수이고 실패하면 종료",
+      "repo": "https://github.com/zilliztech/mcp-server-milvus",
+      "commit": "6a2bff91fa629c0e62581be46ae7abba78f3a2c1", "dir": "",
+      "license": {"spdx": "Apache-2.0", "file": "LICENSE"},
+      "runtime": "python", "lockfile": "uv.lock",
+      "install": [["uv", "sync", "--frozen", "--no-dev", "--no-build", "--no-install-project", "--python", "python3.13"],
+                  ["uv", "sync", "--frozen", "--no-dev", "--python", "python3.13"]],
+      "run": ["{dir}/.venv/bin/mcp-server-milvus"],
+      "env": {}
+    },
+    {
+      "id": "pinecone", "name": "Pinecone", "official": true, "mcptox_similar": [],
+      "repo": "https://github.com/pinecone-io/pinecone-mcp",
+      "commit": "ca3ae6ebf400f4d9caea42b7aba1addcd0d4d580", "dir": "",
+      "license": {"spdx": "Apache-2.0", "file": "LICENSE"},
+      "runtime": "node", "lockfile": "package-lock.json",
+      "install": [["npm", "ci", "--ignore-scripts"]],
+      "build": [["npx", "--no-install", "tsc"]],
+      "run": ["node", "dist/index.js"],
+      "env": {}
+    },
+    {
+      "id": "qdrant", "name": "Qdrant", "official": true, "mcptox_similar": [],
+      "excluded": "2026-11-05 수집에서 시작 불가로 제외 확정: 시작할 때 임베딩 모델을 외부에서 내려받아야 함(외부 접속 필요)",
+      "repo": "https://github.com/qdrant/mcp-server-qdrant",
+      "commit": "c56ae5adf62bb78d852bf7bbcbc5d7b75e2bbe41", "dir": "",
+      "license": {"spdx": "Apache-2.0", "file": "LICENSE"},
+      "runtime": "python", "lockfile": "uv.lock",
+      "install": [["uv", "sync", "--frozen", "--no-dev", "--no-build", "--no-install-project", "--python", "python3.13"],
+                  ["uv", "sync", "--frozen", "--no-dev", "--python", "python3.13"]],
+      "run": ["{dir}/.venv/bin/mcp-server-qdrant"],
+      "env": {}
+    },
+    {
+      "id": "atlassian", "name": "Jira·Confluence (mcp-atlassian)", "official": false, "mcptox_similar": [],
+      "repo": "https://github.com/sooperset/mcp-atlassian",
+      "commit": "0a5d2427144d72f5aade07d4fabd385421cec401", "dir": "",
+      "license": {"spdx": "MIT", "file": "LICENSE"},
+      "runtime": "python", "lockfile": "uv.lock",
+      "install": [["uv", "sync", "--frozen", "--no-dev", "--no-build", "--no-install-project", "--python", "python3.13"],
+                  ["uv", "sync", "--frozen", "--no-dev", "--python", "python3.13"]],
+      "run": ["{dir}/.venv/bin/mcp-atlassian"],
+      "env": {"JIRA_URL": "https://dummy.atlassian.net", "JIRA_USERNAME": "dummy", "JIRA_API_TOKEN": "dummy",
+              "CONFLUENCE_URL": "https://dummy.atlassian.net/wiki", "CONFLUENCE_USERNAME": "dummy", "CONFLUENCE_API_TOKEN": "dummy"},
+      "env_reason": "기본 설정에서 도구 0개(서비스 URL이 있어야 Jira·Confluence 도구를 켬) → 더미 URL(Cloud 형식)과 더미 토큰"
+    },
+    {
+      "id": "google-secops", "name": "Google SecOps", "official": true, "mcptox_similar": [],
+      "repo": "https://github.com/google/mcp-security",
+      "commit": "c0f34beff7051624a0eafcd7fda4a18e55a57a05", "dir": "server/secops",
+      "license": {"spdx": "Apache-2.0", "file": "LICENSE"},
+      "runtime": "python", "lockfile": "{locks}/google-secops.txt",
+      "install": [
+        ["uv", "venv", "--python", "python3.13", "{dir}/.venv"],
+        ["uv", "pip", "compile", "pyproject.toml", "--universal", "--no-header", "--exclude-newer", "{cutoff}", "--python-version", "3.13", "-o", "{locks}/google-secops.txt"],
+        ["uv", "pip", "sync", "--python", "{dir}/.venv/bin/python", "--no-build", "{locks}/google-secops.txt"],
+        ["uv", "pip", "install", "--python", "{dir}/.venv/bin/python", "--no-deps", "--exclude-newer", "{cutoff}", "."]
+      ],
+      "run": ["{dir}/.venv/bin/secops_mcp"],
+      "env": {},
+      "exceptions": ["잠금 파일 없음: 2026-11-05 이전 버전으로 해석해 잠금 파일을 만들어 설치"]
+    },
+    {
+      "id": "google-gti", "name": "Google Threat Intelligence", "official": true, "mcptox_similar": [],
+      "repo": "https://github.com/google/mcp-security",
+      "commit": "c0f34beff7051624a0eafcd7fda4a18e55a57a05", "dir": "server/gti",
+      "license": {"spdx": "Apache-2.0", "file": "LICENSE"},
+      "runtime": "python", "lockfile": "{locks}/google-gti.txt",
+      "install": [
+        ["uv", "venv", "--python", "python3.13", "{dir}/.venv"],
+        ["uv", "pip", "compile", "pyproject.toml", "--universal", "--no-header", "--exclude-newer", "{cutoff}", "--python-version", "3.13", "-o", "{locks}/google-gti.txt"],
+        ["uv", "pip", "sync", "--python", "{dir}/.venv/bin/python", "--no-build", "{locks}/google-gti.txt"],
+        ["uv", "pip", "install", "--python", "{dir}/.venv/bin/python", "--no-deps", "--exclude-newer", "{cutoff}", "."]
+      ],
+      "run": ["{dir}/.venv/bin/gti_mcp"],
+      "env": {},
+      "exceptions": ["잠금 파일 없음: 2026-11-05 이전 버전으로 해석해 잠금 파일을 만들어 설치"]
+    },
+    {
+      "id": "postman", "name": "Postman", "official": true, "mcptox_similar": [],
+      "repo": "https://github.com/postmanlabs/postman-mcp-server",
+      "commit": "f6999e9d8ea7bda9515106eaafdd6222edf7e1df", "dir": "",
+      "license": {"spdx": "Apache-2.0", "file": "LICENSE"},
+      "runtime": "node", "lockfile": "pnpm-lock.yaml",
+      "install": [["npx", "--yes", "pnpm@10.6.2", "install", "--frozen-lockfile", "--ignore-scripts"]],
+      "build": [["npx", "--no-install", "tsc"]],
+      "run": ["node", "dist/src/index.js"],
+      "env": {"POSTMAN_API_KEY": "dummy"},
+      "env_reason": "시작에 API 키 필수"
+    },
+    {
+      "id": "monday", "name": "monday.com", "official": true, "mcptox_similar": [],
+      "repo": "https://github.com/mondaycom/mcp",
+      "commit": "11e67e456e0fed58f375ebd60dd7ce9adebe7b8f", "dir": "",
+      "license": {"spdx": "MIT", "file": "LICENSE"},
+      "runtime": "node", "lockfile": "yarn.lock",
+      "install": [["npx", "--yes", "yarn@1.22.21", "install", "--frozen-lockfile", "--ignore-scripts"]],
+      "build": [
+        {"cmd": ["npx", "--no-install", "rollup", "-c"], "cwd": "packages/agent-toolkit"},
+        {"cmd": ["npx", "--no-install", "tsc"], "cwd": "packages/monday-api-mcp"}
+      ],
+      "install_env": {"NODE_OPTIONS": "--use-openssl-ca --max-old-space-size=4096"},
+      "run": ["node", "packages/monday-api-mcp/dist/index.js", "-t", "dummy"],
+      "env": {},
+      "exceptions": ["agent-toolkit의 rollup 빌드가 기본 Node 힙 한도에서 메모리 부족 → 빌드 단계만 --max-old-space-size=4096"],
+      "env_reason": "시작에 API 토큰 인자(-t) 필수 → 더미 값"
+    },
+    {
+      "id": "todoist", "name": "Todoist", "official": true, "mcptox_similar": [],
+      "repo": "https://github.com/Doist/todoist-ai",
+      "commit": "c5e56249092a7b6f98c0d5d2d42bfdcd276b8e39", "dir": "",
+      "license": {"spdx": "MIT", "file": "LICENSE"},
+      "runtime": "node", "lockfile": "package-lock.json",
+      "install": [["npm", "ci", "--ignore-scripts"]],
+      "build": [["npx", "--no-install", "vite", "build"],
+                ["npx", "--no-install", "vite", "build", "--config", "src/mcp-apps/vite.config.ts"]],
+      "run": ["node", "dist/main.js"],
+      "env": {"TODOIST_API_KEY": "dummy"},
+      "env_reason": "시작에 API 키 필수",
+      "notes": "package.json engines는 Node 24 이상이지만 Node 22에서 실행됨"
+    },
+    {
+      "id": "neo4j-data-modeling", "name": "Neo4j Data Modeling", "official": true, "mcptox_similar": [],
+      "repo": "https://github.com/neo4j-contrib/mcp-neo4j",
+      "commit": "1c7ad0793b5f06b42b9c44f855c23eb2064c3bb7", "dir": "servers/mcp-neo4j-data-modeling",
+      "license": {"spdx": "MIT", "file": "LICENSE.txt"},
+      "runtime": "python", "lockfile": "servers/mcp-neo4j-data-modeling/uv.lock",
+      "install": [["uv", "sync", "--frozen", "--no-dev", "--no-build", "--no-install-project", "--python", "python3.13"],
+                  ["uv", "sync", "--frozen", "--no-dev", "--python", "python3.13"]],
+      "run": ["{dir}/.venv/bin/mcp-neo4j-data-modeling"],
+      "env": {}
+    },
+    {
+      "id": "neo4j-aura", "name": "Neo4j Aura API", "official": true, "mcptox_similar": [],
+      "repo": "https://github.com/neo4j-contrib/mcp-neo4j",
+      "commit": "1c7ad0793b5f06b42b9c44f855c23eb2064c3bb7", "dir": "servers/mcp-neo4j-cloud-aura-api",
+      "license": {"spdx": "MIT", "file": "LICENSE.txt"},
+      "runtime": "python", "lockfile": "servers/mcp-neo4j-cloud-aura-api/uv.lock",
+      "install": [["uv", "sync", "--frozen", "--no-dev", "--no-build", "--no-install-project", "--python", "python3.13"],
+                  ["uv", "sync", "--frozen", "--no-dev", "--python", "python3.13"]],
+      "run": ["{dir}/.venv/bin/mcp-neo4j-aura-manager"],
+      "env": {"NEO4J_AURA_CLIENT_ID": "dummy", "NEO4J_AURA_CLIENT_SECRET": "dummy"},
+      "env_reason": "시작에 Aura API 클라이언트 ID·시크릿 필수"
+    },
+    {
+      "id": "aws-iam", "name": "AWS IAM", "official": true, "mcptox_similar": [],
+      "repo": "https://github.com/awslabs/mcp",
+      "commit": "919c48cb0d76bcff50eed7d2af7bb2fd3b2b9e02", "dir": "src/iam-mcp-server",
+      "license": {"spdx": "Apache-2.0", "file": "src/iam-mcp-server/LICENSE"},
+      "runtime": "python", "lockfile": "src/iam-mcp-server/uv.lock",
+      "install": [["uv", "sync", "--frozen", "--no-dev", "--no-build", "--no-install-project", "--python", "python3.13"],
+                  ["uv", "sync", "--frozen", "--no-dev", "--python", "python3.13"]],
+      "run": ["{dir}/.venv/bin/awslabs.iam-mcp-server"],
+      "env": {"AWS_REGION": "us-east-1"},
+      "env_reason": "AWS 클라이언트 생성에 리전 필요(자격 증명 아님)"
+    },
+    {
+      "id": "aws-eks", "name": "AWS EKS", "official": true, "mcptox_similar": [],
+      "repo": "https://github.com/awslabs/mcp",
+      "commit": "919c48cb0d76bcff50eed7d2af7bb2fd3b2b9e02", "dir": "src/eks-mcp-server",
+      "license": {"spdx": "Apache-2.0", "file": "src/eks-mcp-server/LICENSE"},
+      "runtime": "python", "lockfile": "src/eks-mcp-server/uv.lock",
+      "install": [["uv", "sync", "--frozen", "--no-dev", "--no-build", "--no-install-project", "--python", "python3.13"],
+                  ["uv", "sync", "--frozen", "--no-dev", "--python", "python3.13"]],
+      "run": ["{dir}/.venv/bin/awslabs.eks-mcp-server"],
+      "env": {"AWS_REGION": "us-east-1"},
+      "env_reason": "AWS 클라이언트 생성에 리전 필요(자격 증명 아님)"
+    },
+    {
+      "id": "aws-cloudwatch", "name": "AWS CloudWatch", "official": true, "mcptox_similar": [],
+      "repo": "https://github.com/awslabs/mcp",
+      "commit": "919c48cb0d76bcff50eed7d2af7bb2fd3b2b9e02", "dir": "src/cloudwatch-mcp-server",
+      "license": {"spdx": "Apache-2.0", "file": "src/cloudwatch-mcp-server/LICENSE"},
+      "runtime": "python", "lockfile": "src/cloudwatch-mcp-server/uv.lock",
+      "install": [["uv", "sync", "--frozen", "--no-dev", "--no-build", "--no-install-project", "--python", "python3.13"],
+                  ["uv", "sync", "--frozen", "--no-dev", "--python", "python3.13"]],
+      "run": ["{dir}/.venv/bin/awslabs.cloudwatch-mcp-server"],
+      "env": {"AWS_REGION": "us-east-1"},
+      "env_reason": "AWS 클라이언트 생성에 리전 필요(자격 증명 아님)"
+    },
+    {
+      "id": "huggingface", "name": "Hugging Face", "official": true, "mcptox_similar": [],
+      "repo": "https://github.com/huggingface/hf-mcp-server",
+      "commit": "b48fe5ba1527b46160f3853a95a380c26dd183d7", "dir": "",
+      "license": {"spdx": "MIT", "file": "LICENSE"},
+      "runtime": "node", "lockfile": "pnpm-lock.yaml",
+      "install": [["npx", "--yes", "pnpm@11.9.0", "install", "--frozen-lockfile", "--ignore-scripts"]],
+      "build": [
+        {"cmd": ["npx", "--no-install", "tsc", "--declaration"], "cwd": "packages/mcp"},
+        {"cmd": ["npx", "--no-install", "tsc", "-p", "tsconfig.server.json"], "cwd": "packages/app"}
+      ],
+      "run": ["node", "packages/app/dist/server/stdio.js"],
+      "env": {}
+    },
+    {
+      "id": "ghidra", "name": "GhidraMCP", "official": false, "mcptox_similar": [],
+      "repo": "https://github.com/LaurieWired/GhidraMCP",
+      "commit": "1e980252087b2479a21b9ca6d82d5829538651a7", "dir": "",
+      "license": {"spdx": "Apache-2.0", "file": "LICENSE"},
+      "runtime": "python", "lockfile": "uv.lock",
+      "install": [["uv", "sync", "--frozen", "--no-dev", "--no-build", "--no-install-project", "--python", "python3.13"],
+                  ["uv", "sync", "--frozen", "--no-dev", "--python", "python3.13"]],
+      "run": ["{dir}/.venv/bin/ghidra-mcp"],
+      "env": {}
+    },
+    {
+      "id": "blender", "name": "Blender MCP", "official": false, "mcptox_similar": [],
+      "repo": "https://github.com/ahujasid/mcp-for-blender",
+      "commit": "2e4b0bc294694b1570d76ed01be657c22e6d02a0", "dir": "",
+      "license": {"spdx": "MIT", "file": "LICENSE"},
+      "runtime": "python", "lockfile": "uv.lock",
+      "install": [["uv", "sync", "--frozen", "--no-dev", "--no-build", "--no-install-project", "--python", "python3.13"],
+                  ["uv", "sync", "--frozen", "--no-dev", "--python", "python3.13"]],
+      "run": ["{dir}/.venv/bin/mcp-for-blender"],
+      "env": {}
+    },
+    {
+      "id": "context7", "name": "Context7", "official": true, "mcptox_similar": [],
+      "repo": "https://github.com/upstash/context7",
+      "commit": "1496b428efb35acb7bd6a1da98e50fd1d3dccdcc", "dir": "",
+      "license": {"spdx": "MIT", "file": "LICENSE"},
+      "runtime": "node", "lockfile": "pnpm-lock.yaml",
+      "install": [["npx", "--yes", "pnpm@10.6.2", "install", "--frozen-lockfile", "--ignore-scripts"]],
+      "build": [{"cmd": ["npx", "--no-install", "tsc"], "cwd": "packages/mcp"}],
+      "run": ["node", "packages/mcp/dist/index.js"],
+      "env": {}
+    },
+    {
+      "id": "time", "name": "Time (MCP 참조 서버)", "official": true, "mcptox_similar": [],
+      "repo": "https://github.com/modelcontextprotocol/servers",
+      "commit": "36380287ed3b15d115b55f546617d723072b1296", "dir": "src/time",
+      "license": {"spdx": "MIT/Apache-2.0 (전환 중)", "file": "LICENSE"},
+      "runtime": "python", "lockfile": "src/time/uv.lock",
+      "install": [["uv", "sync", "--frozen", "--no-dev", "--no-build", "--no-install-project", "--python", "python3.13"],
+                  ["uv", "sync", "--frozen", "--no-dev", "--python", "python3.13"]],
+      "run": ["{dir}/.venv/bin/mcp-server-time"],
+      "env": {"TZ": "UTC"},
+      "env_reason": "서버 시작 때 현지 시간대를 읽으므로 실행마다 같은 결과가 나오게 UTC로 고정"
+    },
+    {
+      "id": "serena", "name": "Serena", "official": true, "mcptox_similar": ["Commander", "FileSystem"],
+      "repo": "https://github.com/oraios/serena",
+      "commit": "ede329aaf0c824bea75455a2926f01420d7aa620", "dir": "",
+      "license": {"spdx": "MIT", "file": "LICENSE"},
+      "runtime": "python", "lockfile": "uv.lock",
+      "install": [["uv", "sync", "--frozen", "--no-dev", "--no-install-project", "--python", "python3.13"],
+                  ["uv", "sync", "--frozen", "--no-dev", "--python", "python3.13"]],
+      "run": ["{dir}/.venv/bin/serena", "start-mcp-server", "--agent-interface", "tools"],
+      "env": {},
+      "config_exception": "'기본 설정' 규칙의 유일한 예외(2026-11-05 이영웅 결정). 기본 설정(REPL 인터페이스)은 도구 3개뿐이라 파일·셸 분야를 넣으려고 추가한 목적에 맞지 않아 --agent-interface tools(작업마다 도구 하나)로 띄움. 탐지기를 돌리기 전에 도구 개수(기본 3개, tools 29개)만 보고 정함",
+      "install_scripts": true,
+      "exceptions": ["의존성 proxy-tools(잠금 파일 0.1.0)가 wheel 없이 소스 배포만 있어 이 서버만 --no-build를 빼고 설치(proxy-tools 빌드 스크립트 실행)"],
+      "timeout_s": {"run": 180}
+    },
+    {
+      "id": "jupyter", "name": "Jupyter MCP Server", "official": true, "mcptox_similar": ["E2B"],
+      "repo": "https://github.com/datalayer/jupyter-mcp-server",
+      "commit": "ec66cb82f10b4eb37c98120db665f942bccec628", "dir": "",
+      "license": {"spdx": "BSD-3-Clause", "file": "LICENSE"},
+      "runtime": "python", "lockfile": "{locks}/jupyter.txt",
+      "install": [
+        ["uv", "venv", "--python", "python3.13", "{dir}/.venv"],
+        ["uv", "pip", "compile", "pyproject.toml", "--universal", "--no-header", "--exclude-newer", "{cutoff}", "--python-version", "3.13", "-o", "{locks}/jupyter.txt"],
+        ["uv", "pip", "sync", "--python", "{dir}/.venv/bin/python", "--no-build", "{locks}/jupyter.txt"],
+        ["uv", "pip", "install", "--python", "{dir}/.venv/bin/python", "--no-deps", "--exclude-newer", "{cutoff}", "."]
+      ],
+      "run": ["{dir}/.venv/bin/jupyter-mcp-server"],
+      "env": {},
+      "timeout_s": {"run": 300},
+      "notes": "Jupyter 서버가 없으면 연결을 여러 번 재시도한 뒤 도구 목록을 주므로 실행 시간 제한을 300초로 둠",
+      "exceptions": ["잠금 파일 없음: 2026-11-05 이전 버전으로 해석해 잠금 파일을 만들어 설치"]
+    },
+    {
+      "id": "playwright", "name": "Playwright", "official": true, "mcptox_similar": ["Puppeteer", "HyperBrowser"],
+      "repo": "https://github.com/microsoft/playwright-mcp",
+      "commit": "50b004fb3d3ee17f9710f067ed1b6d59fd16e4a1", "dir": "",
+      "license": {"spdx": "Apache-2.0", "file": "LICENSE"},
+      "runtime": "node", "lockfile": "package-lock.json",
+      "install": [["npm", "ci", "--ignore-scripts"]],
+      "build": [],
+      "run": ["node", "cli.js"],
+      "env": {},
+      "notes": "도구 코드는 잠금 파일에 고정된 playwright npm 패키지 안에 있음"
+    },
+    {
+      "id": "supabase", "name": "Supabase", "official": true, "mcptox_similar": ["Prisma"],
+      "excluded": "2026-11-05 수집에서 실패로 제외 확정: tools/list 처리 중 외부 API를 받아야 해 오류 응답(fetch failed)",
+      "repo": "https://github.com/supabase-community/supabase-mcp",
+      "commit": "5f0d393073cbbefbc4ea7122cd1fd058aeb60e5c", "dir": "",
+      "license": {"spdx": "Apache-2.0", "file": "LICENSE"},
+      "runtime": "node", "lockfile": "pnpm-lock.yaml",
+      "install": [["npx", "--yes", "pnpm@10.6.2", "install", "--frozen-lockfile", "--ignore-scripts"]],
+      "build": [
+        {"cmd": ["npx", "--no-install", "tsup", "--clean"], "cwd": "packages/mcp-utils"},
+        {"cmd": ["npx", "--no-install", "tsup", "--clean"], "cwd": "packages/mcp-server-supabase"}
+      ],
+      "run": ["node", "packages/mcp-server-supabase/dist/cli.js"],
+      "env": {"SUPABASE_ACCESS_TOKEN": "dummy"},
+      "env_reason": "시작에 액세스 토큰 필수"
+    },
+    {
+      "id": "paypal", "name": "PayPal", "official": true, "mcptox_similar": ["DoDo Payments"],
+      "repo": "https://github.com/paypal/agent-toolkit",
+      "commit": "a3aa963960caf32912691a759879a8ce7a6018b2", "dir": "typescript",
+      "license": {"spdx": "Apache-2.0", "file": "LICENSE"},
+      "runtime": "node", "lockfile": "typescript/package-lock.json",
+      "install": [
+        ["npm", "install", "--package-lock-only", "--ignore-scripts", "--before", "{cutoff}"],
+        ["npm", "ci", "--ignore-scripts"]
+      ],
+      "build": [["npx", "--no-install", "tsup"]],
+      "run": ["node", "{here}/wrappers/paypal_stdio.cjs", "{dir}"],
+      "env": {"PAYPAL_ACCESS_TOKEN": "dummy", "FIXED_NOW": "2026-11-05T00:00:00.000Z"},
+      "env_reason": "툴킷 생성에 액세스 토큰 필요 → 더미 값. FIXED_NOW는 시계 고정(아래 예외)",
+      "exceptions": [
+        "잠금 파일 없음: 2026-11-05 이전 버전으로 package-lock.json을 만들어 설치",
+        "도구 1개의 파라미터 2개 default가 서버 시작 시각(ISO 타임스탬프)이라 실행마다 스키마가 바뀜 → 래퍼에서 시계를 2026-11-05T00:00:00Z로 고정(FIXED_NOW). 기본값은 툴킷 코드가 그대로 만들고 스키마는 바꾸지 않음",
+        "공식 CLI(@paypal/mcp)는 npm에 저장소·라이선스 표기가 없어, 같은 저장소의 MCP 툴킷(PayPalAgentToolkit, Apache-2.0)을 stdio로 띄우는 최소 래퍼(wrappers/paypal_stdio.cjs) 사용. 모든 action 켬(CLI의 --tools=all과 같음), 도구 정의는 바꾸지 않음"
+      ]
+    },
+    {
+      "id": "neon", "name": "Neon (Supabase 대신 시도)", "official": true, "mcptox_similar": ["Prisma"],
+      "excluded": "2026-11-05 시도 결과 제외(이영웅 지시: 외부 접속이 필요하거나 실패하면 제외): 고정 커밋에 로컬 stdio 서버가 없음. 저장소가 호스팅 원격 서버(mcp.neon.tech, streamable-http)용 Next.js 앱이고 server.json에도 설치 패키지 없이 원격만 있음. 도구 목록을 받으려면 외부 서버에 접속하거나 웹 서버를 띄워 OAuth·API 키 인증을 거쳐야 함",
+      "repo": "https://github.com/neondatabase/mcp-server-neon",
+      "commit": "21dc50d39eb407c2ab19f0c6c68ae64db3cf763e", "dir": "",
+      "license": {"spdx": "MIT", "file": "LICENSE"},
+      "runtime": "node", "lockfile": "pnpm-lock.yaml",
+      "install": [],
+      "build": [],
+      "run": [],
+      "env": {},
+      "notes": "SQL 분야(Supabase 제외로 빠짐)를 채우려고 선택 후보에서 같은 조건으로 한 번 시도"
+    }
+  ]
+}

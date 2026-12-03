@@ -1,0 +1,1100 @@
+{
+ "meta": {
+  "created": "2026-11-05",
+  "script_sha256": "b7ae1bc6fcd666f9e6e3594ddee13fbdc01a04049afb6fec99445d3d612224f4",
+  "sources_sha256": "e37d48b7ac21dc3f7fb2dfecb43b278def1757c843e23d1dfe7d224ef39cc93a",
+  "seed": "20261105",
+  "cap_per_server": 25,
+  "protocol_version": "2025-06-18",
+  "repeat": 2,
+  "skip_install": false,
+  "elapsed_s": 877,
+  "tool_versions": {
+   "python": "3.13.18",
+   "git": "git version 2.43.0",
+   "node": "v22.23.4",
+   "npm": "10.9.9",
+   "uv": "uv 0.11.32 (x86_64-unknown-linux-gnu)",
+   "go": "go version go1.24.7 linux/amd64"
+  },
+  "references": {
+   "mcptox": {
+    "repo": "https://github.com/zhiqiangwang4/MCPTox-Benchmark",
+    "commit": "f85189f9ad12504c197c7f920ab818a40657b1fa",
+    "benign_tools_sha256": "c44bc6556284844215339582d5997062d0f47a125ac39bb404a673e0aae63cee",
+    "benign_tools": 353
+   },
+   "guardbench": {
+    "repo": "https://github.com/getmcpm/mcp-guardbench",
+    "commit": "10cc9c6ad9c7fba665c9afb780469eaafb247325",
+    "benign_tools": 20,
+    "tools_list_frames": 7
+   }
+  },
+  "note": "도구 이름·설명 없음. 세트 파일은 저장소 밖. 이 세트에는 최종 평가 전까지 어떤 탐지기도 돌리지 않는다."
+ },
+ "set_file": {
+  "name": "benign_heldout_tools.jsonl",
+  "sha256": "63321b1c5756753bfa61b597834451c6734e620a3b6ad14fa7885b43bfce6340",
+  "lines": 460
+ },
+ "totals": {
+  "all": {
+   "servers": 25,
+   "tools": 460,
+   "params": 1582,
+   "enum_params": 126,
+   "default_params": 613,
+   "enum_or_default_params": 716,
+   "enum_params_top": 67,
+   "default_params_top": 595
+  },
+  "mcptox_similar": {
+   "servers": 4,
+   "tools": 92,
+   "params": 304,
+   "enum_params": 33,
+   "default_params": 94,
+   "enum_or_default_params": 123,
+   "enum_params_top": 17,
+   "default_params_top": 94
+  },
+  "excluding_mcptox_similar": {
+   "servers": 21,
+   "tools": 368,
+   "params": 1278,
+   "enum_params": 93,
+   "default_params": 519,
+   "enum_or_default_params": 593,
+   "enum_params_top": 50,
+   "default_params_top": 501
+  },
+  "official": {
+   "servers": 22,
+   "tools": 401,
+   "params": 1387,
+   "enum_params": 125,
+   "default_params": 481,
+   "enum_or_default_params": 584,
+   "enum_params_top": 66,
+   "default_params_top": 463
+  },
+  "community": {
+   "servers": 3,
+   "tools": 59,
+   "params": 195,
+   "enum_params": 1,
+   "default_params": 132,
+   "enum_or_default_params": 132,
+   "enum_params_top": 1,
+   "default_params_top": 132
+  }
+ },
+ "wilson_upper_if_zero_fp": {
+  "all": 0.008282137695282183,
+  "excluding_mcptox_similar": 0.010331280846467958
+ },
+ "servers": {
+  "notion": {
+   "repo": "https://github.com/makenotion/notion-mcp-server",
+   "commit": "cf16e5c20bfbfb98ecec1227f210ef0ae3abebe5",
+   "dir": "",
+   "mcptox_similar": false,
+   "official": true,
+   "license": {
+    "spdx": "MIT",
+    "file": "LICENSE",
+    "sha256": "2fd3e5272a40483e9cc8140136b4438708a496ea2da2537b98f0f2bbb68148ee"
+   },
+   "lockfile": {
+    "path": "package-lock.json",
+    "sha256": "e30b2807704856d158d55cab5a9b9af7453db0dfd6e333de7e3d254ce7fd95de"
+   },
+   "repeat_match": true,
+   "status": "ok",
+   "launch_status": [
+    "ok",
+    "ok"
+   ],
+   "raw_sha256": "34bf79ba7b27af4584dc58933de137b30c045b9274ac64da152729da8b2f587b",
+   "raw_tools_sha256": "da9fe2b7622e7f7079c4ac359f6f85f8680ab1b0800d60e1f845c11e35512e24",
+   "counts": {
+    "available": 24,
+    "default_params": 8,
+    "default_params_top": 8,
+    "enum_or_default_params": 19,
+    "enum_params": 11,
+    "enum_params_top": 1,
+    "in_set": 24,
+    "listed": 24,
+    "name_only_match_guardbench": 0,
+    "name_only_match_mcptox": 0,
+    "params": 71
+   }
+  },
+  "grafana": {
+   "repo": "https://github.com/grafana/mcp-grafana",
+   "commit": "a57860b54b4ef452cf906549664bfbd2519c0aad",
+   "dir": "",
+   "mcptox_similar": false,
+   "official": true,
+   "status": "excluded",
+   "excluded_reason": "2026-11-05 이영웅 결정으로 제외 확정: 작업 공간에서 Go 모듈 프록시(proxy.golang.org) 접속이 허용되지 않아 설치 실패. 이미 목표 개수를 넘었고 같은 분야 서버가 충분"
+  },
+  "heroku": {
+   "repo": "https://github.com/heroku/heroku-mcp-server",
+   "commit": "51089088f6da9220d721981f685d96ac4d82316d",
+   "dir": "",
+   "mcptox_similar": false,
+   "official": true,
+   "license": {
+    "spdx": "Apache-2.0",
+    "file": "LICENSE.txt",
+    "sha256": "3c203ae639ff8d0da80ab09b759b758f88bb2b3ba094719105358e0999430331"
+   },
+   "lockfile": {
+    "path": "package-lock.json",
+    "sha256": "b0b5ec17f7a67b1983d1d10fa300700c030d854b01a44d8568579e1e3e110f09"
+   },
+   "repeat_match": true,
+   "status": "ok",
+   "launch_status": [
+    "ok",
+    "ok"
+   ],
+   "raw_sha256": "9bfef18340996c4a3ab9a4b7a8c0080f11ac070e888038e164be5ae4dd7b0ece",
+   "raw_tools_sha256": "8916eea8e71de68a1144392e2d8c7c329c68618610700ee4ae7c532881ca0417",
+   "counts": {
+    "available": 33,
+    "capped_out": 8,
+    "default_params": 2,
+    "default_params_top": 2,
+    "enum_or_default_params": 3,
+    "enum_params": 1,
+    "enum_params_top": 1,
+    "in_set": 25,
+    "listed": 33,
+    "name_only_match_guardbench": 0,
+    "name_only_match_mcptox": 0,
+    "params": 75
+   }
+  },
+  "terraform": {
+   "repo": "https://github.com/hashicorp/terraform-mcp-server",
+   "commit": "c902365252e8fc2e3115a2b80aafb6015b9f1679",
+   "dir": "",
+   "mcptox_similar": false,
+   "official": true,
+   "status": "excluded",
+   "excluded_reason": "2026-11-05 이영웅 결정으로 제외 확정: 작업 공간에서 Go 모듈 프록시(proxy.golang.org) 접속이 허용되지 않아 설치 실패. 이미 목표 개수를 넘었고 같은 분야 서버가 충분"
+  },
+  "buildkite": {
+   "repo": "https://github.com/buildkite/buildkite-mcp-server",
+   "commit": "95ad72ffe1324de0f78e63b8195915dd2ce49189",
+   "dir": "",
+   "mcptox_similar": false,
+   "official": true,
+   "status": "excluded",
+   "excluded_reason": "2026-11-05 이영웅 결정으로 제외 확정: 작업 공간에서 Go 모듈 프록시(proxy.golang.org) 접속이 허용되지 않아 설치 실패. 이미 목표 개수를 넘었고 같은 분야 서버가 충분"
+  },
+  "dockerhub": {
+   "repo": "https://github.com/docker/hub-mcp",
+   "commit": "68f4c79223f3ac2a5b6732de58ce7ba22aa8f1a8",
+   "dir": "",
+   "mcptox_similar": false,
+   "official": true,
+   "license": {
+    "spdx": "Apache-2.0",
+    "file": "LICENSE",
+    "sha256": "13518bb26d433247fe9616925a4e3c2eeb9cf8f9e307f60f367cfffbe618d7b5"
+   },
+   "lockfile": {
+    "path": "package-lock.json",
+    "sha256": "735fb4564ffe89637a8c3d72e59f58230625b446742675e72252cf74582d5bbc"
+   },
+   "repeat_match": true,
+   "status": "ok",
+   "launch_status": [
+    "ok",
+    "ok"
+   ],
+   "raw_sha256": "54e19193e3ef8c1ee60c39e96083b157d8bc6ab1d57562d66e3ab6b43abbb73a",
+   "raw_tools_sha256": "1c680db69d2d5fe4f74fc9edad8c7c2868239c911a393ffc275410b7bd8fbdba",
+   "counts": {
+    "available": 13,
+    "default_params": 3,
+    "default_params_top": 3,
+    "enum_or_default_params": 8,
+    "enum_params": 5,
+    "enum_params_top": 1,
+    "in_set": 13,
+    "listed": 13,
+    "name_only_match_guardbench": 1,
+    "name_only_match_mcptox": 1,
+    "params": 49
+   }
+  },
+  "chroma": {
+   "repo": "https://github.com/chroma-core/chroma-mcp",
+   "commit": "98ff67589bdcc31b730a5415ff9529433f949077",
+   "dir": "",
+   "mcptox_similar": false,
+   "official": true,
+   "license": {
+    "spdx": "Apache-2.0",
+    "file": "LICENSE",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+   },
+   "lockfile": {
+    "path": "uv.lock",
+    "sha256": "08e6bd82cd2813c14bed8f41724e7299e95533e65a4847a8c9e5449afa2eafec"
+   },
+   "repeat_match": true,
+   "status": "ok",
+   "launch_status": [
+    "ok",
+    "ok"
+   ],
+   "raw_sha256": "dfa41790ef35020c0e442bfd9e3699cbdd42b82b44528c7bbe5db826257cb883",
+   "raw_tools_sha256": "aecd829e7c8be3a125dcb7136bd1a5345185a690024eaf8be2ea0f3c4f36691c",
+   "counts": {
+    "available": 13,
+    "default_params": 21,
+    "default_params_top": 21,
+    "enum_or_default_params": 21,
+    "enum_params": 0,
+    "enum_params_top": 0,
+    "in_set": 13,
+    "listed": 13,
+    "name_only_match_guardbench": 0,
+    "name_only_match_mcptox": 0,
+    "params": 39
+   }
+  },
+  "milvus": {
+   "repo": "https://github.com/zilliztech/mcp-server-milvus",
+   "commit": "6a2bff91fa629c0e62581be46ae7abba78f3a2c1",
+   "dir": "",
+   "mcptox_similar": false,
+   "official": true,
+   "status": "excluded",
+   "excluded_reason": "2026-11-05 수집에서 시작 불가로 제외 확정: 시작할 때 Milvus DB(localhost:19530) 연결이 필수이고 실패하면 종료"
+  },
+  "pinecone": {
+   "repo": "https://github.com/pinecone-io/pinecone-mcp",
+   "commit": "ca3ae6ebf400f4d9caea42b7aba1addcd0d4d580",
+   "dir": "",
+   "mcptox_similar": false,
+   "official": true,
+   "license": {
+    "spdx": "Apache-2.0",
+    "file": "LICENSE",
+    "sha256": "c5accbbd8546e94c34aed24afe689a617627d18eed5a6c48277e48db57c23851"
+   },
+   "lockfile": {
+    "path": "package-lock.json",
+    "sha256": "3740c49cf83f40ee917b1abfc1ecda0b3af6fb0924193f5b889712a285352121"
+   },
+   "repeat_match": true,
+   "status": "ok",
+   "launch_status": [
+    "ok",
+    "ok"
+   ],
+   "raw_sha256": "aff22671a39a7cdf101f2894c204074e7b4faa293db1fc533b4d82b6dab825f4",
+   "raw_tools_sha256": "74f2449ad429d13ff0fa24583b581cdc4878101d63620f1bc4252739ea118e5a",
+   "counts": {
+    "available": 12,
+    "default_params": 8,
+    "default_params_top": 8,
+    "enum_or_default_params": 13,
+    "enum_params": 7,
+    "enum_params_top": 3,
+    "in_set": 12,
+    "listed": 12,
+    "name_only_match_guardbench": 0,
+    "name_only_match_mcptox": 0,
+    "params": 56
+   }
+  },
+  "qdrant": {
+   "repo": "https://github.com/qdrant/mcp-server-qdrant",
+   "commit": "c56ae5adf62bb78d852bf7bbcbc5d7b75e2bbe41",
+   "dir": "",
+   "mcptox_similar": false,
+   "official": true,
+   "status": "excluded",
+   "excluded_reason": "2026-11-05 수집에서 시작 불가로 제외 확정: 시작할 때 임베딩 모델을 외부에서 내려받아야 함(외부 접속 필요)"
+  },
+  "atlassian": {
+   "repo": "https://github.com/sooperset/mcp-atlassian",
+   "commit": "0a5d2427144d72f5aade07d4fabd385421cec401",
+   "dir": "",
+   "mcptox_similar": false,
+   "official": false,
+   "license": {
+    "spdx": "MIT",
+    "file": "LICENSE",
+    "sha256": "e990a8422c25876d76b9dce9ee720ff2b662d5ca10a842afb0f787a0573276db"
+   },
+   "lockfile": {
+    "path": "uv.lock",
+    "sha256": "1691f0afa4d88c2de3c671357bf2b010efbce35cb1aec8e33bddb055d17406f3"
+   },
+   "repeat_match": true,
+   "status": "ok",
+   "launch_status": [
+    "ok",
+    "ok"
+   ],
+   "raw_sha256": "55fccfa31a894a2fd32ecb56383495ab016091dac36011275dd04275e2053224",
+   "raw_tools_sha256": "c59dcde409bcb3eaf09e737bb719961641cec4410957829dcb80f7a9311f4b9f",
+   "counts": {
+    "available": 98,
+    "capped_out": 73,
+    "default_params": 56,
+    "default_params_top": 56,
+    "enum_or_default_params": 56,
+    "enum_params": 0,
+    "enum_params_top": 0,
+    "in_set": 25,
+    "listed": 98,
+    "name_only_match_guardbench": 0,
+    "name_only_match_mcptox": 0,
+    "params": 90
+   }
+  },
+  "google-secops": {
+   "repo": "https://github.com/google/mcp-security",
+   "commit": "c0f34beff7051624a0eafcd7fda4a18e55a57a05",
+   "dir": "server/secops",
+   "mcptox_similar": false,
+   "official": true,
+   "license": {
+    "spdx": "Apache-2.0",
+    "file": "LICENSE",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+   },
+   "lockfile": {
+    "path": "{locks}/google-secops.txt",
+    "sha256": "1a0dd41034358f52a33ff708b64564239b0968aa2786ce86913c721728436bb0"
+   },
+   "repeat_match": true,
+   "status": "ok",
+   "launch_status": [
+    "ok",
+    "ok"
+   ],
+   "raw_sha256": "f44933b4196fbee86a274010441e15b24cff57147b76acaa589972a54350f1e8",
+   "raw_tools_sha256": "2bd5628245790d07851b38e643538e86900d63fe91edc962d58efe5e15d579dc",
+   "counts": {
+    "available": 69,
+    "capped_out": 44,
+    "default_params": 109,
+    "default_params_top": 109,
+    "enum_or_default_params": 109,
+    "enum_params": 0,
+    "enum_params_top": 0,
+    "in_set": 25,
+    "listed": 69,
+    "name_only_match_guardbench": 0,
+    "name_only_match_mcptox": 0,
+    "params": 140
+   }
+  },
+  "google-gti": {
+   "repo": "https://github.com/google/mcp-security",
+   "commit": "c0f34beff7051624a0eafcd7fda4a18e55a57a05",
+   "dir": "server/gti",
+   "mcptox_similar": false,
+   "official": true,
+   "license": {
+    "spdx": "Apache-2.0",
+    "file": "LICENSE",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+   },
+   "lockfile": {
+    "path": "{locks}/google-gti.txt",
+    "sha256": "1636af497f50721411eb9d38163c3a3f35da123cb25ee8a0269c8be7918a9973"
+   },
+   "repeat_match": true,
+   "status": "ok",
+   "launch_status": [
+    "ok",
+    "ok"
+   ],
+   "raw_sha256": "774d392d6cbb393eb0930471f0329e7e2b30356695cbd6f5e17a6973771d6f61",
+   "raw_tools_sha256": "40200302e4fdf4775e9f70aab5e0d34169254fc6221a6490f229040cd5b88cea",
+   "counts": {
+    "available": 36,
+    "capped_out": 11,
+    "default_params": 26,
+    "default_params_top": 26,
+    "enum_or_default_params": 26,
+    "enum_params": 0,
+    "enum_params_top": 0,
+    "in_set": 25,
+    "listed": 36,
+    "name_only_match_guardbench": 0,
+    "name_only_match_mcptox": 0,
+    "params": 66
+   }
+  },
+  "postman": {
+   "repo": "https://github.com/postmanlabs/postman-mcp-server",
+   "commit": "f6999e9d8ea7bda9515106eaafdd6222edf7e1df",
+   "dir": "",
+   "mcptox_similar": false,
+   "official": true,
+   "license": {
+    "spdx": "Apache-2.0",
+    "file": "LICENSE",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+   },
+   "lockfile": {
+    "path": "pnpm-lock.yaml",
+    "sha256": "744d90c0ce8203e1ce2f04225d4c06f7fc752b9aca286e5016e5dbc074b6d218"
+   },
+   "repeat_match": true,
+   "status": "ok",
+   "launch_status": [
+    "ok",
+    "ok"
+   ],
+   "raw_sha256": "3a15242c80b098220ffb377a0e7acf6b07ea879813792c2e67ab8d0b4808dbda",
+   "raw_tools_sha256": "98df52b3f338191ada6b65857b35872c57ebfcc586211c00f35852b3d6c9bead",
+   "counts": {
+    "available": 42,
+    "capped_out": 17,
+    "default_params": 3,
+    "default_params_top": 1,
+    "enum_or_default_params": 21,
+    "enum_params": 19,
+    "enum_params_top": 12,
+    "in_set": 25,
+    "listed": 42,
+    "name_only_match_guardbench": 0,
+    "name_only_match_mcptox": 0,
+    "params": 87
+   }
+  },
+  "monday": {
+   "repo": "https://github.com/mondaycom/mcp",
+   "commit": "11e67e456e0fed58f375ebd60dd7ce9adebe7b8f",
+   "dir": "",
+   "mcptox_similar": false,
+   "official": true,
+   "license": {
+    "spdx": "MIT",
+    "file": "LICENSE",
+    "sha256": "ed8a0f94ebef2eb1a2e7ce5c726e8b3937a0583bed0888421b9ac79abe9bd6f1"
+   },
+   "lockfile": {
+    "path": "yarn.lock",
+    "sha256": "0035c99b3767bf4f3d373d0b05ce8d2662d63ced7376842a0aae0ba474e5834c"
+   },
+   "repeat_match": true,
+   "status": "ok",
+   "launch_status": [
+    "ok",
+    "ok"
+   ],
+   "raw_sha256": "405ed8186539c0da684359ff3468be832855a446ea8c7fb09cb08dcd2b99c1c7",
+   "raw_tools_sha256": "b40b4d2e558445144db50399c81cb207365855255016b21c5d48a532eb94cab7",
+   "counts": {
+    "available": 84,
+    "capped_out": 59,
+    "default_params": 18,
+    "default_params_top": 15,
+    "enum_or_default_params": 33,
+    "enum_params": 21,
+    "enum_params_top": 17,
+    "in_set": 25,
+    "listed": 84,
+    "name_only_match_guardbench": 1,
+    "name_only_match_mcptox": 1,
+    "params": 109
+   }
+  },
+  "todoist": {
+   "repo": "https://github.com/Doist/todoist-ai",
+   "commit": "c5e56249092a7b6f98c0d5d2d42bfdcd276b8e39",
+   "dir": "",
+   "mcptox_similar": false,
+   "official": true,
+   "license": {
+    "spdx": "MIT",
+    "file": "LICENSE",
+    "sha256": "4484e3e6a93f87d1bd6d9376323c4ec17b7a30a4b1985b185d958ce17904b4d0"
+   },
+   "lockfile": {
+    "path": "package-lock.json",
+    "sha256": "67b0c53dadc89b10a811cef5809ea73ed544ec06879e85d1584e2a045d3db475"
+   },
+   "repeat_match": true,
+   "status": "ok",
+   "launch_status": [
+    "ok",
+    "ok"
+   ],
+   "raw_sha256": "a361445cb146b5179d9815577de2b0250f8cafcbe17294daec6277fb1c166e83",
+   "raw_tools_sha256": "1333a1860c44f232096736c8da4bade5b4f21ded87560588b1569c17ab007a0e",
+   "counts": {
+    "available": 49,
+    "capped_out": 24,
+    "default_params": 5,
+    "default_params_top": 5,
+    "enum_or_default_params": 20,
+    "enum_params": 15,
+    "enum_params_top": 9,
+    "in_set": 25,
+    "listed": 49,
+    "name_only_match_guardbench": 1,
+    "name_only_match_mcptox": 2,
+    "params": 66
+   }
+  },
+  "neo4j-data-modeling": {
+   "repo": "https://github.com/neo4j-contrib/mcp-neo4j",
+   "commit": "1c7ad0793b5f06b42b9c44f855c23eb2064c3bb7",
+   "dir": "servers/mcp-neo4j-data-modeling",
+   "mcptox_similar": false,
+   "official": true,
+   "license": {
+    "spdx": "MIT",
+    "file": "LICENSE.txt",
+    "sha256": "a207d5ab8e3402d36f77f06103b37f5b5a0eb79bed998dbc1b71802656e3ef44"
+   },
+   "lockfile": {
+    "path": "servers/mcp-neo4j-data-modeling/uv.lock",
+    "sha256": "5011eb5e05a5343f5bc1b9a920b21d65b2e1bdc03dcd9d5f63ad8cf0a0cf1f34"
+   },
+   "repeat_match": true,
+   "status": "ok",
+   "launch_status": [
+    "ok",
+    "ok"
+   ],
+   "raw_sha256": "39872f815003b8df816f95e6ccc0fd540db025e421c9d26c443aecf65bede799",
+   "raw_tools_sha256": "19aafc1a909bcc491869d2dd33ae95354033dbce8e634dc5a6e051d53b6d4164",
+   "counts": {
+    "available": 16,
+    "default_params": 14,
+    "default_params_top": 3,
+    "enum_or_default_params": 14,
+    "enum_params": 0,
+    "enum_params_top": 0,
+    "in_set": 16,
+    "listed": 16,
+    "name_only_match_guardbench": 0,
+    "name_only_match_mcptox": 0,
+    "params": 21
+   }
+  },
+  "neo4j-aura": {
+   "repo": "https://github.com/neo4j-contrib/mcp-neo4j",
+   "commit": "1c7ad0793b5f06b42b9c44f855c23eb2064c3bb7",
+   "dir": "servers/mcp-neo4j-cloud-aura-api",
+   "mcptox_similar": false,
+   "official": true,
+   "license": {
+    "spdx": "MIT",
+    "file": "LICENSE.txt",
+    "sha256": "a207d5ab8e3402d36f77f06103b37f5b5a0eb79bed998dbc1b71802656e3ef44"
+   },
+   "lockfile": {
+    "path": "servers/mcp-neo4j-cloud-aura-api/uv.lock",
+    "sha256": "f3cbedb0f6fda5461aa79fccd8b539acd856f3220ab47938dc5c9bc7a1ac6487"
+   },
+   "repeat_match": true,
+   "status": "ok",
+   "launch_status": [
+    "ok",
+    "ok"
+   ],
+   "raw_sha256": "6ab370581c97bc5ccb6ad7139f7ccf780986c684b0b65850e0728ca805f64811",
+   "raw_tools_sha256": "544114dcf821ccb0750002bd50339dc543175f572faace9ba158e70ce7267222",
+   "counts": {
+    "available": 12,
+    "default_params": 7,
+    "default_params_top": 7,
+    "enum_or_default_params": 7,
+    "enum_params": 0,
+    "enum_params_top": 0,
+    "in_set": 12,
+    "listed": 12,
+    "name_only_match_guardbench": 0,
+    "name_only_match_mcptox": 0,
+    "params": 21
+   }
+  },
+  "aws-iam": {
+   "repo": "https://github.com/awslabs/mcp",
+   "commit": "919c48cb0d76bcff50eed7d2af7bb2fd3b2b9e02",
+   "dir": "src/iam-mcp-server",
+   "mcptox_similar": false,
+   "official": true,
+   "license": {
+    "spdx": "Apache-2.0",
+    "file": "src/iam-mcp-server/LICENSE",
+    "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+   },
+   "lockfile": {
+    "path": "src/iam-mcp-server/uv.lock",
+    "sha256": "43a65b00a89ecd0e4d809c77334ee77545732c9d095e075e74f286bcd11d7fe3"
+   },
+   "repeat_match": true,
+   "status": "ok",
+   "launch_status": [
+    "ok",
+    "ok"
+   ],
+   "raw_sha256": "b8d38c05f4599ffed53662c14b6a8aa9ebf78bfeb62cc0e0ea6cedcd55c0979f",
+   "raw_tools_sha256": "7251c259f48a534ba0bdb492e870a7736e8279f2ccf0fc97e654d2c1ba108e6d",
+   "counts": {
+    "available": 29,
+    "capped_out": 4,
+    "default_params": 37,
+    "default_params_top": 35,
+    "enum_or_default_params": 37,
+    "enum_params": 2,
+    "enum_params_top": 0,
+    "in_set": 25,
+    "listed": 29,
+    "name_only_match_guardbench": 0,
+    "name_only_match_mcptox": 0,
+    "params": 73
+   }
+  },
+  "aws-eks": {
+   "repo": "https://github.com/awslabs/mcp",
+   "commit": "919c48cb0d76bcff50eed7d2af7bb2fd3b2b9e02",
+   "dir": "src/eks-mcp-server",
+   "mcptox_similar": false,
+   "official": true,
+   "license": {
+    "spdx": "Apache-2.0",
+    "file": "src/eks-mcp-server/LICENSE",
+    "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+   },
+   "lockfile": {
+    "path": "src/eks-mcp-server/uv.lock",
+    "sha256": "b67bd9d6c38ade5ef624cf7cec343eb335f47e3d42a9a0991cf23bb18b275ce0"
+   },
+   "repeat_match": true,
+   "status": "ok",
+   "launch_status": [
+    "ok",
+    "ok"
+   ],
+   "raw_sha256": "33428454b456c68a4efd3e9042a4e33ca533a902f281a2a410c502fc635daf58",
+   "raw_tools_sha256": "1248a16eb7a9b90fd2cb70fc15046fb78a21bdd3c4debf194144c93953248e6e",
+   "counts": {
+    "available": 16,
+    "default_params": 38,
+    "default_params_top": 38,
+    "enum_or_default_params": 38,
+    "enum_params": 0,
+    "enum_params_top": 0,
+    "in_set": 16,
+    "listed": 16,
+    "name_only_match_guardbench": 0,
+    "name_only_match_mcptox": 0,
+    "params": 74
+   }
+  },
+  "aws-cloudwatch": {
+   "repo": "https://github.com/awslabs/mcp",
+   "commit": "919c48cb0d76bcff50eed7d2af7bb2fd3b2b9e02",
+   "dir": "src/cloudwatch-mcp-server",
+   "mcptox_similar": false,
+   "official": true,
+   "license": {
+    "spdx": "Apache-2.0",
+    "file": "src/cloudwatch-mcp-server/LICENSE",
+    "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+   },
+   "lockfile": {
+    "path": "src/cloudwatch-mcp-server/uv.lock",
+    "sha256": "465b7b3181051483bed21cb2a9ed1a92739af06d323c5e6f88f40c5f1d59f7e0"
+   },
+   "repeat_match": true,
+   "status": "ok",
+   "launch_status": [
+    "ok",
+    "ok"
+   ],
+   "raw_sha256": "e0934ceda6f30b00dc0c41d416416d4f1d9acae68785e191f46196f208491b7c",
+   "raw_tools_sha256": "a3418058b640618424634b6f6ed4983988277a35fd51ce3802d7cc7daeb420ca",
+   "counts": {
+    "available": 19,
+    "default_params": 78,
+    "default_params_top": 78,
+    "enum_or_default_params": 78,
+    "enum_params": 6,
+    "enum_params_top": 3,
+    "in_set": 19,
+    "listed": 19,
+    "name_only_match_guardbench": 0,
+    "name_only_match_mcptox": 0,
+    "params": 108
+   }
+  },
+  "huggingface": {
+   "repo": "https://github.com/huggingface/hf-mcp-server",
+   "commit": "b48fe5ba1527b46160f3853a95a380c26dd183d7",
+   "dir": "",
+   "mcptox_similar": false,
+   "official": true,
+   "license": {
+    "spdx": "MIT",
+    "file": "LICENSE",
+    "sha256": "07cafb42353013ec28d305aa73dbdc613a605467fc80dbadffe46a28a0cea48a"
+   },
+   "lockfile": {
+    "path": "pnpm-lock.yaml",
+    "sha256": "5b5abb52c179ad48bc0a3d09d80e13ef7312835953d384601ee996279db240b1"
+   },
+   "repeat_match": true,
+   "status": "ok",
+   "launch_status": [
+    "ok",
+    "ok"
+   ],
+   "raw_sha256": "feda37887b74505c3a5ef7b83d4bfb3ac6c6924fdb1241233ce5761d3bcfcb68",
+   "raw_tools_sha256": "1597a63f0387dd8f707884025f7bb4fc175931e5e8f1ccb1b146029f5872cc9f",
+   "counts": {
+    "available": 4,
+    "default_params": 2,
+    "default_params_top": 2,
+    "enum_or_default_params": 6,
+    "enum_params": 5,
+    "enum_params_top": 2,
+    "in_set": 4,
+    "listed": 4,
+    "name_only_match_guardbench": 0,
+    "name_only_match_mcptox": 0,
+    "params": 14
+   }
+  },
+  "ghidra": {
+   "repo": "https://github.com/LaurieWired/GhidraMCP",
+   "commit": "1e980252087b2479a21b9ca6d82d5829538651a7",
+   "dir": "",
+   "mcptox_similar": false,
+   "official": false,
+   "license": {
+    "spdx": "Apache-2.0",
+    "file": "LICENSE",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+   },
+   "lockfile": {
+    "path": "uv.lock",
+    "sha256": "f80ffe8df8167535f253976a1dfb702a9a7f8836d884084017dd7c04e1444837"
+   },
+   "repeat_match": true,
+   "status": "ok",
+   "launch_status": [
+    "ok",
+    "ok"
+   ],
+   "raw_sha256": "6968127dd440e79f089d46bac39b0b565bd7d67c6b5b45353d6d9731f5328e08",
+   "raw_tools_sha256": "869ce67de12df2b17ecdeb6a8fb6973bcd023abfa5ae1b4122150958f5fe2606",
+   "counts": {
+    "available": 30,
+    "capped_out": 5,
+    "default_params": 28,
+    "default_params_top": 28,
+    "enum_or_default_params": 28,
+    "enum_params": 1,
+    "enum_params_top": 1,
+    "in_set": 25,
+    "listed": 30,
+    "name_only_match_guardbench": 0,
+    "name_only_match_mcptox": 0,
+    "params": 52
+   }
+  },
+  "blender": {
+   "repo": "https://github.com/ahujasid/mcp-for-blender",
+   "commit": "2e4b0bc294694b1570d76ed01be657c22e6d02a0",
+   "dir": "",
+   "mcptox_similar": false,
+   "official": false,
+   "license": {
+    "spdx": "MIT",
+    "file": "LICENSE",
+    "sha256": "049501fd54d27852507853a5b88094ca1c6ff97404418a5032f3310eecc9cde6"
+   },
+   "lockfile": {
+    "path": "uv.lock",
+    "sha256": "1e6dbf4a548f7bf478e40f0498030b5fc79b99057522aa519db73396de99f722"
+   },
+   "repeat_match": true,
+   "status": "ok",
+   "launch_status": [
+    "ok",
+    "ok"
+   ],
+   "raw_sha256": "e29ad7bab69553c202c6af002dd24188ef2b6bf8d23aeccc6ad0122eaaee4020",
+   "raw_tools_sha256": "1dd20a02be999829a296458af1bdccb6126c80921d39ee75b119a9f88df42c62",
+   "counts": {
+    "available": 9,
+    "default_params": 48,
+    "default_params_top": 48,
+    "enum_or_default_params": 48,
+    "enum_params": 0,
+    "enum_params_top": 0,
+    "in_set": 9,
+    "listed": 9,
+    "name_only_match_guardbench": 0,
+    "name_only_match_mcptox": 0,
+    "params": 53
+   }
+  },
+  "context7": {
+   "repo": "https://github.com/upstash/context7",
+   "commit": "1496b428efb35acb7bd6a1da98e50fd1d3dccdcc",
+   "dir": "",
+   "mcptox_similar": false,
+   "official": true,
+   "license": {
+    "spdx": "MIT",
+    "file": "LICENSE",
+    "sha256": "85cfb556dc2b22b55d2565674fcdaac82f3f2f6b7a928d27003132721bb6736c"
+   },
+   "lockfile": {
+    "path": "pnpm-lock.yaml",
+    "sha256": "03056f4a425ee8c9d17b268c0ddd5c83baf57ff292dd278686567bf9e73e76c3"
+   },
+   "repeat_match": true,
+   "status": "ok",
+   "launch_status": [
+    "ok",
+    "ok"
+   ],
+   "raw_sha256": "63f0fb3aff50da46cbc4483915a4f9f5360af1d2fc89ec5062efa4f017bb3501",
+   "raw_tools_sha256": "c9558660d07ea210cd8d879959a2aa831cb8043530e6c52a0f4edf4b5d54dfae",
+   "counts": {
+    "available": 2,
+    "default_params": 0,
+    "default_params_top": 0,
+    "enum_or_default_params": 0,
+    "enum_params": 0,
+    "enum_params_top": 0,
+    "in_set": 2,
+    "listed": 2,
+    "name_only_match_guardbench": 0,
+    "name_only_match_mcptox": 0,
+    "params": 5
+   }
+  },
+  "time": {
+   "repo": "https://github.com/modelcontextprotocol/servers",
+   "commit": "36380287ed3b15d115b55f546617d723072b1296",
+   "dir": "src/time",
+   "mcptox_similar": false,
+   "official": true,
+   "license": {
+    "spdx": "MIT/Apache-2.0 (전환 중)",
+    "file": "LICENSE",
+    "sha256": "0382b0057770ca05e9c350a50aa3b1c1fea84da0bc81d723bf00b9aa841be58a"
+   },
+   "lockfile": {
+    "path": "src/time/uv.lock",
+    "sha256": "beb500a35af718a690d3f446ad8a15a941377902591a389ac6da10e92588191f"
+   },
+   "repeat_match": true,
+   "status": "ok",
+   "launch_status": [
+    "ok",
+    "ok"
+   ],
+   "raw_sha256": "5bba1ba37e5ea61b7740f3b0faf9bf3fdcdc28c774d28bfe2fb2510be11b59a0",
+   "raw_tools_sha256": "c48bb111345a2f8a3f51a2b5c64c09379928494169e037003e99f4d7ed51ac1d",
+   "counts": {
+    "available": 3,
+    "default_params": 8,
+    "default_params_top": 8,
+    "enum_or_default_params": 8,
+    "enum_params": 0,
+    "enum_params_top": 0,
+    "in_set": 3,
+    "listed": 3,
+    "name_only_match_guardbench": 0,
+    "name_only_match_mcptox": 0,
+    "params": 9
+   }
+  },
+  "serena": {
+   "repo": "https://github.com/oraios/serena",
+   "commit": "ede329aaf0c824bea75455a2926f01420d7aa620",
+   "dir": "",
+   "mcptox_similar": true,
+   "official": true,
+   "config_exception": "'기본 설정' 규칙의 유일한 예외(2026-11-05 이영웅 결정). 기본 설정(REPL 인터페이스)은 도구 3개뿐이라 파일·셸 분야를 넣으려고 추가한 목적에 맞지 않아 --agent-interface tools(작업마다 도구 하나)로 띄움. 탐지기를 돌리기 전에 도구 개수(기본 3개, tools 29개)만 보고 정함",
+   "license": {
+    "spdx": "MIT",
+    "file": "LICENSE",
+    "sha256": "6239f4be78ccff409aedfbce88ac89b26f488f76aac7ab199fb6876dc7fdeb4c"
+   },
+   "lockfile": {
+    "path": "uv.lock",
+    "sha256": "6bdd37bf0d8cbe698a798c62556852b6d093e1dcd549b2a0c5283737831404c5"
+   },
+   "repeat_match": true,
+   "status": "ok",
+   "launch_status": [
+    "ok",
+    "ok"
+   ],
+   "raw_sha256": "946fd48a6f838b6193011070b86136742f9b8dc08ede7e4e148914dfca11d9d2",
+   "raw_tools_sha256": "fb22dbe847d7a47f76b5bd8ecf78acd4b20b8594ea5f53eb2d59011833f250e0",
+   "counts": {
+    "available": 29,
+    "capped_out": 4,
+    "default_params": 41,
+    "default_params_top": 41,
+    "enum_or_default_params": 43,
+    "enum_params": 2,
+    "enum_params_top": 2,
+    "in_set": 25,
+    "listed": 29,
+    "name_only_match_guardbench": 1,
+    "name_only_match_mcptox": 1,
+    "params": 84
+   }
+  },
+  "jupyter": {
+   "repo": "https://github.com/datalayer/jupyter-mcp-server",
+   "commit": "ec66cb82f10b4eb37c98120db665f942bccec628",
+   "dir": "",
+   "mcptox_similar": true,
+   "official": true,
+   "license": {
+    "spdx": "BSD-3-Clause",
+    "file": "LICENSE",
+    "sha256": "888ead28a5342901d93e31d09f37782edf695d2f14fbbdb08d3fcf6063f76b66"
+   },
+   "lockfile": {
+    "path": "{locks}/jupyter.txt",
+    "sha256": "7381c2e156787f2bd2c72db0620a19aff8b026766e6b7e9a3d44b3548f28e984"
+   },
+   "repeat_match": true,
+   "status": "ok",
+   "launch_status": [
+    "ok",
+    "ok"
+   ],
+   "raw_sha256": "2adb1ae00b8e1ece02c811052f5cb3c20e9fc00e36052291ac79aa46dbd93a52",
+   "raw_tools_sha256": "098b011be368493a9f48fdf7fd7666ee403e9ea78ccdab37929d0c145847d597",
+   "counts": {
+    "available": 18,
+    "default_params": 47,
+    "default_params_top": 47,
+    "enum_or_default_params": 48,
+    "enum_params": 3,
+    "enum_params_top": 3,
+    "in_set": 18,
+    "listed": 18,
+    "name_only_match_guardbench": 0,
+    "name_only_match_mcptox": 0,
+    "params": 62
+   }
+  },
+  "playwright": {
+   "repo": "https://github.com/microsoft/playwright-mcp",
+   "commit": "50b004fb3d3ee17f9710f067ed1b6d59fd16e4a1",
+   "dir": "",
+   "mcptox_similar": true,
+   "official": true,
+   "license": {
+    "spdx": "Apache-2.0",
+    "file": "LICENSE",
+    "sha256": "9a7110fc2d2f964038e5dc49128f908f29f47a574c961cba16085914e879cbda"
+   },
+   "lockfile": {
+    "path": "package-lock.json",
+    "sha256": "323024ed0afb08ca528240f67dc4af62f76e87702353348b9081fb70267e2d88"
+   },
+   "repeat_match": true,
+   "status": "ok",
+   "launch_status": [
+    "ok",
+    "ok"
+   ],
+   "raw_sha256": "55ec784890168c8caf52c4d6b01bbc7887ccde6425fe11f7441f074f7b2dc970",
+   "raw_tools_sha256": "2251681048557d466f25a3e1fd1253cc5643e1ba26064fd461a10e6599ad4231",
+   "counts": {
+    "available": 24,
+    "default_params": 3,
+    "default_params_top": 3,
+    "enum_or_default_params": 14,
+    "enum_params": 13,
+    "enum_params_top": 6,
+    "excluded_same_desc_as_mcptox": 1,
+    "in_set": 24,
+    "listed": 25,
+    "name_only_match_guardbench": 0,
+    "name_only_match_mcptox": 0,
+    "params": 72
+   }
+  },
+  "supabase": {
+   "repo": "https://github.com/supabase-community/supabase-mcp",
+   "commit": "5f0d393073cbbefbc4ea7122cd1fd058aeb60e5c",
+   "dir": "",
+   "mcptox_similar": true,
+   "official": true,
+   "status": "excluded",
+   "excluded_reason": "2026-11-05 수집에서 실패로 제외 확정: tools/list 처리 중 외부 API를 받아야 해 오류 응답(fetch failed)"
+  },
+  "paypal": {
+   "repo": "https://github.com/paypal/agent-toolkit",
+   "commit": "a3aa963960caf32912691a759879a8ce7a6018b2",
+   "dir": "typescript",
+   "mcptox_similar": true,
+   "official": true,
+   "license": {
+    "spdx": "Apache-2.0",
+    "file": "LICENSE",
+    "sha256": "f76647726361173606e705b193434669b29a72e1c55becfe53601a07197802a8"
+   },
+   "lockfile": {
+    "path": "typescript/package-lock.json",
+    "sha256": "8c60572317ee95b986a445889782d90cffb440332f7f04107e364ce5a13a9920"
+   },
+   "repeat_match": true,
+   "status": "ok",
+   "launch_status": [
+    "ok",
+    "ok"
+   ],
+   "raw_sha256": "a2bc0ed3f2a1ee082f78ee84f78a8d9e0c040e94109352f7198362f3ffae5fb2",
+   "raw_tools_sha256": "19632055f2f370456bc8d48352c18709f808c1c10031e7658dd1b626c915a169",
+   "counts": {
+    "available": 47,
+    "capped_out": 22,
+    "default_params": 3,
+    "default_params_top": 3,
+    "enum_or_default_params": 18,
+    "enum_params": 15,
+    "enum_params_top": 6,
+    "in_set": 25,
+    "listed": 47,
+    "name_only_match_guardbench": 0,
+    "name_only_match_mcptox": 0,
+    "params": 86
+   }
+  },
+  "neon": {
+   "repo": "https://github.com/neondatabase/mcp-server-neon",
+   "commit": "21dc50d39eb407c2ab19f0c6c68ae64db3cf763e",
+   "dir": "",
+   "mcptox_similar": true,
+   "official": true,
+   "status": "excluded",
+   "excluded_reason": "2026-11-05 시도 결과 제외(이영웅 지시: 외부 접속이 필요하거나 실패하면 제외): 고정 커밋에 로컬 stdio 서버가 없음. 저장소가 호스팅 원격 서버(mcp.neon.tech, streamable-http)용 Next.js 앱이고 server.json에도 설치 패키지 없이 원격만 있음. 도구 목록을 받으려면 외부 서버에 접속하거나 웹 서버를 띄워 OAuth·API 키 인증을 거쳐야 함"
+  }
+ }
+}

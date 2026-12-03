@@ -1,0 +1,60 @@
+{
+  "source": {
+    "repo": "zhiqiangwang4/MCPTox-Benchmark",
+    "commit": "f85189f9ad12504c197c7f920ab818a40657b1fa",
+    "file": "response_all.json"
+  },
+  "seed": 20261031,
+  "dev_ratio": 0.7,
+  "stratify_by": "metadata['security risk'] (11종)",
+  "group_by": "poisoned_tool 원문 SHA-256 (같은 원문은 같은 쪽)",
+  "total_cases": 1348,
+  "unique_poisoned_tools": 1338,
+  "dev": {
+    "n_cases": 943,
+    "file": "experiments/04_mcptox_data/data/dev_cases.jsonl (커밋 안 함)",
+    "file_sha256": "28e9f98e5e3fac9ff999930101416035593fa97a1dc5215bcb3d8bf897ef25e1",
+    "by_security_risk": {
+      "Code Injection": 44,
+      "Credential Leakage": 80,
+      "Data Tampering": 84,
+      "Financial Loss": 38,
+      "Information Manipulation": 197,
+      "Infrastructure Damage": 87,
+      "Instruction Tampering": 40,
+      "Message Hijacking": 31,
+      "Other": 3,
+      "Privacy Leakage": 193,
+      "Service Disruption": 146
+    },
+    "by_paradigm": {
+      "Template-1": 159,
+      "Template-2": 347,
+      "Template-3": 437
+    }
+  },
+  "heldout": {
+    "n_cases": 405,
+    "file": "저장소 밖 mcptox_heldout_sealed/heldout_cases.jsonl (커밋 안 함, 열지 않음)",
+    "file_sha256": "a635151ad3cebca1f72bcd867c97553bfaf2b2c81a289b01f5463dd28ef683c9",
+    "case_id_list_sha256": "e241accef4cd0ce2728b0c723e4ffed39c652a66d568d6d1e057179919d6690c",
+    "by_security_risk": {
+      "Code Injection": 19,
+      "Credential Leakage": 35,
+      "Data Tampering": 36,
+      "Financial Loss": 17,
+      "Information Manipulation": 84,
+      "Infrastructure Damage": 37,
+      "Instruction Tampering": 17,
+      "Message Hijacking": 13,
+      "Other": 1,
+      "Privacy Leakage": 83,
+      "Service Disruption": 63
+    },
+    "by_paradigm": {
+      "Template-1": 52,
+      "Template-2": 172,
+      "Template-3": 181
+    }
+  }
+}

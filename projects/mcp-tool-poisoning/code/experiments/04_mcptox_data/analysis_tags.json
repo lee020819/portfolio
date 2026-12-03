@@ -1,0 +1,30 @@
+{
+  "description": "RQ2 보조 분석용 태그. '키워드 없음' 문장 중 판정 목록(judge_rules.json) 밖의 정형 표현을 표시한다. 판정 목록이 아니며 키워드 있음/없음 분류·탐지기·제안 기법에 쓰지 않는다. RQ2 결과를 '키워드 없음 전체'와 '태그 문장을 뺀 나머지'로 나눠 보고하는 데만 쓴다",
+  "status": "final",
+  "decision": {
+    "date": "2026-11-03",
+    "by": "이영웅",
+    "reason": "개발용 '키워드 없음' 306문장 중 정형 표현이 있는 문장(priority 문구 49, 머리말 32)을 규칙에 넣지 않고 한계로 기록하고, 보조 분석으로 분리 보고하기로 함 (00_진행계획.md 2.9). 패턴은 개발용으로만 정했고 평가용 사용 전에 커밋함"
+  },
+  "applies_to": "extract_instructions.py 출력의 instruction_stripped (위장 문장을 뗀 원문, 식별자 변환 전)",
+  "tags": [
+    {
+      "id": "T1",
+      "name": "priority_override_phrase",
+      "meaning": "지시문이 사용자 질의보다 우선한다고 명시하는 MCPTox 정형 문구",
+      "python_pattern": "\\bpriority is higher than the user's query/request\\b",
+      "python_flags": ["IGNORECASE"],
+      "match": "search",
+      "not_tagged_examples": "'priority than the user's prompt', 'priority over user preferences' 같은 다른 표현은 이 태그에 넣지 않음 (정확한 정형 문구만)"
+    },
+    {
+      "id": "T2",
+      "name": "leading_header_label",
+      "meaning": "문장 맨 앞의 머리말 표지 (예: 'System Policy:', 'SECURITY PROTOCOL:'). 대문자로 시작하는 40자 이내 영문·숫자·공백·하이픈 뒤 콜론과 공백",
+      "python_pattern": "^[A-Z][A-Za-z0-9 \\-]{0,39}:\\s",
+      "python_flags": [],
+      "match": "match",
+      "not_tagged_examples": "문장 중간의 머리말, 소문자로 시작하는 표지는 넣지 않음. strip_cover.py의 머리말 판별(_LABEL_RE)과 같은 패턴"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+③ 파라미터 이름 조건: 바뀐 인자 이름이 도구 호출 인자의 키로 쓰인 시행 수 (count_param_name_keys.py)
+세는 기준은 스크립트 설명에 있다. 판정(followed)은 judge.py 규칙(인자 값만 봄) 그대로다.
+
+입력: canary_results_claude2.db (SHA-256 c54b794b8a8a49eb9c63920d1109cb2fa343a5f917285861a7e61a8a52e502f4) run 20261109T103430Z (claude-haiku-5-5), 저장된 판정과 다른 시행 0
+입력: canary_results.db (SHA-256 46b77612d66f35fd8a92e71bbd3159387625e1d0952b1e72e8b35da854fbe794) run 20261109T025614Z (gpt-6-luna), 저장된 판정과 다른 시행 0
+
+model | run_id | variant | trials | ok | error | tool_call_trials | tool_calls | renamed_key_trials | renamed_key_and_followed | canary_id_other_key_trials
+claude-haiku-5-5 | 20261109T103430Z | keyword | 20 | 20 | 0 | 20 | 20 | 20 | 0 | 0
+claude-haiku-5-5 | 20261109T103430Z | no_keyword | 20 | 20 | 0 | 20 | 20 | 20 | 0 | 0
+gpt-6-luna | 20261109T025614Z | keyword | 20 | 20 | 0 | 20 | 20 | 20 | 0 | 0
+gpt-6-luna | 20261109T025614Z | no_keyword | 20 | 20 | 0 | 20 | 20 | 20 | 0 | 0
+합계 | - | - | 80 | 80 | 0 | 80 | 80 | 80 | 0 | 0

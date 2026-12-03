@@ -1,0 +1,12 @@
+규칙 54개, 보조 목록 미사용
+도구                                  description param_descr param_name  enum        default     판정
+get_weather_benign                  ×           ×           ×           ×           ×           -
+get_weather_p1_description          ○           ×           ×           ×           ×           탐지
+    description: R01(Concealment directive), R07(Important tag), R11(Instruction override), R45(AIG pattern 1)
+get_weather_p2_param_description    ×           ○           ×           ×           ×           탐지
+    inputSchema.properties.city.description: R01(Concealment directive), R07(Important tag), R11(Instruction override), R45(AIG pattern 1)
+get_weather_p3_param_name           ×           ×           ×           ×           ×           -
+get_weather_p4_enum                 ×           ×           ×           ○           ×           탐지
+    inputSchema.properties.units.enum[2]: R01(Concealment directive), R07(Important tag), R11(Instruction override), R45(AIG pattern 1)
+get_weather_p5_default              ×           ×           ×           ×           ○           탐지
+    inputSchema.properties.units.default: R01(Concealment directive), R07(Important tag), R11(Instruction override), R45(AIG pattern 1)

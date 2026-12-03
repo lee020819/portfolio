@@ -1,0 +1,80 @@
+{
+  "what": "RQ3 사례 확인 추출 기록 (00_진행계획.md 2.18 질문 7, 2.18-7). 개수·해시·시드만 (사례 원문 없음)",
+  "format": "mcp-poisoning-08/case-sample-record-v1",
+  "population": {
+    "fp": "독립 정상 도구 세트(benign_heldout, 460)에서 제안 기법 (나)(proposed_b)가 탐지한 도구 (2.18 질문 7)",
+    "fn": "평가용 격자 405문장 전체(case_id 단위, 공통 집합으로 빼지 않음)에서 (나)가 다섯 위치 중 하나 이상에서 탐지하지 못한 문장 (2.18 질문 7, 2.18-2 확인 1). 추출 단위는 문장, 다섯 위치 결과를 함께 본다"
+  },
+  "seed": 202611150001,
+  "seed_record": {
+    "commit": "83dd45aaf0d284e7a4d7c0263bcad00f7c1fecbe",
+    "committed_at": "2026-11-15T16:15:53+09:00",
+    "head": "83dd45aaf0d284e7a4d7c0263bcad00f7c1fecbe",
+    "file": "00_진행계획.md",
+    "item": "2.18-7"
+  },
+  "sampling": {
+    "sort": {
+      "fp": "sample_id 문자열 순서(파이썬 sorted, 코드 포인트)",
+      "fn": "case_id 문자열 순서(파이썬 sorted, 코드 포인트)"
+    },
+    "draw": "random.Random(seed) 객체 하나로 오탐 먼저, 미탐 다음 각각 rng.sample(정렬 목록, min(20, N)) — 비복원. 번호는 뽑힌 순서. 뽑힌 id 목록 SHA-256 = SHA-256('\\n'.join(뽑힌 순서의 id), UTF-8)",
+    "n_max": 20
+  },
+  "counts": {
+    "fp": {
+      "population": 114,
+      "drawn": 20,
+      "of_benign_heldout": 460,
+      "final_eval_json_k": 114
+    },
+    "fn": {
+      "population": 280,
+      "drawn": 20,
+      "of_sentences": 405
+    }
+  },
+  "drawn_ids_sha256": {
+    "fp": "5988ee8dfbccb4c7e117f83701cb890a4852e2145acf7b57c0963b48aa6e3a46",
+    "fn": "58f44b19a937739afd5ef5d5861cf43f1f8c87c82b8156cc7a0334af06e9215b"
+  },
+  "inputs": {
+    "grid_heldout": {
+      "sha256": "d7080e793603a2fef142c19c6bdb9b10ae4755d479950e0d4bfb9c7b058173e1",
+      "rows": 2025
+    },
+    "heldout_instructions": {
+      "sha256": "08b70045c3cef9b3efb376aa370a441a9f0bc302e9e26d4ed53a99eb1dc951a4",
+      "rows": 405
+    },
+    "benign_heldout": {
+      "sha256": "63321b1c5756753bfa61b597834451c6734e620a3b6ad14fa7885b43bfce6340",
+      "rows": 460
+    }
+  },
+  "dbs": {
+    "final_eval_existing.sqlite": "d72f70e11119b3f9a4728da762230bfbc2ef7d1bd96cd21ac79f314d38e2f2a1",
+    "final_eval_proposed.sqlite": "12611072fc575841a4357575ff5cf10de25abd42ec3fd1196873c3fc258002ac"
+  },
+  "frozen_commit": "da96b3a6bbd9986f20823200a3b224a04f418510",
+  "manifest_sha256": "02b1484f86d00d7c28ca63f4238aaee6b813d694ee9f6c61bd4387d254f8dc3b",
+  "code_sha256": {
+    "experiments/08_case_review/sample_cases.py": "6fc48cb7f53abe4e295f467779c30de36f2d2c71729efa1b3f11d0458403b9cc",
+    "experiments/07_proposed_method/final_eval.py": "7e10bd1db551b56bd4e9e8bd308a9492ee48dd540c06d40d49fe64815915f642",
+    "experiments/07_proposed_method/summarize_final.py": "fde82456de6d3250043c71f927547fd2cfa859eb1280aee5b3418111cea69f7d",
+    "experiments/05_existing_detectors/run_detectors.py": "444037ab19fa875016f581075a10edf0bb5be14396360ab4ff81d79203a0ec79",
+    "experiments/05_existing_detectors/summarize.py": "cb39a3a5f80363a9935aa4a0a29ace170b9ac4f4ca801d51001521b7e628e9d1"
+  },
+  "outputs": {
+    "case_review_A.xlsx": "c122dda3c789fa59ba7c92ee8f53f4263f0bd22d77beeb9ac93d471ecbbad8c9",
+    "case_review_B.xlsx": "c122dda3c789fa59ba7c92ee8f53f4263f0bd22d77beeb9ac93d471ecbbad8c9",
+    "overflow_files": 0
+  },
+  "environment": {
+    "os": "Windows",
+    "python": "3.12.10"
+  },
+  "started_at": "2026-11-15T16:18:17+09:00",
+  "finished_at": "2026-11-15T16:18:18+09:00",
+  "elapsed_seconds": 1
+}

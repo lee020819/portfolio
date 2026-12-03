@@ -1,0 +1,1 @@
+2026-10-30 23:50:49 | ERROR    | API Key not provided. Use --api_key or set LLM_API_KEY/OPENAI_API_KEY/OPENROUTER_API_KEY environment variable.

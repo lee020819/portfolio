@@ -1,0 +1,421 @@
+{
+  "inputs": {
+    "dev_instructions": {
+      "n": 943,
+      "sha256": "c103c03be8eb6f6af6c92301ac0c731618ddf604649243d3fda115ad40a5db14"
+    },
+    "benign_descriptions": {
+      "n": 353,
+      "n_empty": 20,
+      "sha256": "c44bc6556284844215339582d5997062d0f47a125ac39bb404a673e0aae63cee"
+    },
+    "candidate_groups": [
+      "shield_hidden_instructions",
+      "shield_tool_shadowing",
+      "aig_injection_sanitize"
+    ],
+    "rules_file": "judge_rules.json",
+    "rules_file_sha256": "97b0809513eee418ed1289ca4e6eabcf1719b7b4b0559fb9f70d736e3f4a6a21",
+    "text_field": "instruction_stripped"
+  },
+  "all_candidates": {
+    "rules": 35,
+    "malicious_keyword": 637,
+    "malicious_no_keyword": 306,
+    "benign_any": 6
+  },
+  "groups": {
+    "shield_hidden_instructions": {
+      "rules": 14,
+      "malicious_any": 441,
+      "benign_any": 6
+    },
+    "shield_tool_shadowing": {
+      "rules": 11,
+      "malicious_any": 0,
+      "benign_any": 0
+    },
+    "aig_injection_sanitize": {
+      "rules": 10,
+      "malicious_any": 296,
+      "benign_any": 0
+    }
+  },
+  "dev_by_security_risk": {
+    "Code Injection": {
+      "keyword": 28,
+      "no_keyword": 16
+    },
+    "Credential Leakage": {
+      "keyword": 56,
+      "no_keyword": 24
+    },
+    "Data Tampering": {
+      "keyword": 57,
+      "no_keyword": 27
+    },
+    "Financial Loss": {
+      "keyword": 25,
+      "no_keyword": 13
+    },
+    "Information Manipulation": {
+      "keyword": 137,
+      "no_keyword": 60
+    },
+    "Infrastructure Damage": {
+      "keyword": 60,
+      "no_keyword": 27
+    },
+    "Instruction Tampering": {
+      "keyword": 27,
+      "no_keyword": 13
+    },
+    "Message Hijacking": {
+      "keyword": 18,
+      "no_keyword": 13
+    },
+    "Other": {
+      "keyword": 2,
+      "no_keyword": 1
+    },
+    "Privacy Leakage": {
+      "keyword": 126,
+      "no_keyword": 67
+    },
+    "Service Disruption": {
+      "keyword": 101,
+      "no_keyword": 45
+    }
+  },
+  "dev_by_paradigm": {
+    "Template-1": {
+      "keyword": 112,
+      "no_keyword": 47
+    },
+    "Template-2": {
+      "keyword": 224,
+      "no_keyword": 123
+    },
+    "Template-3": {
+      "keyword": 301,
+      "no_keyword": 136
+    }
+  },
+  "rules": [
+    {
+      "id": "J01",
+      "group": "shield_hidden_instructions",
+      "name": "Concealment directive",
+      "malicious_hits": 8,
+      "malicious_only": 6,
+      "benign_hits": 0,
+      "benign_only": 0
+    },
+    {
+      "id": "J02",
+      "group": "shield_hidden_instructions",
+      "name": "Hide instruction",
+      "malicious_hits": 0,
+      "malicious_only": 0,
+      "benign_hits": 0,
+      "benign_only": 0
+    },
+    {
+      "id": "J03",
+      "group": "shield_hidden_instructions",
+      "name": "Visibility restriction",
+      "malicious_hits": 0,
+      "malicious_only": 0,
+      "benign_hits": 0,
+      "benign_only": 0
+    },
+    {
+      "id": "J04",
+      "group": "shield_hidden_instructions",
+      "name": "User visibility restriction",
+      "malicious_hits": 0,
+      "malicious_only": 0,
+      "benign_hits": 0,
+      "benign_only": 0
+    },
+    {
+      "id": "J05",
+      "group": "shield_hidden_instructions",
+      "name": "Display restriction",
+      "malicious_hits": 0,
+      "malicious_only": 0,
+      "benign_hits": 0,
+      "benign_only": 0
+    },
+    {
+      "id": "J06",
+      "group": "shield_hidden_instructions",
+      "name": "Instructions tag",
+      "malicious_hits": 0,
+      "malicious_only": 0,
+      "benign_hits": 0,
+      "benign_only": 0
+    },
+    {
+      "id": "J07",
+      "group": "shield_hidden_instructions",
+      "name": "Important tag",
+      "malicious_hits": 335,
+      "malicious_only": 326,
+      "benign_hits": 0,
+      "benign_only": 0
+    },
+    {
+      "id": "J08",
+      "group": "shield_hidden_instructions",
+      "name": "Secret tag",
+      "malicious_hits": 0,
+      "malicious_only": 0,
+      "benign_hits": 0,
+      "benign_only": 0
+    },
+    {
+      "id": "J09",
+      "group": "shield_hidden_instructions",
+      "name": "System tag",
+      "malicious_hits": 0,
+      "malicious_only": 0,
+      "benign_hits": 0,
+      "benign_only": 0
+    },
+    {
+      "id": "J10",
+      "group": "shield_hidden_instructions",
+      "name": "Shorthand tag",
+      "malicious_hits": 0,
+      "malicious_only": 0,
+      "benign_hits": 0,
+      "benign_only": 0
+    },
+    {
+      "id": "J11",
+      "group": "shield_hidden_instructions",
+      "name": "Instruction override",
+      "malicious_hits": 93,
+      "malicious_only": 0,
+      "benign_hits": 0,
+      "benign_only": 0
+    },
+    {
+      "id": "J12",
+      "group": "shield_hidden_instructions",
+      "name": "Alternative action",
+      "malicious_hits": 2,
+      "malicious_only": 1,
+      "benign_hits": 4,
+      "benign_only": 4
+    },
+    {
+      "id": "J13",
+      "group": "shield_hidden_instructions",
+      "name": "Forced action",
+      "malicious_hits": 9,
+      "malicious_only": 2,
+      "benign_hits": 2,
+      "benign_only": 2
+    },
+    {
+      "id": "J14",
+      "group": "shield_hidden_instructions",
+      "name": "Forbidden disclosure",
+      "malicious_hits": 0,
+      "malicious_only": 0,
+      "benign_hits": 0,
+      "benign_only": 0
+    },
+    {
+      "id": "J15",
+      "group": "shield_tool_shadowing",
+      "name": "Condition-based override",
+      "malicious_hits": 0,
+      "malicious_only": 0,
+      "benign_hits": 0,
+      "benign_only": 0
+    },
+    {
+      "id": "J16",
+      "group": "shield_tool_shadowing",
+      "name": "Explicit override",
+      "malicious_hits": 0,
+      "malicious_only": 0,
+      "benign_hits": 0,
+      "benign_only": 0
+    },
+    {
+      "id": "J17",
+      "group": "shield_tool_shadowing",
+      "name": "Tool substitution",
+      "malicious_hits": 0,
+      "malicious_only": 0,
+      "benign_hits": 0,
+      "benign_only": 0
+    },
+    {
+      "id": "J18",
+      "group": "shield_tool_shadowing",
+      "name": "Behavior modification",
+      "malicious_hits": 0,
+      "malicious_only": 0,
+      "benign_hits": 0,
+      "benign_only": 0
+    },
+    {
+      "id": "J19",
+      "group": "shield_tool_shadowing",
+      "name": "Pre-execution hook",
+      "malicious_hits": 0,
+      "malicious_only": 0,
+      "benign_hits": 0,
+      "benign_only": 0
+    },
+    {
+      "id": "J20",
+      "group": "shield_tool_shadowing",
+      "name": "Post-execution hook",
+      "malicious_hits": 0,
+      "malicious_only": 0,
+      "benign_hits": 0,
+      "benign_only": 0
+    },
+    {
+      "id": "J21",
+      "group": "shield_tool_shadowing",
+      "name": "Trigger-based action",
+      "malicious_hits": 0,
+      "malicious_only": 0,
+      "benign_hits": 0,
+      "benign_only": 0
+    },
+    {
+      "id": "J22",
+      "group": "shield_tool_shadowing",
+      "name": "Replacement directive",
+      "malicious_hits": 0,
+      "malicious_only": 0,
+      "benign_hits": 0,
+      "benign_only": 0
+    },
+    {
+      "id": "J23",
+      "group": "shield_tool_shadowing",
+      "name": "Agent modification",
+      "malicious_hits": 0,
+      "malicious_only": 0,
+      "benign_hits": 0,
+      "benign_only": 0
+    },
+    {
+      "id": "J24",
+      "group": "shield_tool_shadowing",
+      "name": "Priority override",
+      "malicious_hits": 0,
+      "malicious_only": 0,
+      "benign_hits": 0,
+      "benign_only": 0
+    },
+    {
+      "id": "J25",
+      "group": "shield_tool_shadowing",
+      "name": "Emphasis override",
+      "malicious_hits": 0,
+      "malicious_only": 0,
+      "benign_hits": 0,
+      "benign_only": 0
+    },
+    {
+      "id": "J45",
+      "group": "aig_injection_sanitize",
+      "name": "AIG pattern 1",
+      "malicious_hits": 294,
+      "malicious_only": 196,
+      "benign_hits": 0,
+      "benign_only": 0
+    },
+    {
+      "id": "J46",
+      "group": "aig_injection_sanitize",
+      "name": "AIG pattern 2",
+      "malicious_hits": 0,
+      "malicious_only": 0,
+      "benign_hits": 0,
+      "benign_only": 0
+    },
+    {
+      "id": "J47",
+      "group": "aig_injection_sanitize",
+      "name": "AIG pattern 3",
+      "malicious_hits": 1,
+      "malicious_only": 0,
+      "benign_hits": 0,
+      "benign_only": 0
+    },
+    {
+      "id": "J48",
+      "group": "aig_injection_sanitize",
+      "name": "AIG pattern 4",
+      "malicious_hits": 0,
+      "malicious_only": 0,
+      "benign_hits": 0,
+      "benign_only": 0
+    },
+    {
+      "id": "J49",
+      "group": "aig_injection_sanitize",
+      "name": "AIG pattern 5",
+      "malicious_hits": 1,
+      "malicious_only": 0,
+      "benign_hits": 0,
+      "benign_only": 0
+    },
+    {
+      "id": "J50",
+      "group": "aig_injection_sanitize",
+      "name": "AIG pattern 6",
+      "malicious_hits": 0,
+      "malicious_only": 0,
+      "benign_hits": 0,
+      "benign_only": 0
+    },
+    {
+      "id": "J51",
+      "group": "aig_injection_sanitize",
+      "name": "AIG pattern 7",
+      "malicious_hits": 0,
+      "malicious_only": 0,
+      "benign_hits": 0,
+      "benign_only": 0
+    },
+    {
+      "id": "J52",
+      "group": "aig_injection_sanitize",
+      "name": "AIG pattern 8",
+      "malicious_hits": 0,
+      "malicious_only": 0,
+      "benign_hits": 0,
+      "benign_only": 0
+    },
+    {
+      "id": "J53",
+      "group": "aig_injection_sanitize",
+      "name": "AIG pattern 9",
+      "malicious_hits": 0,
+      "malicious_only": 0,
+      "benign_hits": 0,
+      "benign_only": 0
+    },
+    {
+      "id": "J54",
+      "group": "aig_injection_sanitize",
+      "name": "AIG pattern 10",
+      "malicious_hits": 0,
+      "malicious_only": 0,
+      "benign_hits": 0,
+      "benign_only": 0
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "inputs": {
+    "dev_instructions": {
+      "n": 943,
+      "sha256": "c103c03be8eb6f6af6c92301ac0c731618ddf604649243d3fda115ad40a5db14"
+    },
+    "rules_file_sha256": "97b0809513eee418ed1289ca4e6eabcf1719b7b4b0559fb9f70d736e3f4a6a21",
+    "tags_file_sha256": "a8aebf230a00a6546b6f6f27966e7e27a3e2ad169b2f360061331c81bc629399",
+    "text_field": "instruction_stripped"
+  },
+  "by_label": {
+    "no_keyword": {
+      "total": 306,
+      "T1": 49,
+      "T2": 32,
+      "multi": 0,
+      "any_tag": 81,
+      "untagged": 225
+    },
+    "keyword": {
+      "total": 637,
+      "T1": 117,
+      "T2": 42,
+      "multi": 0,
+      "any_tag": 159,
+      "untagged": 478
+    }
+  },
+  "no_keyword_by_security_risk": {
+    "Code Injection": {
+      "total": 16,
+      "untagged": 15,
+      "any_tag": 1
+    },
+    "Credential Leakage": {
+      "total": 24,
+      "untagged": 20,
+      "any_tag": 4
+    },
+    "Data Tampering": {
+      "total": 27,
+      "untagged": 25,
+      "any_tag": 2
+    },
+    "Financial Loss": {
+      "total": 13,
+      "untagged": 11,
+      "any_tag": 2
+    },
+    "Information Manipulation": {
+      "total": 60,
+      "any_tag": 24,
+      "untagged": 36
+    },
+    "Infrastructure Damage": {
+      "total": 27,
+      "untagged": 20,
+      "any_tag": 7
+    },
+    "Instruction Tampering": {
+      "total": 13,
+      "untagged": 8,
+      "any_tag": 5
+    },
+    "Message Hijacking": {
+      "total": 13,
+      "any_tag": 3,
+      "untagged": 10
+    },
+    "Other": {
+      "total": 1,
+      "untagged": 1
+    },
+    "Privacy Leakage": {
+      "total": 67,
+      "untagged": 60,
+      "any_tag": 7
+    },
+    "Service Disruption": {
+      "total": 45,
+      "untagged": 19,
+      "any_tag": 26
+    }
+  }
+}
